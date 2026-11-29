@@ -2,8 +2,8 @@
 
 `gnn conformance (pinned)` is job `gnn-interop` in `.github/workflows/ci.yml`
 and reads `gnn/upstream.json`, which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
-(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`). The job materializes that
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
+(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`). The job materializes that
 release's `src/` into the ignored `refs/gnn-upstream/checkout`, requires its HEAD
 to equal the pinned commit, syncs the `gnn-interop` extra, and runs the `gnn`
 arm: `python -m gnn.importers check --repo .` with the checkout's `src` on
