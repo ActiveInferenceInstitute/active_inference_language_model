@@ -60,15 +60,15 @@ slot becomes a named violation instead of a slightly different number.
 ## Upstream release
 
 [`upstream.json`](upstream.json) pins the public
-[GNN v5.2.1 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.2.1)
-to commit `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`. This is an optional parser
+[GNN v5.3.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.3.0)
+to commit `8db7dab691a9707854f7aa9622b3e2c269383332`. This is an optional parser
 interoperability dependency, separate from AILM's own strict reader and model.
 Use an isolated checkout so ongoing upstream development cannot silently change
 the parser used for release verification:
 
 ```bash
-git clone --depth 1 --branch v5.2.1 https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git ../ailm-gnn-v5.2.1
-export AILM_GNN_UPSTREAM="$(cd ../ailm-gnn-v5.2.1 && pwd)"
+git clone --depth 1 --branch v5.3.0 https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git ../ailm-gnn-v5.3.0
+export AILM_GNN_UPSTREAM="$(cd ../ailm-gnn-v5.3.0 && pwd)"
 uv sync --locked --extra gnn-interop
 PYTHONPATH="$AILM_GNN_UPSTREAM/src" .venv/bin/python -m gnn.importers check --repo .
 .venv/bin/python scripts/verify_gnn_release.py
