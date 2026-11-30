@@ -158,16 +158,13 @@ release gate.
 # -n auto when other pytest fleets share the machine or drive (a 1-minute load
 # of 5-13 is normal here).
 .venv/bin/python -m pytest tests/ -n auto -q --no-cov
-
-# The quick-profile marker exclusions work identically under -n
-.venv/bin/python -m pytest tests/ -n auto -q --no-cov \
-  -m "not recorder_replay and not raw_corpus_regeneration and not requires_cuda12"
 ```
 
-The suite default stays serial. The `quick` profile in `scripts/verify_release.py`
-runs its test step on up to four workers, half the host's cores, because that
-step takes no coverage; the
-`full` profile is intentionally serial, since its receipt parser expects exactly
+The suite runs serially by default. The all-tests xdist command also selects
+tests that require publication inputs.
+Run the [quick profile](#the-gate-arms) for the maintained portable selection.
+It runs pytest without coverage on up to four workers, half the host's cores.
+The `full` profile stays serial because its receipt parser expects exactly
 one coverage TOTAL row and its recorder replay shares one ledger lock. With
 `--cov`, the workers combine coverage automatically and the pyproject floor
 still applies. The `measurement` profile runs the four `measurement_gate` files
