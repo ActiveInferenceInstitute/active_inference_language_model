@@ -477,10 +477,12 @@ without those inputs. Fresh hosted acquisition is a separate authorized
 measurement workflow. For frozen publication-only repairs, use the exact
 independently reviewed
 [publication derivative](docs/method/publication_derivative.md); the original binding
-receipts remain unchanged. Hosted CI runs `quick` only. What each profile
-checks, why the runner must be started with `-I -S`, and how it isolates its
-environment are in [`docs/guides/quickstart.md`](docs/guides/quickstart.md) (section 7) and the
-`verify_release.py` row of [`docs/README.md`](docs/README.md).
+receipts remain unchanged. Hosted CI runs `lint`, `types`, `docs`, `quick`,
+`measurement`, `contract`, and `gnn` as separate jobs. The `provenance` arm
+checks the published output on pushes to `main`. The
+[gate reference](docs/reference/hosted_ci.md) records each job's checks.
+The [quick start](docs/guides/quickstart.md#the-gate-arms) explains why the
+runner uses `-I -S` and how it isolates the environment.
 
 The gate audit inside it classifies every stage against a typed comparator
 (`UNREACHABLE` is only derivable from a model-class or analytic bound; an
