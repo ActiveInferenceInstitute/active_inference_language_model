@@ -286,7 +286,8 @@ def _relative_link_defects(document: Path, variables: Mapping[str, str]) -> list
     # registered portable page is backed by its canonical authored document;
     # missing/stale generated HTML is rejected by the mandatory later check.
     supporting_sources = {
-        "ailm-supporting-docs/docs__extension_protocols.html": DOCS / "reference/extension_protocols.md",
+        "ailm-supporting-docs/docs__extension_protocols.html": DOCS
+        / "reference/extension_protocols.md",
     }
     return [
         target
@@ -485,24 +486,49 @@ def test_manuscript_does_not_reduce_pymdp_validation_to_normalization():
 # ── The index ────────────────────────────────────────────────────────────────
 
 
-def test_every_document_under_docs_is_reachable_from_the_index():
-    """An unindexed document is invisible, not broken, which is worse.
+def _index_destinations(index: Path) -> set[Path]:
+    """Resolve the local destinations a reader can reach from this index."""
+    return {
+        (index.parent / target.split("#")[0]).resolve()
+        for _, target in _links(index)
+        if target and not target.startswith(("http:", "https:", "mailto:", "#"))
+    }
 
-    `research_queue.md` was linked from a stray bullet appended below the last
-    table, outside every section, with an empty label — `[](research_queue.md)`.
-    It rendered as a bare parenthesis. The document was in the repository, in
-    the index, and unreadable by anyone who did not already know it was there.
-    """
-    index = DOCS / "README.md"
-    targets = {target.split("#")[0] for _, target in _links(index)}
-    resolved = {(index.parent / target).resolve() for target in targets if target}
 
-    missing = [
-        path.relative_to(REPO_ROOT)
-        for path in _markdown_files(DOCS)
-        if path.name != "README.md" and path.resolve() not in resolved
+def _hub_index_missing(hub: Path, docs: Path) -> list[Path]:
+    """A document must have a route from the hub or from its linked module index."""
+    destinations = _index_destinations(hub)
+    module_indexes = {index.resolve() for index in docs.glob("*/README.md")}
+    for index in destinations & module_indexes:
+        destinations.update(
+            path for path in _index_destinations(index) if path.is_relative_to(index.parent)
+        )
+    return [
+        path for path in _markdown_files(docs) if path != hub and path.resolve() not in destinations
     ]
+
+
+def test_every_document_under_docs_is_reachable_from_the_index():
+    """A reader reaches each document from the hub or a linked module README."""
+    missing = [path.relative_to(REPO_ROOT) for path in _hub_index_missing(DOCS / "README.md", DOCS)]
     assert not missing, f"documents no index row reaches: {missing}"
+
+
+def test_hub_index_coverage_checks_only_linked_module_routes(tmp_path: Path):
+    """A local index establishes a route only after the hub links to it."""
+    hub = tmp_path / "README.md"
+    guides = tmp_path / "guides"
+    guides.mkdir()
+    index = guides / "README.md"
+    guide = guides / "topic.md"
+    orphan = tmp_path / "unlisted.md"
+    for path in (guide, orphan):
+        path.write_text("# Topic\n", encoding="utf-8")
+    index.write_text("[Topic](topic.md)\n[Other](../unlisted.md)\n", encoding="utf-8")
+    hub.write_text("# Hub\n", encoding="utf-8")
+    assert _hub_index_missing(hub, tmp_path) == [index, guide, orphan]
+    hub.write_text("[Guides](guides/README.md)\n", encoding="utf-8")
+    assert _hub_index_missing(hub, tmp_path) == [orphan]
 
 
 def test_the_index_reaches_the_documents_that_live_beside_the_code():
@@ -515,11 +541,7 @@ def test_the_index_reaches_the_documents_that_live_beside_the_code():
     browsing the source tree.
     """
     index = DOCS / "README.md"
-    resolved = {
-        (index.parent / target.split("#")[0]).resolve()
-        for _, target in _links(index)
-        if target and not target.startswith(("http", "mailto"))
-    }
+    resolved = _index_destinations(index)
     for relative in EXTERNAL_INDEXED:
         assert (REPO_ROOT / relative).resolve() in resolved, (
             f"{relative} is not reachable from the documentation index"
@@ -528,12 +550,7 @@ def test_the_index_reaches_the_documents_that_live_beside_the_code():
 
 def _flat_index_missing(index: Path, docs: Path) -> list[Path]:
     """Documents under ``docs`` that ``index`` does not link."""
-
-    resolved = {
-        (index.parent / target.split("#")[0]).resolve()
-        for _, target in _links(index)
-        if target and not target.startswith(("http", "mailto"))
-    }
+    resolved = _index_destinations(index)
     return [
         path
         for path in _markdown_files(docs)
@@ -552,6 +569,14 @@ def test_the_flat_index_lists_every_document_under_docs():
     assert index.is_file(), "the flat documentation index is missing"
     missing = [path.relative_to(REPO_ROOT) for path in _flat_index_missing(index, DOCS)]
     assert not missing, f"documents the flat index does not list: {missing}"
+    rows = [
+        LINK_RE.findall(line)[0]
+        for line in index.read_text(encoding="utf-8").splitlines()
+        if line.startswith("| [`")
+    ]
+    paths = [target for _, target in rows]
+    assert paths == sorted(set(paths)), "index paths must be unique and sorted"
+    assert all(label == f"`{target}`" for label, target in rows), "index labels must be paths"
 
 
 def test_flat_index_coverage_check_detects_an_unlisted_document(tmp_path):
