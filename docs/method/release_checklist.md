@@ -16,12 +16,12 @@ regenerated output checkpoint, exact tested distributions and a clean `full`
 receipt with `publication_acceptance: true`. Independent exact-product QA and
 final review complete local acceptance. A public release additionally requires
 the authorized tag, push and verified archive; local acceptance does not perform
-those actions. The version string appears in exactly four
+those actions. Version consistency checks cover four
 files and one lock (`pyproject.toml`, `src/ailm/__init__.py`, `CITATION.cff`,
 `docs/manuscript/config.yaml`, and the `ailm` entry in `uv.lock`);
 `tests/test_release_orchestration.py::test_the_citation_file_stays_in_step_with_the_paper`
 refuses drift among the first four and `uv lock --check` refuses a
-stale lock. Nothing else in the tree carries the version.
+stale lock.
 
 Version `1.0.0` has taken the public route: tag `v1.0.0` on `main`, a published
 GitHub release carrying the accepted asset set, and a published Zenodo record
@@ -285,9 +285,10 @@ Select the frozen derivative route above for publication-only repairs.
    in `docs/provenance/decisions.md` refer to that private history.
 
 9. **Push, deposit, and close the citation.** After explicit publication
-   authorization, push the reviewed public commit and tag. Verify the intended
-   archival deposition in the authenticated Zenodo account before uploading the
-   tagged archive and combined PDF. A reserved identifier has no verified public
+   authorization, push the reviewed public commit and tag. Verify that the
+   version and related GitHub release URL in the repository's `.zenodo.json`
+   identify that edition. Verify the intended deposition in the authenticated
+   Zenodo account before uploading the tagged archive and combined PDF. A reserved identifier has no verified public
    record until its own deposit is published, so a reservation or a private
    draft is not one.
    Publish the deposition only with the principal's authorization, verify the
