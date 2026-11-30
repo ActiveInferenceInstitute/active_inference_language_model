@@ -14,12 +14,12 @@ import pytest
 from ailm.verification.upstream_gnn import (
     UpstreamRelease,
     UpstreamReleaseError,
-    default_upstream_root,
     load_importer_pin,
     selected_upstream_root,
-    upstream_candidates,
     verify_release_checkout,
 )
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def _git(root: Path, *args: str) -> str:
@@ -158,14 +158,27 @@ def test_release_without_parser_is_refused(release):
         verify_release_checkout(root, altered)
 
 
-def test_the_shipped_pin_is_read_by_the_released_reader():
+@pytest.fixture
+def shipped_reader_checkout() -> Path:
+    checkout = selected_upstream_root(PROJECT_ROOT)
+    if not (checkout / "src/gnn/importers.py").is_file():
+        reason = f"no checkout at {checkout} ships gnn.importers"
+        if (
+            "AILM_GNN_UPSTREAM" in os.environ
+            or os.environ.get("AILM_RELEASE_MANDATORY_ENVIRONMENT") == "1"
+            or checkout.exists()
+        ):
+            pytest.fail(reason)
+        pytest.skip(reason)
+    return checkout
+
+
+def test_the_shipped_pin_is_read_by_the_released_reader(shipped_reader_checkout):
     """The pin's reader is the one the pinned release ships, not a copy here."""
 
-    project = Path(__file__).resolve().parent.parent
-    checkout = default_upstream_root(upstream_candidates(project))
-    if not (checkout / "src/gnn/importers.py").is_file():
-        pytest.skip(f"no checkout at {checkout} ships gnn.importers")
-    pin = load_importer_pin(project / "gnn/upstream.json", checkout_root=checkout)
+    pin = load_importer_pin(
+        PROJECT_ROOT / "gnn/upstream.json", checkout_root=shipped_reader_checkout
+    )
     assert pin.repository.endswith("Generalized_Notation_Notation")
     assert re.fullmatch(r"v\d+\.\d+\.\d+", pin.tag)
     assert re.fullmatch(r"[0-9a-f]{40}", pin.commit)
@@ -185,17 +198,13 @@ def test_a_checkout_without_sources_is_refused(tmp_path):
         load_importer_pin(project / "gnn/upstream.json", checkout_root=tmp_path / "absent")
 
 
-def test_a_pin_without_a_tag_cannot_be_verified(tmp_path):
+def test_a_pin_without_a_tag_cannot_be_verified(tmp_path, shipped_reader_checkout):
     """The released reader accepts a tagless pin; custody cannot verify one."""
 
-    project = Path(__file__).resolve().parent.parent
-    checkout = default_upstream_root(upstream_candidates(project))
-    if not (checkout / "src/gnn/importers.py").is_file():
-        pytest.skip(f"no checkout at {checkout} ships gnn.importers")
     path = tmp_path / "pin.json"
     path.write_text(json.dumps({"commit": "0" * 40}), encoding="utf-8")
     with pytest.raises(UpstreamReleaseError, match="records no release tag"):
-        load_importer_pin(path, checkout_root=checkout)
+        load_importer_pin(path, checkout_root=shipped_reader_checkout)
 
 
 def test_explicit_upstream_selection_is_final(tmp_path, monkeypatch):
