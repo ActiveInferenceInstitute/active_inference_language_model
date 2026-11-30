@@ -51,43 +51,50 @@ Supporting files, none of which is a section:
 
 ## Rendering
 
-From the AILM project root, hydrate tokens and confirm none are unresolved:
+Use a disposable AILM checkout. The [sidecar setup](../guides/quickstart.md#7-render)
+routes it as `projects/working/active_inference_language_model` in the selected
+Template checkout. Hydration and rendering can replace tracked files under
+`output/`.
+
+Hydrate from the AILM root with its locked interpreter:
 
 ```bash
-.venv/bin/python scripts/z_generate_manuscript_variables.py
-! rg -n -F '{{' output/manuscript/
+TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/z_generate_manuscript_variables.py
 ```
 
-Figures must exist before rendering — every PNG named by
-`output/figures/figure_registry.json` must be present, and a missing one is a
-broken image in the PDF:
+The hydrator checks the complete resolved file set and verifies that each file
+matches the authored source with its registered substitutions. Continue after
+it succeeds. It writes the resolved manuscript to `output/manuscript/`.
+
+Every PNG named by `output/figures/figure_registry.json` must be present. Use
+figures verified against the same inputs, or generate them after hydration:
 
 ```bash
 MPLBACKEND=Agg .venv/bin/python scripts/generate_figures.py
 ```
 
-Then render from the template repository root, with the project addressed by its
-qualified sidecar name:
+Run Stage 03 from the Template root. The standard command invokes the Template
+hydrator before assembly:
 
 ```bash
-cd "$TEMPLATE_REPO_ROOT"
+cd "$AILM_TEMPLATE_ROOT"
 uv run --locked python scripts/pipeline/stage_03_render.py --project working/active_inference_language_model
 ```
 
-The template normally invokes `scripts/z_generate_manuscript_variables.py` before
-assembly. If its runtime admission requires a newer Python than AILM's own locked
-environment, hydrate explicitly from the AILM root:
+If the Template hydrator requires a newer interpreter than the AILM lock
+supports, render the freshly resolved tree with the existing trusted-local
+profile after running the AILM hydrator above:
 
 ```bash
-TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/z_generate_manuscript_variables.py
-! rg -n -F '{{' output/manuscript/
 cd "$AILM_TEMPLATE_ROOT"
 uv run --locked python scripts/pipeline/stage_03_render.py \
   --project working/active_inference_language_model --skip-manuscript-hydration
 ```
 
-Run the render command after hydration succeeds. The renderer consumes the generated
-Markdown in `output/manuscript/`. Edit the authored sections here to change the paper.
+The [corrective author preview](https://github.com/ActiveInferenceInstitute/active_inference_language_model/issues/41#issuecomment-7269487145)
+used this route with verified manuscript files, figures, and supporting
+documents. For publication acceptance, follow the
+[release checklist](../method/release_checklist.md).
 
 Read the resulting PDF before believing it. A single pass can leave `??` in place of
 cross-references, and mangled math inside a theorem environment does not show up in
