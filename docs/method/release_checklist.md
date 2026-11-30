@@ -16,12 +16,12 @@ regenerated output checkpoint, exact tested distributions and a clean `full`
 receipt with `publication_acceptance: true`. Independent exact-product QA and
 final review complete local acceptance. A public release additionally requires
 the authorized tag, push and verified archive; local acceptance does not perform
-those actions. Version consistency checks cover four
-files and one lock (`pyproject.toml`, `src/ailm/__init__.py`, `CITATION.cff`,
-`docs/manuscript/config.yaml`, and the `ailm` entry in `uv.lock`);
+those actions.
 `tests/test_release_orchestration.py::test_the_citation_file_stays_in_step_with_the_paper`
-refuses drift among the first four and `uv lock --check` refuses a
-stale lock.
+checks version parity across `pyproject.toml`, `src/ailm/__init__.py`,
+`CITATION.cff`, and `docs/manuscript/config.yaml`. `uv lock --check` refuses
+a stale lock. `tests/test_availability_disclosure.py` also checks that the
+`.zenodo.json` version matches the citation and package versions.
 
 Version `1.0.0` has taken the public route: tag `v1.0.0` on `main`, a published
 GitHub release carrying the accepted asset set, and a published Zenodo record
