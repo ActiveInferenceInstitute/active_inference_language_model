@@ -873,7 +873,8 @@ class _SourceBlocks(HTMLParser):
 
 def _source(tmp_path: Path) -> Path:
     claims = json.loads((ROOT / "data/claims.json").read_text())["claims"]
-    source = tmp_path / "extension_protocols.md"
+    source = tmp_path / "docs" / "reference" / "extension_protocols.md"
+    source.parent.mkdir(parents=True)
     source.write_text(
         hydrate(
             (ROOT / "docs/reference/extension_protocols.md").read_text(),
@@ -904,6 +905,8 @@ def test_complete_relocated_package_and_production_mutations(tmp_path):
     page = relocated / "docs__extension_protocols.html"
     html = page.read_text()
     inventory = HtmlInventory(html)
+    assert "context/docs/design/README.md" in inventory.targets
+    assert any(href.startswith("reference__data_statement.html#") for href in inventory.targets)
     assert not any(href.startswith("../") for href in inventory.targets)
     assert all(
         "context/" in href
@@ -1115,13 +1118,15 @@ def test_mapping_preserves_provider_bytes_except_registered_attribute_values():
         'href="#5-ownership-grant-boundaries-and-what-this-milestone-did-not-do"',
         'href="#provider-id"',
     )
-    assert context_source("design/") == "docs/design/README.md"
+    assert context_source("../design/") == "docs/design/README.md"
+    assert context_source("data_statement.md") == "docs/reference/data_statement.md"
+    assert context_source("../../src/ailm/benchmarks/README.md") == "src/ailm/benchmarks/README.md"
     with pytest.raises(ValueError, match="unregistered"):
         context_source("absent.md")
     with pytest.raises(ValueError, match="unregistered supporting context fragment"):
-        relocate_protocol_html('<a href="README.md#absent">link</a>', "data-id", "data.html")
+        relocate_protocol_html('<a href="../README.md#absent">link</a>', "data-id", "data.html")
     with pytest.raises(ValueError, match="unsupported local supporting query"):
-        relocate_protocol_html('<a href="README.md?query">link</a>', "data-id", "data.html")
+        relocate_protocol_html('<a href="../README.md?query">link</a>', "data-id", "data.html")
     remote = '<a href="https://example.org/source#section">source</a>'
     assert relocate_protocol_html(remote, "data-id", "data.html") == remote
 
