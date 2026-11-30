@@ -797,7 +797,7 @@ def provider_asset(href: str) -> str | None:
 def context_source(href: str) -> str:
     """Resolve one protocol link to its registered, directly referenced source."""
     path = unquote(urlsplit(href).path)
-    source = posixpath.normpath(posixpath.join("docs", path))
+    source = posixpath.normpath(posixpath.join("docs/reference", path))
     if path.endswith("/"):
         source += "/README.md"
     if source not in CONTEXT_SOURCES:
