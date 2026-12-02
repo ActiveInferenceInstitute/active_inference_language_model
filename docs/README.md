@@ -51,24 +51,13 @@ The [gate design](development/gate_design.md) defines `VACUOUS`, `UNREACHABLE`,
 
 ## Manuscript source files
 
-The [manuscript directory](manuscript/README.md) records assembly and render
-rules. The [source syntax](manuscript/SYNTAX.md) and
-[publication status](manuscript/MANUSCRIPT_STATUS.md) describe the paper inputs
-and qualification. Read its [abstract](manuscript/00_abstract.md),
-[introduction](manuscript/01_introduction.md), [background](manuscript/02_background.md),
-[methods](manuscript/03_methods.md), [results](manuscript/04_results.md),
-[discussion](manuscript/05_discussion.md), [related work](manuscript/06_related_work.md),
-[reproducibility](manuscript/07_reproducibility.md), and
-[conclusion](manuscript/08_conclusion.md).
-
-The supplements cover [audit trails](manuscript/98_supplement_audit_trails.md),
-[channel factorial design](manuscript/98_supplement_channel_factorial.md),
-[complexity](manuscript/98_supplement_complexity.md),
-[external benchmarks](manuscript/98_supplement_external_benchmarks.md),
-[Lean proofs](manuscript/98_supplement_lean.md), and
-[statistical methods](manuscript/98_supplement_statistics.md). The
-[references section](manuscript/99_references.md) and
-[LaTeX preamble](manuscript/preamble.md) are renderer inputs.
+- [Published edition](manuscript/README.md#published-edition) provides the DOI,
+  release assets, and the path to the checkout's PDF snapshot.
+- [Section and supplement index](manuscript/README.md#sections) links to the
+  authored manuscript and its supporting files.
+- [Rendering instructions](manuscript/README.md#rendering) describe the
+  docxology/template sidecar route. [Release qualification](method/release_checklist.md)
+  covers the evidence and checks for publication.
 
 ## Repository resources
 

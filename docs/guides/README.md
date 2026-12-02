@@ -5,6 +5,8 @@
 - [FAQ](faq.md) answers common questions about the discrete models and the
   evidence behind them.
 - [Troubleshooting](troubleshooting.md) covers setup, JAX, and gate failures.
+  Use the [isolated CPU profiles](troubleshooting.md#the-project-lock-cannot-install-jaxlib-on-python-314-or-315)
+  on current `main` to check Python 3.14 or 3.15.
 - [Contributor instructions](agent_instructions.md) describe the project's
   working rules and command conventions.
 - [Extension guide](forking_guide.md) explains how to reuse the staged-build
