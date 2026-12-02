@@ -1,8 +1,8 @@
 # `docs/provenance/` — where every byte came from
 
-One document, [`sources.md`](sources.md): for each corpus, paper, derived training
-artifact and frozen evaluation input, the source identity, license, digests,
-generator and derivation choices. Runtime packaging and evaluation evidence are
+[Input provenance](sources.md) records the identity, license, digests,
+and derivation choices for corpora, papers, derived training artifacts,
+and frozen evaluation inputs. Runtime packaging and evaluation evidence are
 separate: selected canonical `data/` artifacts are packaged explicitly, while
 raw GUM evaluation text and measured reports are not wheel resources.
 
@@ -62,6 +62,14 @@ Run from the project root, with the project's own interpreter.
 # Plus a full byte-level check of each deposited PDF
 .venv/bin/python -I scripts/verify_reference_sources.py --full-files --require-pdfinfo
 ```
+
+## Historical records
+
+The [decision chronology](decisions.md) records the project's scientific and
+technical decisions. The [development history](development_history.md),
+[archived handoff](../../HANDOFF.md), and [ISA outline](../../ISA.md) preserve
+earlier project context. Use the [documentation hub](../README.md) for current
+instructions.
 
 ## More information
 
