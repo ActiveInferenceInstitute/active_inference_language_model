@@ -75,14 +75,14 @@ reader comparing repositories should not assume a shared setup action is in play
 
 The canonical pin is [`../../gnn/upstream.json`](../../gnn/upstream.json), schema
 `gnn-importer-pin/v1`: repository
-`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.4.0`, commit
-`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`. The `gnn` arm materializes that
+`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.4.1`, commit
+`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`. The `gnn` arm materializes that
 release's `src/` with `scripts/fetch_gnn_upstream.py` into the Git-ignored
 `refs/gnn-upstream/checkout`, refuses a checkout whose HEAD, tag ref or source
-bytes disagree with the pin, and then runs three steps in order:
-`gnn-importer-check` — `python -m gnn.importers check --repo .`, the estate's one
-pin reader, imported from the checkout just verified — then
-`scripts/verify_gnn_release.py`, then `tests/test_gnn_conformance.py`.
+bytes disagree with the pin. The next step runs `scripts/verify_gnn_release.py`
+before `gnn-importer-check`, which invokes `python -m gnn.importers check --repo .`
+using the reader from the verified checkout. The final step runs
+`tests/test_gnn_conformance.py` with upstream interoperability required.
 
 The reader is the release's own, not a copy: `v5.1.0` is the first pin in this
 repository that contains `src/gnn/importers.py`, so the interim reader in
