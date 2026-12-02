@@ -61,6 +61,30 @@ makes the difference; `.venv/bin/python` removes the remaining ambiguity.
 
 ---
 
+## The project lock cannot install jaxlib on Python 3.14 or 3.15
+
+The publication environment uses Python 3.12 and its pinned jaxlib wheel.
+Use the [quickstart](quickstart.md) for the standard setup.
+
+For Linux x86-64 CPU compatibility checks, put uv on PATH and invoke the
+diagnostic with each target interpreter from the repository root.
+
+```bash
+python3.14 -I -S scripts/check_python_portability.py
+python3.15 -I -S scripts/check_python_portability.py
+```
+
+Each run installs its hash-pinned wheels in a fresh temporary environment and
+exercises the existing PyMDP agent, factorization, prior coupling, policy
+inference, and failure-path checks. It uses the selected interpreter throughout.
+Set `TMPDIR` if the default temporary location has less than 1 GiB available.
+
+The diagnostic preserves the project's default environment, dependency lock, and
+recorded claims. The [release checklist](../method/release_checklist.md) governs
+qualification of a changed scientific runtime.
+
+---
+
 ## Both `cpython-312` and `cpython-313` `.pyc` files under `__pycache__`
 
 **Symptom.** `src/ailm/**/__pycache__/` contains bytecode for two Python minor
