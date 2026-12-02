@@ -319,8 +319,8 @@ These installation instructions target the versioned public release `v1.0.0`.
 git clone --branch v1.0.0 https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model.git active_inference_language_model
 cd active_inference_language_model
 
-# Install (supports Python >=3.11; the maintained development environment uses 3.12 and uv)
-uv sync
+# Prepare the published checkout with its locked Python 3.12 environment.
+uv sync --locked
 
 # Run the full suite against the project's own interpreter.
 # Never `uv run pytest` here — in this sidecar it can resolve to a system
@@ -329,6 +329,9 @@ uv sync
 .venv/bin/python scripts/build_web_ailm.py
 .venv/bin/python -m pytest tests/ -v --cov=ailm --cov-report=term-missing
 ```
+
+The current `main` checkout also includes isolated Linux x86-64 CPU checks
+for CPython 3.14 and 3.15. [Python compatibility checks](docs/guides/troubleshooting.md#the-project-lock-cannot-install-jaxlib-on-python-314-or-315)
 
 ---
 

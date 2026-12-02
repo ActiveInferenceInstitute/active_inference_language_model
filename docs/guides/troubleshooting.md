@@ -77,7 +77,8 @@ python3.15 -I -S scripts/check_python_portability.py
 Each run installs its hash-pinned wheels in a fresh temporary environment and
 exercises the existing PyMDP agent, factorization, prior coupling, policy
 inference, and failure-path checks. It uses the selected interpreter throughout.
-Set `TMPDIR` if the default temporary location has less than 1 GiB available.
+Set `TMPDIR` to a writable location with space for the downloaded wheels and
+temporary environment.
 
 The diagnostic preserves the project's default environment, dependency lock, and
 recorded claims. The [release checklist](../method/release_checklist.md) governs

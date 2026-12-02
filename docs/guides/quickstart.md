@@ -16,7 +16,7 @@ Unfamiliar term along the way (a level name, a gate verdict, `{{TOKEN}}`,
 | Requirement | Pin | Checked with |
 |---|---|---|
 | Python | `3.12` — the pin lives in `.python-version` | `.venv/bin/python --version` |
-| [`uv`](https://github.com/astral-sh/uv) | any recent release | `uv sync --dry-run` |
+| [`uv`](https://github.com/astral-sh/uv) | `0.12.0` in hosted CI | `uv --version` |
 | Pandoc | needed only for the render step | `pandoc --version` |
 | XeLaTeX (TeX Live) | needed only for the render step | `xelatex --version` |
 | `mmdc` (mermaid-cli) | needed only if a manuscript section contains a ` ```mermaid ` block | `mmdc --version` |
@@ -26,6 +26,9 @@ Unfamiliar term along the way (a level name, a gate verdict, `{{TOKEN}}`,
 | Ollama, every declared probe, and a warmed call store | needed by the full profile's live cache audit and coverage run | see [Before running the `full` release profile](#before-running-the-full-release-profile) |
 | Hosted acquisition credential | `OPENROUTER_API_KEY` is needed by the synthetic and in-context producers before clean release verification; keep it in a protected operator context, never committed | `test -n "${OPENROUTER_API_KEY:-}"` checks presence without printing the key |
 | A `docxology/template` checkout | needed only for the render step — it provides the `infrastructure` package | see [`rendering_pipeline.md`](../method/rendering_pipeline.md) |
+
+For CPython 3.14 or 3.15 on Linux x86-64, use the isolated CPU profiles on a
+current `main` checkout. [Python compatibility checks](troubleshooting.md#the-project-lock-cannot-install-jaxlib-on-python-314-or-315)
 
 Start with the offline demos below. Rendering needs the template toolchain;
 full-suite and publication acceptance additionally need the declared corpus,
