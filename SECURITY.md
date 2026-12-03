@@ -17,12 +17,20 @@ ignored.
 
 ## Scope
 
-AILM is a research codebase (discrete probabilistic language models built on
-`pymdp`) with no network service, no user authentication, and no production
-deployment. Realistic concerns are things like:
+AILM is a research codebase for discrete probabilistic language models built
+on `pymdp`. Its interactive dashboard serves local HTTP on a loopback address
+and authenticates inference requests with a per-process API token. The
+dashboard is intended for local inspection. Benchmark tools can connect to a
+local Ollama server or a configured hosted provider. [Dashboard security model](src/ailm/dashboard/README.md) · [Configuration reference](docs/reference/configuration.md)
+
+Report security issues such as:
 
 - unsafe deserialization or path handling in the data-loading and
   vendoring scripts (`scripts/`, `src/ailm/corpus/`),
+- violations of the dashboard's loopback, request-authentication, or request
+  isolation controls,
+- exposure of provider credentials or failures in benchmark budget and
+  cache-integrity controls,
 - supply-chain issues in a pinned dependency (see `pyproject.toml` and
   `uv.lock`), or
 - a vulnerability in a vendored or archived artifact under `vendor/`.
