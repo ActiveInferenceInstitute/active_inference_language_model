@@ -421,6 +421,29 @@ pair you are comparing before widening a tolerance. See
 
 ---
 
+## A pinned raw corpus input is missing
+
+Use the [upstream source list](../../vendor/README.md) to restore the raw
+inputs for regeneration. Fetch the archive pinned by
+[the Brown source constants](../../src/ailm/corpus/brown.py), and point
+`AILM_BROWN_SOURCE_ZIP` at that file. The Czech-PDTC source table
+[`UD_CZECH_PDTC_SHARDS`](../../src/ailm/corpus/ud_czech.py) gives the pinned URL
+and filename for each split.
+
+From the project root, print the release inventory before regenerating counts.
+
+```bash
+AILM_BROWN_SOURCE_ZIP=/path/to/brown.zip \
+  .venv/bin/python scripts/list_raw_corpus_inputs.py --project-root .
+```
+
+The inventory checks the Brown archive and lists the expected paths, sizes and
+SHA-256 values for the remaining raw inputs. Compare the staged files to those
+values before running a generator. This preflight is read-only. Publication
+verification checks the original call store and recorder bindings separately.
+
+---
+
 ## `FileNotFoundError`: a vendored counts artifact is missing
 
 **Symptom.** `Brown counts not found at …/vendor/brown_counts.json` or
