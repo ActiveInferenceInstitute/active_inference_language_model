@@ -56,7 +56,7 @@ command with `.venv/bin/python` — never `uv run` in this sidecar (see
 | `generate_synthetic_counts.py` | Generate the stipulated synthetic letter-bigram artifact | `ailm.levels.synthetic` | `.venv/bin/python scripts/generate_synthetic_counts.py` |
 | `generate_synthetic_phone_counts.py` | Generate the stipulated synthetic phone-bigram artifact | `ailm.levels.synthetic` | `.venv/bin/python scripts/generate_synthetic_phone_counts.py` |
 | `generate_word_counts.py` | Generate the vendored Stage 3 word artifact from the NLTK Brown corpus | `ailm.corpus.brown` | `.venv/bin/python scripts/generate_word_counts.py` |
-| `list_raw_corpus_inputs.py` | Describe the exact ignored raw-corpus files consumed by release replay | `ailm.corpus.*` | `.venv/bin/python scripts/list_raw_corpus_inputs.py` |
+| `list_raw_corpus_inputs.py` | Describe the exact ignored raw-corpus files consumed by release replay | `ailm.corpus.*` | `.venv/bin/python scripts/list_raw_corpus_inputs.py --project-root .` |
 | `orchestrate_claim_recorders.py` | Run the complete dynamically discovered claims-recorder inventory by phase | `ailm.replay_provenance` | `.venv/bin/python scripts/orchestrate_claim_recorders.py core\|network\|formal\|aggregate` |
 | `precheck_confirmatory_replication.py` | Decision-79 confirmatory replication precheck — prep only, no scoring; exits 1 by design now that decision 111 spent the population, and still refuses a second pass loudly | `ailm.statistics` | `.venv/bin/python scripts/precheck_confirmatory_replication.py` |
 | `probe_budgeted_attention.py` | Kill-check for budgeted attention: is adaptive selection worth its inference? | `ailm.levels.letter`, `ailm.levels.phoneme` | `.venv/bin/python scripts/probe_budgeted_attention.py` |
