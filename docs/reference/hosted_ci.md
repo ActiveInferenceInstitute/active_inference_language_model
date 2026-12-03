@@ -75,8 +75,8 @@ reader comparing repositories should not assume a shared setup action is in play
 
 The canonical pin is [`../../gnn/upstream.json`](../../gnn/upstream.json), schema
 `gnn-importer-pin/v1`: repository
-`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.4.1`, commit
-`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`. The `gnn` arm materializes that
+`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v6.0.0`, commit
+`574a43ed25670d52e1e6c0a8418ab25cb2f47041`. The `gnn` arm materializes that
 release's `src/` with `scripts/fetch_gnn_upstream.py` into the Git-ignored
 `refs/gnn-upstream/checkout`, refuses a checkout whose HEAD, tag ref or source
 bytes disagree with the pin. The next step runs `scripts/verify_gnn_release.py`
