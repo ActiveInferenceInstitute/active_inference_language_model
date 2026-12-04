@@ -66,6 +66,45 @@ writes `.venv/`. Dependency selection:
   happens. That is correct behavior, not damage: the interoperability test then
   skips instead of running. Re-add it with `uv sync --extra gnn-interop`.
 
+### Install the published wheel with maintained dependencies
+
+For a CPU installation of the published wheel, use a separate environment and
+export the runtime dependencies from a maintained source checkout. The example
+uses the reviewed `main` lock at `c1f11d30674ebac85f4739283ca5be6f9099e155`.
+That lock selects the updated NLTK, Pillow, urllib3, setuptools, and certifi
+versions. The wheel and its checksum come from the GitHub release. The commands
+below use GitHub CLI and `sha256sum` on Linux with CPython `3.12`.
+[Reviewed source](https://github.com/ActiveInferenceInstitute/active_inference_language_model/tree/c1f11d30674ebac85f4739283ca5be6f9099e155) · [Published wheel](https://github.com/ActiveInferenceInstitute/active_inference_language_model/releases/tag/v1.0.0)
+
+Run from that maintained checkout. The lock export provides hashes for the
+selected runtime wheels. Install the checksum-verified AILM wheel after those
+dependencies and check that its metadata accepts the resolved environment.
+
+```bash
+(
+  set -e
+  work_dir=$(mktemp -d)
+  uv export --locked --no-dev --no-emit-project \
+    --output-file "$work_dir/requirements.txt"
+  gh release download v1.0.0 \
+    --repo ActiveInferenceInstitute/active_inference_language_model \
+    --pattern 'ailm-1.0.0-py3-none-any.whl' --pattern SHA256SUMS \
+    --dir "$work_dir"
+  cd "$work_dir"
+  awk '$2 == "ailm-1.0.0-py3-none-any.whl"' SHA256SUMS | sha256sum -c -
+  uv venv --python 3.12 venv
+  uv pip install --no-build --python venv/bin/python --require-hashes \
+    --requirements requirements.txt
+  uv pip install --no-deps --python venv/bin/python ailm-1.0.0-py3-none-any.whl
+  uv pip check --python venv/bin/python
+  printf 'Installed wheel environment %s/venv\n' "$work_dir"
+)
+```
+
+This workflow checks installation compatibility for the published wheel with
+the maintained CPU dependencies. Use the archived source and its release
+instructions for historical reproduction. [Release checklist](../method/release_checklist.md)
+
 ## 1a. Sanity-check the install with the offline demo
 
 Before touching gates, figures, or the render pipeline, confirm the install
