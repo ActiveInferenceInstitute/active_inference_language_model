@@ -3,5 +3,16 @@
   "repository": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
   "tag": "v6.0.0",
   "commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
-  "recorded": "2026-12-03"
+  "recorded": "2026-12-03",
+  "spec_files": [
+    "gnn/models/L1_letter.gnn.md",
+    "gnn/models/L1g_letter_generation.gnn.md",
+    "gnn/models/L2a_phoneme_sequence.gnn.md",
+    "gnn/models/L2b_grapheme_to_phoneme.gnn.md",
+    "gnn/models/L3_word.gnn.md",
+    "gnn/models/L4_case.gnn.md",
+    "gnn/models/L5_clause.gnn.md",
+    "gnn/models/L5w_clause_widened.gnn.md",
+    "gnn/models/L6_narrative.gnn.md"
+  ]
 }
