@@ -13,7 +13,14 @@ arm. After `scripts/verify_gnn_release.py`, it runs
 `AILM_REQUIRE_GNN_INTEROP=1`, so a missing pin or parser fails instead of
 skipping.
 
-The reader that parses the pin, the pointer and every `*.gnn.md` is
+The pin lists the nine conforming models under `gnn/models/` in `spec_files`,
+so the shared reader validates exactly those and never the deliberate-defect
+specs under `gnn/mutations/`, which must fail and are exercised by the
+repository's own mutation harness instead. Without the list the reader would
+discover all 25 `*.gnn.md` files and report the one mutation its type checker
+rejects as a repository failure.
+
+The reader that parses the pin, the pointer and the listed specs is
 `gnn.importers` from the pinned release — the same module
 `docs/workflows/gnn-fep.md` in `Generalized_Notation_Notation` binds every
 importer to. It shipped in `v5.1.0`, so this repository's interim pin reader,
