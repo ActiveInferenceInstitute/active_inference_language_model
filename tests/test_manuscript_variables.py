@@ -146,7 +146,7 @@ def _write_project(tmp_path, claims: dict, config: dict | None = None):
     (tmp_path / "data" / "literature_search.json").write_bytes(
         (PROJECT_ROOT / "data" / "literature_search.json").read_bytes()
     )
-    docs = tmp_path / "docs"
+    docs = tmp_path / "docs" / "provenance"
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "decisions.md").write_text(
         "# Fixture decisions\n\n"
