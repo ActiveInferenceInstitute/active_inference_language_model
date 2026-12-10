@@ -26,7 +26,8 @@ def pytest_configure(config: pytest.Config) -> None:
 
     config.addinivalue_line(
         "markers",
-        "publication_context: requires retained private publication history, raw inputs, or original-source proofs; mandatory in full",
+        "publication_context: requires retained private publication history, raw inputs, "
+        "original-source proofs, or the recorded measurement environment; mandatory in full",
     )
     config.addinivalue_line(
         "markers",
