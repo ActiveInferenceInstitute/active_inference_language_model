@@ -99,6 +99,10 @@ separates AILM's reader from the upstream Markdown parser.
 
 ## What the hosted workflow does not run
 
+The portable `quick` profile verifies the live JAX precision and dependency
+pins, plus the presence of the recorded platform metadata. The `full` profile
+also verifies that the release host matches the recorded measurement architecture.
+
 The `full` profile is publication acceptance, and it is not a hosted arm: it
 consumes the ignored machine-local external-call cache, rechecks a sample against
 a reachable Ollama server serving every declared probe, requires a clean
