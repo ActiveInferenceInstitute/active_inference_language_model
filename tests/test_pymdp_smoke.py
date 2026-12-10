@@ -212,7 +212,7 @@ class TestAllSmokeTests:
 
 
 class TestNumericEnvironment:
-    """The recorded numeric environment must still describe this interpreter.
+    """Check the live numeric runtime and the recorded publication environment.
 
     The manuscript's build-determinism caveat rests on pymdp computing in
     float32 under JAX defaults, and the Stage 0 recorder pins the live
@@ -257,13 +257,20 @@ class TestNumericEnvironment:
             "inferactively-pymdp"
         )
 
-    def test_recorded_platform_is_provenance_not_prophecy(self):
-        """The platform strings are record-time provenance; only the machine
-        architecture is asserted against the live host, because an arm64 to
-        x86_64 move genuinely changes the float story while an OS patch does not.
-        """
+    def test_recorded_platform_provenance_is_present(self):
+        for label in ("env_machine", "env_platform"):
+            recorded = self._recorded(label)
+            assert isinstance(recorded, str) and recorded.strip(), label
+
+    @pytest.mark.publication_context
+    def test_recorded_architecture_matches_release_host(self):
+        """Release acceptance requires the architecture used to measure the claims."""
         import platform
 
-        assert self._recorded("env_machine") == platform.machine()
-        recorded_platform = self._recorded("env_platform")
-        assert isinstance(recorded_platform, str) and recorded_platform
+        recorded_machine = self._recorded("env_machine")
+        release_machine = platform.machine()
+        assert recorded_machine == release_machine, (
+            f"Recorded numeric architecture {recorded_machine!r} differs from "
+            f"the release host {release_machine!r}. Requalify the measurements "
+            "before publishing from this architecture."
+        )
