@@ -574,7 +574,15 @@ def connected_replay_source(tmp_path: Path):
         json.dumps(ledger).encode()
     ).hexdigest()
     (root / "data/publication_derivative.json").write_text(json.dumps(declaration))
-    (root / "pyproject.toml").write_bytes((PROJECT_ROOT / "pyproject.toml").read_bytes())
+    # The live side of this fixture represents a publication URL change to
+    # the frozen package, even when the development checkout has new pins.
+    published_package = original_package.replace(
+        b"[project.urls]\n",
+        b'[project.urls]\nFixture = "https://example.invalid/ailm"\n',
+        1,
+    )
+    assert published_package != original_package, "the fixture must exercise a URL change"
+    (root / "pyproject.toml").write_bytes(published_package)
     return root, ledger, content, original_package
 
 
