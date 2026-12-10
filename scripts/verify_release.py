@@ -902,10 +902,20 @@ def build_steps(
     toolchain: Mapping[str, object] | None = None,
     publication_derivative: Path | None = None,
     derivative_output: Path | None = None,
+    quick_workers: int | None = None,
 ) -> tuple[Step, ...]:
-    """Return the deterministic command inventory for a profile."""
+    """Return the deterministic command inventory for a profile.
+
+    ``quick_workers`` overrides the quick test step's ``pytest-xdist`` worker
+    count (``0`` runs the step in one process); ``None`` keeps
+    :func:`_quick_test_workers`.
+    """
     if publication_derivative is not None and profile != "full":
         raise ValueError("--publication-derivative is valid only with the full profile")
+    if quick_workers is not None and (
+        profile != "quick" or isinstance(quick_workers, bool) or quick_workers < 0
+    ):
+        raise ValueError("--workers is valid only with the quick profile and must be >= 0")
     resolved_toolchain = _toolchain_state(check_versions=True) if toolchain is None else toolchain
     uv = _tool_path(resolved_toolchain, "uv")
     lake = _tool_path(resolved_toolchain, "lake")
@@ -1016,7 +1026,7 @@ def build_steps(
                         "-q",
                         "--no-cov",
                         "-n",
-                        str(_quick_test_workers()),
+                        str(_quick_test_workers() if quick_workers is None else quick_workers),
                         # The documentation checks are the docs arm; ignoring the file
                         # here keeps one hosted job per check without adding a pytest
                         # marker, which would change pyproject.toml and therefore the
@@ -3043,12 +3053,15 @@ def run_profile(
     keep_going: bool = False,
     development_allow_dirty_full: bool = False,
     publication_derivative: Path | None = None,
+    quick_workers: int | None = None,
 ) -> dict[str, object]:
     """Run ``profile`` and write its complete receipt."""
     if development_allow_dirty_full and profile != "full":
         raise ValueError("--development-allow-dirty-full is valid only with the full profile")
     if publication_derivative is not None and profile != "full":
         raise ValueError("--publication-derivative is valid only with the full profile")
+    if quick_workers is not None and (profile != "quick" or quick_workers < 0):
+        raise ValueError("--workers is valid only with the quick profile and must be >= 0")
     startup_error = _isolated_startup_error()
     if startup_error is not None:
         raise RuntimeError(startup_error)
@@ -3129,6 +3142,7 @@ def run_profile(
             toolchain=initial_toolchain,
             publication_derivative=publication_derivative,
             derivative_output=logs_dir / "publication-derivative",
+            quick_workers=quick_workers,
         )
     )
     if not _receipt_destination_is_safe(
@@ -3396,6 +3410,15 @@ def _parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--workers",
+        type=int,
+        metavar="N",
+        help=(
+            "quick only: pytest-xdist worker count for the quick test step "
+            "(0 runs it in one process; default: half the cores, 1 to 4)"
+        ),
+    )
+    parser.add_argument(
         "--list",
         action="store_true",
         help="print the command inventory without executing it",
@@ -3428,6 +3451,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 template_root=template_root,
                 toolchain=toolchain,
                 publication_derivative=args.publication_derivative,
+                quick_workers=args.workers,
             )
             _validate_step_graph(steps)
         except (RuntimeError, ValueError) as error:
@@ -3448,6 +3472,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             keep_going=args.keep_going,
             development_allow_dirty_full=args.development_allow_dirty_full,
             publication_derivative=args.publication_derivative,
+            quick_workers=args.workers,
         )
     except (RuntimeError, ValueError) as error:
         print(f"release orchestration error: {error}", file=sys.stderr)

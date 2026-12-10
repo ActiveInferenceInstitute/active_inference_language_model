@@ -4498,6 +4498,32 @@ def test_quick_worker_count_follows_the_host_and_stays_bounded():
     assert module._quick_test_workers() == max(1, min(4, (os.cpu_count() or 1) // 2))
 
 
+def test_quick_workers_option_overrides_only_the_quick_test_step():
+    """``--workers N`` sets the quick step's ``-n``; 0 is one process; default unchanged."""
+    module = _module()
+
+    def quick_n(**kwargs):
+        step = next(s for s in module.build_steps("quick", **kwargs) if s.name == "tests-quick")
+        return step.argv[step.argv.index("-n") + 1]
+
+    assert quick_n() == str(module._quick_test_workers())
+    assert quick_n(quick_workers=None) == str(module._quick_test_workers())
+    assert quick_n(quick_workers=0) == "0"
+    assert quick_n(quick_workers=3) == "3"
+    default = [s.argv for s in module.build_steps("quick")]
+    serial = [s.argv for s in module.build_steps("quick", quick_workers=0)]
+    assert [a for a, b in zip(default, serial, strict=True) if a != b] == [
+        next(s.argv for s in module.build_steps("quick") if s.name == "tests-quick")
+    ]
+    for profile, workers in (("full", 0), ("measurement", 2), ("quick", -1), ("quick", True)):
+        with pytest.raises(ValueError, match="--workers is valid only with the quick profile"):
+            module.build_steps(profile, quick_workers=workers)
+    with pytest.raises(ValueError, match="--workers is valid only with the quick profile"):
+        module.run_profile("full", quick_workers=0)
+    assert module._parser().parse_args(["quick", "--workers", "0"]).workers == 0
+    assert module._parser().parse_args(["quick"]).workers is None
+
+
 def test_quick_context_filter_has_real_collection_controls(tmp_path):
     template = tmp_path / "template"
     _init_template_repository(template)
