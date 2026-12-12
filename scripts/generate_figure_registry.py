@@ -387,12 +387,14 @@ def load_alt_texts(project_root: Path = _PROJECT_ROOT) -> dict[str, str]:
 
 def _verify_published_registry(path: Path, expected: dict[str, object]) -> None:
     """Authenticate and compare the exact registry consumed by the renderer."""
-    from scripts._artifact_io import read_strict_json_regular_file
+    from scripts._artifact_io import AuthenticatedFileError, read_strict_json_regular_file
 
     try:
         published, _ = read_strict_json_regular_file(path, description="published figure registry")
-    except FileNotFoundError as error:
-        raise ValueError(f"{path} is absent; publish the figure registry first") from error
+    except AuthenticatedFileError as error:
+        if isinstance(error.__cause__, FileNotFoundError):
+            raise ValueError(f"{path} is absent; publish the figure registry first") from error
+        raise
     if published != expected:
         raise ValueError(f"{path} differs from the authenticated figure registry; regenerate it")
 
