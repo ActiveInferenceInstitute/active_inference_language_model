@@ -245,8 +245,14 @@ def test_real_tiny_measurement_records_atomically_to_only_its_isolated_ledger(
         recorder.publish_measurement(altered, binding, ledger, report, population)
 
 
-def test_recorder_cli_does_not_offer_a_population_limit():
-    script = ROOT / "scripts" / "record_connected_gum_claims.py"
+def test_recorder_cli_does_not_offer_a_population_limit(tmp_path):
+    # The recorder derives its lock from the script's project root. Run the
+    # real entry point in a temporary root so other pytest workers can record.
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    script = scripts / "record_connected_gum_claims.py"
+    shutil.copyfile(ROOT / "scripts" / script.name, script)
+    shutil.copyfile(ROOT / "scripts" / "_artifact_io.py", scripts / "_artifact_io.py")
     result = subprocess.run(
         [sys.executable, str(script), "--limit", "1"], capture_output=True, text=True
     )
