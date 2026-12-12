@@ -31,6 +31,7 @@ from scripts.generate_figure_registry import (  # noqa: E402
     SCHEMA_VERSION,
     FigureSpec,
     _is_manuscript_section,
+    _verify_published_registry,
     build_specs,
     collect_manuscript_figures,
     load_provenance,
@@ -331,6 +332,31 @@ def test_registry_rejects_a_fifo_receipt_in_a_bounded_real_process(tmp_path: Pat
     assert result.returncode != 0
     assert "must be a regular file" in result.stderr
     assert receipt.is_fifo()
+
+
+def test_published_registry_verification_checks_every_entry_without_writing(tmp_path):
+    path = tmp_path / "figure_registry.json"
+    expected = {
+        "schema_version": SCHEMA_VERSION,
+        "figures": [{"label": "fig:a", "metadata": {"alt_text": "An observed trace."}}],
+    }
+    with pytest.raises(ValueError, match="publish the figure registry first"):
+        _verify_published_registry(path, expected)
+    assert not path.exists()
+
+    for published in (
+        expected,
+        {**expected, "figures": [{"label": "fig:a", "metadata": {"alt_text": "Another trace."}}]},
+        {**expected, "figures": [*expected["figures"], {"label": "fig:extra"}]},
+    ):
+        content = json.dumps(published).encode()
+        path.write_bytes(content)
+        if published == expected:
+            _verify_published_registry(path, expected)
+        else:
+            with pytest.raises(ValueError, match="differs from the authenticated figure registry"):
+                _verify_published_registry(path, expected)
+        assert path.read_bytes() == content
 
 
 # ── The published artifact ───────────────────────────────────────────────────
