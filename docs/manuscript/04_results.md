@@ -15,9 +15,9 @@ The original local protocol excluded {{CONNECTED_GUM_EXCLUDED_DOCUMENTS}}
 development documents from the frozen UD English-GUM input [@zeldes2017gum].
 The corrective replay scores the same {{CONNECTED_GUM_DOCUMENTS}} already
 observed documents after repairing the handling of token boundaries.
-It therefore supplies no new held-out test. The interval compares the two
-arms of the corrected runtime. It does not estimate the change from the
-historical implementation. Model parameters and train-only bridges remain
+It therefore supplies no new held-out test. The interval compares the integrated
+and channel-disabled arms under the corrected schedule. It does not estimate
+the change from the historical implementation. Model parameters and train-only bridges remain
 fixed at the original settings, including connection strength
 {{CONNECTED_GUM_STRENGTH}}. The connected arm is called `integrated` in the recorded data. Its comparator
 disables every named channel while retaining the same raw observation encoder,
