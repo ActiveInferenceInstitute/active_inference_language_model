@@ -385,7 +385,7 @@ BY-SA 4.0, and the CMUdict counts retain the upstream BSD-2-Clause notice.
 and `LICENSE` states the commercial-use boundary the two non-commercial
 artifacts impose on the distributed wheel.
 
-The recorded environment names an `{{ENV_MACHINE}}` workstation
+The historical Stage 0 inventory records an `{{ENV_MACHINE}}` workstation
 (`{{ENV_PLATFORM}}`) and the pinned JAX precision setting. The CUDA extra is an
 untested install path. These fields do not record device placement for each
 computation and do not establish CPU-only execution of the separate Ollama model

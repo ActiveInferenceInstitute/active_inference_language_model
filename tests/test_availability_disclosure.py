@@ -70,6 +70,16 @@ def test_the_disclosure_the_citation_file_and_the_paper_agree() -> None:
     assert "doi_status" not in config["publication"]
 
 
+def _zenodo_release_url_matches_version(zenodo: dict) -> bool:
+    expected = f"https://{SOURCE_REPOSITORY}/releases/tag/v{zenodo['version']}"
+    return any(
+        row.get("identifier") == expected
+        and row.get("scheme") == "url"
+        and row.get("relation") == "isIdenticalTo"
+        for row in zenodo["related_identifiers"]
+    )
+
+
 def test_release_repository_matches_abstract_and_all_publication_metadata() -> None:
     repository = f"https://{SOURCE_REPOSITORY}"
     assert repository in _joined(_ROOT / "docs/manuscript/00_abstract.md")
@@ -85,6 +95,28 @@ def test_release_repository_matches_abstract_and_all_publication_metadata() -> N
     assert package["project"]["urls"]["Issues"] == repository + "/issues"
     assert repository in {row["identifier"] for row in zenodo["related_identifiers"]}
     assert str(zenodo["version"]) == str(citation["version"]) == str(package["project"]["version"])
+    assert _zenodo_release_url_matches_version(zenodo), (
+        ".zenodo.json must relate its versioned GitHub release URL using isIdenticalTo"
+    )
+
+
+def test_the_zenodo_release_relation_guard_rejects_drift() -> None:
+    zenodo = json.loads((_ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+    expected = f"https://{SOURCE_REPOSITORY}/releases/tag/v{zenodo['version']}"
+    assert _zenodo_release_url_matches_version(zenodo)
+    for field, value in (
+        ("identifier", expected + "-stale"),
+        ("identifier", f"https://example.invalid/releases/tag/v{zenodo['version']}"),
+        ("relation", "isSupplementTo"),
+        ("scheme", "doi"),
+    ):
+        related = [
+            {**row, field: value} if row["identifier"] == expected else row
+            for row in zenodo["related_identifiers"]
+        ]
+        assert not _zenodo_release_url_matches_version(
+            {**zenodo, "related_identifiers": related}
+        ), field
 
 
 def test_the_guard_would_notice_the_stale_disclosures() -> None:
