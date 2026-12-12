@@ -283,19 +283,33 @@ def _retained_report() -> Path:
 
 def _portable_checkout(tmp_path: Path):
     root = tmp_path / "public"
-    (root / "data").mkdir(parents=True)
-    for name in (
-        "pyproject.toml",
-        "data/publication_derivative.json",
-        "data/publication_sources.json",
-    ):
+    # This orphan repository exercises the metadata bridge independently of
+    # dependency and model changes in the development checkout.
+    historical = json.loads(_retained_report().read_bytes())["execution_binding"]
+    for name in canonical_execution_binding(ROOT):
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((ROOT / name).read_bytes())
+    for name in ("data/publication_derivative.json", "data/publication_sources.json"):
         (root / name).write_bytes((ROOT / name).read_bytes())
+    declaration = json.loads((root / "data/publication_derivative.json").read_bytes())
+    original = publication_source_bytes(root, declaration["measurement_commit"], "pyproject.toml")
+    package = root / "pyproject.toml"
+    package.write_bytes(original)
+    recorded = canonical_execution_binding(root)
+    assert recorded.keys() == historical.keys()
+    assert recorded["pyproject.toml"] == historical["pyproject.toml"]
+
+    published = original.replace(
+        b"[project.urls]\n", b'[project.urls]\nFixture = "https://example.invalid/ailm"\n', 1
+    )
+    assert published != original
+    package.write_bytes(published)
     _git(root, "init", "--quiet")
-    _git(root, "add", "-f", "--", "pyproject.toml", "data")
+    _git(root, "add", "-f", "--", ".")
     _git(root, "commit", "--quiet", "-m", "Public source fixture")
     assert _git(root, "rev-list", "--count", "HEAD") == "1"
-    recorded = json.loads(_retained_report().read_bytes())["execution_binding"]
-    return root, recorded, canonical_execution_binding(ROOT)
+    return root, recorded, canonical_execution_binding(root)
 
 
 def test_public_orphan_source_preserves_original_package_binding(tmp_path: Path) -> None:
