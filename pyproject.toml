@@ -38,12 +38,17 @@ dependencies = [
     "numpy>=1.24,<2.5",
     "scipy>=1.10",
     "requests>=2.28",
-    "nltk>=3.8",
+    "nltk>=3.10.4",
     # Manuscript {{TOKEN}} generation reads docs/manuscript/config.yaml.
     "pyyaml>=6.0",
     # Figure generation. pymdp already pulls matplotlib in transitively, but the
     # figure modules import it directly, so it is declared rather than assumed.
     "matplotlib>=3.7",
+    # These direct floors also apply when installing a wheel without uv.lock.
+    "certifi>=2026.10.23",
+    "pillow>=13.0.0",
+    "urllib3>=2.8.0",
+    "setuptools>=84.2.1; python_version >= '3.12'",
 ]
 
 [project.urls]
