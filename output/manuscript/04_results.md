@@ -36,10 +36,10 @@ phoneme and sentence-type labels are withheld from inference.
 | Source characters | 105,803 |
 | Normalized lexical tokens | 18,188 |
 | Scored normalized characters, including token spaces | 102,522 |
-| Integrated mean document-level character log loss | 1.9345924139381503 |
+| Integrated mean document-level character log loss | 1.8351337973244144 |
 | Named-channel-disabled mean document-level character log loss | 2.3766101701632905 |
-| Mean paired gain, named-channel-disabled minus integrated | 0.4420177562251402 |
-| Paired document-bootstrap interval | [0.42010385279024465, 0.46325671494396264] |
+| Mean paired gain, named-channel-disabled minus integrated | 0.5414763728388761 |
+| Paired document-bootstrap interval | [0.5169538890164938, 0.5648750721153657] |
 | In-vocabulary lexical tokens | 13,653 |
 | Out-of-vocabulary lexical tokens | 4535 |
 | Lexical vocabulary coverage | 75.065977567627% |
@@ -67,10 +67,10 @@ meaning of its states.
 
 The input corpus digest begins `cd96a285e733`, the local
 protocol digest begins `c2ad1ee3b9aa`, and the
-execution-input digest begins `eb30ae0ae1f3`.
+execution-input digest begins `463809cad335`.
 `scripts/record_connected_gum_claims.py` records the complete source/input binding,
 per-document paired summaries, exclusions and environment alongside the ledger;
-the report digest begins `ce31e58b324d`. Reproduction
+the report digest begins `7eab04c757f6`. Reproduction
 requires these exact inputs rather than a moving upstream treebank.
 
 
@@ -754,7 +754,7 @@ when the labels are ground truth? — was answerable only on a language that
 marks case morphologically on nominals. Its population, comparator, endpoint,
 and refusal rules were prospectively specified within the same development
 session before the sequence-model score, after feasibility and development-set
-inspection (`docs/decisions.md` entry 77). That
+inspection (`docs/provenance/decisions.md` entry 77). That
 specification was not independently timestamped in an immutable prior artifact,
 so it is not a preregistration. **The result is exploratory**: the project's
 confirmatory family was frozen before this arm existed, neither of its p-values
@@ -1770,7 +1770,7 @@ endpoints; no equivalence or near-null classification is inferred from it.
 ### Case-word influence sweep on the development population {#sec:case_word_sweep}
 
 The case-word bridge's registered influence sweep
-(`docs/decisions.md` entry 121; estimand and controls
+(`docs/provenance/decisions.md` entry 121; estimand and controls
 in [@sec:hierarchy]) is the second intervention on the L3 word prior that was
 specified before it ran, and the first in which the sender is the case
 level's own posterior rather than a privileged reference. The receiver side

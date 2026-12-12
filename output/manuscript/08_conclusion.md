@@ -64,8 +64,8 @@ The subsequent connected runtime executes explicit conditional messages and
 live next-word policy selection. Its locally frozen GUM comparison spans
 22 previously unexamined documents after excluding
 8 development documents. The mean paired
-normalized-character log-loss gain is 0.4420177562251402 nats
-with interval [0.42010385279024465, 0.46325671494396264],
+normalized-character log-loss gain is 0.5414763728388761 nats
+with interval [0.5169538890164938, 0.5648750721153657],
 indicating lower integrated loss. Full-stream word loss remains
 infinite because out-of-vocabulary tokens receive zero word probability. These are results for a fixed conditional
 schedule and normalization, not a globally exact joint posterior or external

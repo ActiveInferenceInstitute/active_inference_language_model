@@ -339,7 +339,7 @@ out in [@sec:lean].
 
 ## Deterministic build epoch and figures
 
-This document was rendered at 2026-11-17T20:09:00Z from version
+This document was rendered at 2026-12-12T21:00:31Z from version
 1.0.0. The timestamp honors `SOURCE_DATE_EPOCH`; when it is omitted,
 the manuscript orchestrator derives the epoch of the last audited commit that
 touched an input outside the regenerable `output/` tree, so the build stamp
@@ -385,7 +385,7 @@ BY-SA 4.0, and the CMUdict counts retain the upstream BSD-2-Clause notice.
 and `LICENSE` states the commercial-use boundary the two non-commercial
 artifacts impose on the distributed wheel.
 
-The recorded environment names an `arm64` workstation
+The historical Stage 0 inventory records an `arm64` workstation
 (`macOS-27.0.1-arm64-arm-64bit`) and the pinned JAX precision setting. The CUDA extra is an
 untested install path. These fields do not record device placement for each
 computation and do not establish CPU-only execution of the separate Ollama model
