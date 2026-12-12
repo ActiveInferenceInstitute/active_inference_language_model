@@ -136,3 +136,21 @@ def test_the_guard_would_notice_the_stale_disclosures() -> None:
     assert _disclosure_problems(current + " The Zenodo deposition is unpublished.")
     assert _disclosure_problems(current + " The DOI does not yet resolve to a public record.")
     assert _disclosure_problems(current + " It has been independently reproduced.")
+
+
+def _labels_observed_replay(text: str) -> bool:
+    normalized = " ".join(text.lower().split())
+    return (
+        "corrective replay" in normalized
+        and "already observed" in normalized
+        and "previously unexamined" not in normalized
+    )
+
+
+def test_corrective_replay_does_not_claim_a_fresh_holdout() -> None:
+    for section in ("00_abstract", "04_results", "07_reproducibility", "08_conclusion"):
+        current = _joined(_REPRO.with_name(f"{section}.md"))
+        assert _labels_observed_replay(current), section
+        for term in ("corrective replay", "already observed"):
+            stale = current.lower().replace(term, "previously unexamined")
+            assert not _labels_observed_replay(stale), (section, term)

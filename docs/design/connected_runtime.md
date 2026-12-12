@@ -155,8 +155,10 @@ controls and historical stage gates. Its [protocol and manifest](../provenance/s
 fix raw-text observations, development-document exclusions, channel strength,
 paired estimand and document bootstrap. The [results](../manuscript/04_results.md#sec:connected_gum)
 report the existing character-loss gain, vocabulary coverage and infinite
-full-stream closed-vocabulary word loss. This is a development-session
-prospective comparison, not external preregistration or independent replication.
+full-stream closed-vocabulary word loss. The original local protocol preceded
+the first evaluation. The corrective replay uses the same already observed
+documents. Its interval estimates the contrast between arms under the corrected
+schedule. It does not quantify the effect of changing the implementation.
 
 The comparator disables every named channel while retaining the same spelling
 stream and train-fitted lexical UPOS encoder. Its paired gain therefore concerns

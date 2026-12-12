@@ -116,8 +116,8 @@ documents after excluding claim:connected_gum_excluded_documents previously
 inspected documents. Vocabulary coverage is claim:connected_gum_vocab_coverage_pct%;
 claim:connected_gum_oov_tokens out-of-vocabulary tokens remain in the scored
 stream. Full-stream closed-vocabulary word loss is infinite, as recorded by the
-`connected_gum_word_loss_is_infinite` ledger flag. This is a local
-prospective comparison, not external registration or replication; the
+`connected_gum_word_loss_is_infinite` ledger flag. The corrective replay uses the same already observed
+documents as the original local comparison. The
 [manuscript results](docs/manuscript/04_results.md#sec:connected_gum) state the
 normalized-stream and conditional-inference limits.
 

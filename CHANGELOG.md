@@ -13,6 +13,13 @@ rationale behind each decision is in [`docs/provenance/decisions.md`](docs/prove
 
 ### Fixed
 
+- The connected reader used the current token boundary to decide whether
+  to include the lexical forecast. That leaked information about the
+  character being scored. A shared prefix now yields the same forecast for a
+  space and a letter. The tokenizer tests ASCII membership before case folding.
+  The corrective GUM replay uses already observed documents and retains the
+  original exclusions. The archived release retains its historical results.
+
 - The shared hosted setup action (`.github/actions/setup-ailm`) now probes the
   executable each Homebrew formula installs rather than the formula's name, so
   the `quick` arm's `tools: pandoc ripgrep` checks `rg --version` instead of
