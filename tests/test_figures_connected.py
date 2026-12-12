@@ -101,6 +101,8 @@ def test_real_measured_pairs_and_transformed_controls_render_without_direction_a
         labels = "\n".join(text.get_text() for text in figure.texts)
         assert "retained in both arms" in labels
         assert "outputs can differ" in labels
+        assert "Replay on already observed documents." in labels
+        assert "prospective" not in labels.lower()
         assert outcome in labels
     finally:
         plt.close(figure)

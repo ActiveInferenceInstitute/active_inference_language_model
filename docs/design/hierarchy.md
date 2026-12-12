@@ -373,7 +373,7 @@ is an engineering setting. The locally frozen GUM comparison reports
 claim:connected_gum_document_mean_gain nats of equal-document normalized-character
 gain, with interval [claim:connected_gum_document_ci_low,
 claim:connected_gum_document_ci_high]. Its full vocabulary/OOV accounting and
-local prospective scope are in the [results](../manuscript/04_results.md#sec:connected_gum). It does not change the estimands or qualified verdicts of
+observed replay scope are in the [results](../manuscript/04_results.md#sec:connected_gum). It does not change the estimands or qualified verdicts of
 the historical stage gates. The code and controls are in `tests/test_connected.py`.
 
 ---

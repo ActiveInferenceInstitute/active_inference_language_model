@@ -12,8 +12,8 @@
 
 - **Connected-runtime extension:** the new results section is bound to the
   `connected_gum_` ledger namespace and refuses missing or incoherent measurements.
-  It separates local prospective specification from external registration and
-  replication, and preserves full-stream closed-vocabulary loss with OOV disclosure.
+  The original local protocol preceded evaluation. The corrective replay reuses
+  already observed documents and preserves the full-stream word loss and OOV disclosure.
   The added GUM bibliography record is verified against the pinned corpus
   maintainers' own citation; the older bibliography audit above is its dated
   baseline rather than a claim that no references were subsequently added.

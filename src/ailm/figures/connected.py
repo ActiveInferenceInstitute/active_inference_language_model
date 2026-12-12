@@ -385,7 +385,7 @@ def _draw_connected_core(data: ConnectedFigureData) -> Figure:
     fig.text(
         0.055,
         0.007,
-        "Local prospective comparison; no global joint posterior.\nAggregate ablation, not individual channel effect attribution.",
+        "Replay on already observed documents.\nAggregate ablation. No claim of a global joint posterior.",
         fontsize=FONTS["footnote"],
         color=PALETTE["MUTED"],
     )
