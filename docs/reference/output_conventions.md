@@ -188,7 +188,7 @@ MPLBACKEND=Agg .venv/bin/python scripts/generate_cover.py --check
 
 # 8. Bind the generated images to manuscript captions and accessibility text.
 TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py
-TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py --check
+TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py --check-published
 
 # 9. Render → resolve individual HTML references → check → validate.
 #    Rendering and final validation run in the template; HTML repair runs here.
