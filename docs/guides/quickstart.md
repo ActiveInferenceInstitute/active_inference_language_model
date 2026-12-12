@@ -105,6 +105,22 @@ This workflow checks installation compatibility for the published wheel with
 the maintained CPU dependencies. Use the archived source and its release
 instructions for historical reproduction. [Release checklist](../method/release_checklist.md)
 
+### Dependency bounds in a wheel built from this checkout
+
+An ordinary CPU install reads the wheel's `Requires-Dist` fields. These set
+minimum versions for NLTK, for certifi and urllib3 (used by Requests), for
+Pillow (used by Matplotlib), and for setuptools on Python 3.12 and later (used through
+Chex). The [project dependencies](../../pyproject.toml) declare the bounds.
+The [wheel contract](../../tests/test_wheel_resources.py) checks both the wheel
+and the source archive independently of the lock.
+
+For a constrained install, export the runtime dependencies from the same
+revision that built the wheel. Pass the export to `uv pip install` with
+`--constraints` and the wheel path, then run `uv pip check` in that environment.
+The resolver must satisfy both the export and the wheel metadata. A conflicting
+pin should fail resolution. The archived wheel above retains its original
+metadata and requires its separate installation procedure.
+
 ## 1a. Sanity-check the install with the offline demo
 
 Before touching gates, figures, or the render pipeline, confirm the install
