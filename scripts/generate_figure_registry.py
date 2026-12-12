@@ -385,12 +385,30 @@ def load_alt_texts(project_root: Path = _PROJECT_ROOT) -> dict[str, str]:
     return {label: " ".join(str(text).split()) for label, text in entries.items()}
 
 
+def _verify_published_registry(path: Path, expected: dict[str, object]) -> None:
+    """Authenticate and compare the exact registry consumed by the renderer."""
+    from scripts._artifact_io import read_strict_json_regular_file
+
+    try:
+        published, _ = read_strict_json_regular_file(path, description="published figure registry")
+    except FileNotFoundError as error:
+        raise ValueError(f"{path} is absent; publish the figure registry first") from error
+    if published != expected:
+        raise ValueError(f"{path} differs from the authenticated figure registry; regenerate it")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Publish the generated-figure registry.")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--check",
         action="store_true",
         help="Build and validate the registry without writing it.",
+    )
+    mode.add_argument(
+        "--check-published",
+        action="store_true",
+        help="Verify that the published registry exactly matches the authenticated rebuild.",
     )
     args = parser.parse_args()
 
@@ -432,6 +450,15 @@ def main() -> int:
     except FigureRegistryError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+
+    if args.check_published:
+        try:
+            _verify_published_registry(figures_dir / "figure_registry.json", registry)
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(f"Verified {len(registry['figures'])} published figures against the rebuild.")
+        return 0
 
     print(f"template root: {template_root}")
     print(f"figures declared: {len(registry['figures'])}")
