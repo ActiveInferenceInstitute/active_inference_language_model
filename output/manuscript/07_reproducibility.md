@@ -19,7 +19,10 @@ not authenticate immutable serving weights. The historical component corpora are
 non-commercial restriction and the Czech artifact's CC BY-NC-SA terms, remain
 in `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 
-**Availability.** The versioned release source is
+**Availability.** This author preview includes a corrective replay on already
+observed GUM documents. The version and DOI on the title page identify the
+historical release. Its archive predates the correction. The versioned release
+source is
 [the Institute repository's release tag](https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model/tree/v1.0.0).
 The corresponding Zenodo deposition is published at
 [the release archive](https://doi.org/10.5281/zenodo.22409419), which
@@ -339,7 +342,7 @@ out in [@sec:lean].
 
 ## Deterministic build epoch and figures
 
-This document was rendered at 2026-12-12T21:00:31Z from version
+This document was rendered at 2026-12-12T21:09:26Z from version
 1.0.0. The timestamp honors `SOURCE_DATE_EPOCH`; when it is omitted,
 the manuscript orchestrator derives the epoch of the last audited commit that
 touched an input outside the regenerable `output/` tree, so the build stamp

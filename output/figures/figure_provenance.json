@@ -14,7 +14,7 @@
   },
   "manuscript_variables": {
     "path": "output/data/manuscript_variables.json",
-    "sha256": "d9d69bbcd8109c53fd0f97365de912c104cde1e783c25bb8f99588fe969e5820"
+    "sha256": "a01f5afec8b13b470b0894513d102cc4b2844b51d02366f23fc77ff5afa703c3"
   },
   "shared_sources": [
     {

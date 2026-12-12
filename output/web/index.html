@@ -1812,9 +1812,9 @@ posterior, and the letter generator’s expected-free-energy rule reduces
 to a preference-weighted softmax over the habit. These explicit
 mechanisms are candidates for cognitive investigation, not evidence of
 human-like understanding.</p>
-<p>On a locally frozen Georgetown University Multilayer (GUM) corpus
-population, the connected comparison indicates lower integrated loss
-than disabling the named channels while retaining the same train-fitted
+<p>A corrective replay on already observed documents from the Georgetown
+University Multilayer (GUM) corpus indicates lower integrated loss than
+disabling the named channels while retaining the same train-fitted
 observation encoder. This result concerns normalized letters and token
 spaces; full-stream closed-vocabulary word loss remains infinite because
 out-of-vocabulary tokens receive zero word probability. The comparison
@@ -2176,14 +2176,15 @@ on them.</p>
 its component history.</strong> The current runtime builds its agents
 from GNN specifications and registered artifacts, schedules inter-level
 messages, and compares the complete named-channel configuration with
-disabling those channels on a locally frozen GUM population (sec. <a
-href="#sec:connected_gum">5.1</a>). Both arms retain the same
-observation encoder. The comparison reports normalized-character
-predictive loss and full vocabulary coverage; its closed-vocabulary
-whole-word loss remains explicit even when out-of-vocabulary input makes
-it infinite. It tests that fixed composition on that population, not
-global posterior exactness, individual channel benefits, semantic
-comprehension, or independent replication.</p>
+disabling those channels on the same GUM documents used in the original
+evaluation (sec. <a href="#sec:connected_gum">5.1</a>). Both arms retain
+the same observation encoder. The comparison reports
+normalized-character predictive loss and full vocabulary coverage; its
+closed-vocabulary whole-word loss remains explicit even when
+out-of-vocabulary input makes it infinite. It tests that fixed
+composition on that population, not global posterior exactness,
+individual channel benefits, semantic comprehension, or independent
+replication.</p>
 <p><strong>A language model with explicit conditional probabilities,
 preferences, habits and policy precision, declared in GNN and checked
 against what got built.</strong> The letter level
@@ -5257,13 +5258,17 @@ through live L1g <code>infer_policies</code> and
 assertion of an exact posterior for a single global model. Local
 conditional reference checks, channel ablations, scrambled messages and
 reset controls exercise the mechanism; they do not by themselves
-establish a beneficial corpus-level effect. The separate, locally
-specified GUM comparison in sec. <a href="#sec:connected_gum">5.1</a>
-evaluates the fixed schedule against disabling its named channels. Its
-channel strength is fixed before that evaluation rather than selected on
-its outcomes. The historical stage and channel measurements below are
-not reinterpreted as results for the connected runtime. The executable
-contract is <code>docs/design/connected_runtime.md</code>.</p>
+establish a beneficial corpus-level effect. The corrective GUM replay in
+sec. <a href="#sec:connected_gum">5.1</a> retains the original channel
+strength and document exclusions. At a given lexical prefix, the model
+now computes a single forecast before it learns whether the next
+character is a letter or a space. The earlier implementation suppressed
+the lexical forecast when the incoming character was a space. That
+choice revealed information about the outcome before scoring. The
+correction also checks ASCII membership before case folding. The
+historical stage and channel measurements below are not reinterpreted as
+results for the connected runtime. The executable contract is
+<code>docs/design/connected_runtime.md</code>.</p>
 <p>One of the two case-word seams carries a measured estimand as well.
 The L4→L3 case-word bridge’s influence sweep was registered before it
 ran (<code>docs/provenance/decisions.md</code> entry 121): the estimand
@@ -6121,19 +6126,20 @@ result and full scoring population. fig. <a
 href="#fig:connected_core">13</a> separates the implemented causal
 schedule from this paired comparison; its arrows do not attribute the
 aggregate gain to individual channels.</p>
-<p>The connected runtime was evaluated on the previously unexamined
-portion of a frozen UD English-GUM test input <span class="citation"
+<p>The original local protocol excluded 8 development documents from the
+frozen UD English-GUM input <span class="citation"
 data-cites="zeldes2017gum">(<a href="#ref-zeldes2017gum"
-role="doc-biblioref">Zeldes 2017</a>)</span>. The locally specified
-protocol excludes 8 documents inspected in the preceding bounded
-development run, leaving 22 paired documents. This is local prospective
-specification within the development effort, not independent external
-registration or replication. Model parameters and train-only bridges
-remain fixed; the connection strength is 0.5. The connected arm is
-called <code>integrated</code> in the recorded data. Its comparator
-disables every named channel while retaining the same raw observation
-encoder, so it is a channel ablation rather than a wholly independent
-representation.</p>
+role="doc-biblioref">Zeldes 2017</a>)</span>. The corrective replay
+scores the same 22 already observed documents after repairing the
+handling of token boundaries. It therefore supplies no new held-out
+test. The interval compares the integrated and channel-disabled arms
+under the corrected schedule. It does not estimate the change from the
+historical implementation. Model parameters and train-only bridges
+remain fixed at the original settings, including connection strength
+0.5. The connected arm is called <code>integrated</code> in the recorded
+data. Its comparator disables every named channel while retaining the
+same raw observation encoder, so it is a channel ablation rather than a
+wholly independent representation.</p>
 <p>Only source <code># text</code> comments enter inference, joined in
 document order. Source sentence boundaries are not separately supplied.
 The runtime lowercases lexical runs restricted to the American Standard
@@ -8987,10 +8993,11 @@ class="header-section-number">6</span> Interpretation, External-Validity
 Limits, and Unmeasured Extensions</h1>
 <p>The connected GUM comparison in sec. <a
 href="#sec:connected_gum">5.1</a> evaluates a fixed message schedule on
-a locally specified population. Its character-loss result does not
-remove closed-vocabulary word failure or identify the contribution of
-each channel. The historical component gates answer a different
-question.</p>
+previously scored documents. A fresh test would require a new population
+selected independently of this correction. The character-loss result
+does not remove closed-vocabulary word failure or identify the
+contribution of each channel. The historical component gates answer a
+different question.</p>
 <p>For those gates, fig. <a href="#fig:level_gate_summary">26</a> places
 every built level between its own trivial baseline and its own ceiling
 comparator on a single normalized axis, so a reader who has followed six
@@ -10960,7 +10967,10 @@ href="#tbl:artifacts">20</a>). Their upstream use terms, including
 Brown’s non-commercial restriction and the Czech artifact’s CC BY-NC-SA
 terms, remain in <code>LICENSE</code> and
 <code>THIRD_PARTY_NOTICES.md</code>.</p>
-<p><strong>Availability.</strong> The versioned release source is <a
+<p><strong>Availability.</strong> This author preview includes a
+corrective replay on already observed GUM documents. The version and DOI
+on the title page identify the historical release. Its archive predates
+the correction. The versioned release source is <a
 href="https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model/tree/v1.0.0">the
 Institute repository’s release tag</a>. The corresponding Zenodo
 deposition is published at <a
@@ -11602,7 +11612,7 @@ are set out in sec. <a href="#sec:lean">14</a>.</p>
 <h2 data-number="8.6" id="deterministic-build-epoch-and-figures"><span
 class="header-section-number">8.6</span> Deterministic build epoch and
 figures</h2>
-<p>This document was rendered at 2026-12-12T21:00:31Z from version
+<p>This document was rendered at 2026-12-12T21:09:26Z from version
 1.0.0. The timestamp honors <code>SOURCE_DATE_EPOCH</code>; when it is
 omitted, the manuscript orchestrator derives the epoch of the last
 audited commit that touched an input outside the regenerable
@@ -11732,8 +11742,8 @@ directional summaries that falsified its predicted harm (sec. <a
 href="#sec:hierarchy">4.10</a>). It is not evidence about an L5 output
 channel. These experiments were not executed as a connected cascade. The
 subsequent connected runtime executes explicit conditional messages and
-live next-word policy selection. Its locally frozen GUM comparison spans
-22 previously unexamined documents after excluding 8 development
+live next-word policy selection. The corrective replay scores the same
+22 already observed GUM documents after excluding 8 development
 documents. The mean paired normalized-character log-loss gain is
 0.5414763728388761 nats with interval [0.5169538890164938,
 0.5648750721153657], indicating lower integrated loss. Full-stream word

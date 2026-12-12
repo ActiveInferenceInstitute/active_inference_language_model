@@ -1,7 +1,8 @@
 # Interpretation, External-Validity Limits, and Unmeasured Extensions {#sec:discussion}
 
 The connected GUM comparison in [@sec:connected_gum] evaluates a fixed message
-schedule on a locally specified population. Its character-loss result does not
+schedule on previously scored documents. A fresh test would require a new
+population selected independently of this correction. The character-loss result does not
 remove closed-vocabulary word failure or identify the contribution of each
 channel. The historical component gates answer a different question.
 

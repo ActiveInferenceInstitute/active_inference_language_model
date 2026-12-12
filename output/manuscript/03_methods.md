@@ -1581,9 +1581,13 @@ This composition is a schedule of conditional updates, not an assertion of an
 exact posterior for a single global model. Local conditional reference checks,
 channel ablations, scrambled messages and reset controls exercise the mechanism;
 they do not by themselves establish a beneficial corpus-level effect. The
-separate, locally specified GUM comparison in [@sec:connected_gum] evaluates the
-fixed schedule against disabling its named channels. Its channel strength is
-fixed before that evaluation rather than selected on its outcomes. The historical
+corrective GUM replay in [@sec:connected_gum] retains the original channel
+strength and document exclusions. At a given lexical prefix, the model now
+computes a single forecast before it learns whether the next character is a
+letter or a space. The earlier implementation suppressed the lexical forecast
+when the incoming character was a space. That choice revealed information about
+the outcome before scoring. The correction also checks ASCII membership before
+case folding. The historical
 stage and channel measurements below are not reinterpreted as results for the
 connected runtime. The executable contract is `docs/design/connected_runtime.md`.
 
