@@ -6,6 +6,7 @@ import dataclasses
 import hashlib
 import importlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -246,15 +247,12 @@ def test_real_tiny_measurement_records_atomically_to_only_its_isolated_ledger(
 
 
 def test_recorder_cli_does_not_offer_a_population_limit(tmp_path):
-    # The recorder derives its lock from the script's project root. Run the
-    # real entry point in a temporary root so other pytest workers can record.
-    scripts = tmp_path / "scripts"
-    scripts.mkdir()
-    script = scripts / "record_connected_gum_claims.py"
-    shutil.copyfile(ROOT / "scripts" / script.name, script)
-    shutil.copyfile(ROOT / "scripts" / "_artifact_io.py", scripts / "_artifact_io.py")
+    script = ROOT / "scripts" / "record_connected_gum_claims.py"
+    # The recorder locks its claims destination before parsing arguments.
+    # Give this CLI check its own destination even under parallel pytest workers.
+    env = {**os.environ, "AILM_CLAIMS_PATH": str(tmp_path / "claims.json")}
     result = subprocess.run(
-        [sys.executable, str(script), "--limit", "1"], capture_output=True, text=True
+        [sys.executable, str(script), "--limit", "1"], capture_output=True, text=True, env=env
     )
     assert result.returncode != 0
     assert "unrecognized arguments" in result.stderr
