@@ -83,3 +83,4 @@ names the producer for each generated document.
 | [`reference/output_conventions.md`](reference/output_conventions.md) | `output/` is regenerable; what is tracked and the regeneration order |
 | [`reference/output_inventory.md`](reference/output_inventory.md) | Every generated figure, token map, and render product |
 | [`reference/syntax_guide.md`](reference/syntax_guide.md) | The `{{TOKEN}}` and `claim:<label>` numeric protocols |
+| [`troubleshooting.md`](troubleshooting.md) | CUDA marker path preserved for recorded package metadata |
