@@ -80,6 +80,43 @@ def test_exact_oracle_detects_an_anti_informative_posterior(model, result):
         np.testing.assert_allclose(corrupted, expected[0], atol=3e-6, rtol=2e-5)
 
 
+@pytest.mark.parametrize("prefix", ["a", "th", "zzzzzzzzzzzz"])
+def test_letter_prediction_does_not_peek_at_the_boundary(model, prefix):
+    """Matched histories give the same forecast for a space or a continuation."""
+
+    def next_event(runtime, suffix):
+        result = runtime.infer_text(prefix + suffix)
+        return next(
+            event
+            for event in result.events
+            if event.level == "letter" and event.position == len(prefix)
+        )
+
+    live = ConnectedRuntime(model)
+    stop = next_event(live, "")
+    more = next_event(live, "e")
+    assert np.argmax(stop.observation) == ALPHA_TO_IDX[" "]
+    assert np.argmax(more.observation) == ALPHA_TO_IDX["e"]
+    np.testing.assert_allclose(stop.prior[0], more.prior[0], rtol=0, atol=1e-12)
+    np.testing.assert_allclose(stop.predictive, more.predictive, rtol=0, atol=1e-12)
+
+    disabled = ConnectedRuntime(model, Connections(disabled=frozenset({Channel.WORD_LETTER})))
+    base = next_event(disabled, "")
+    np.testing.assert_allclose(base.predictive, next_event(disabled, "e").predictive, atol=1e-12)
+    if prefix == "a":
+        # A solution that drops the lexical channel for every forecast must fail.
+        assert not np.allclose(stop.predictive, base.predictive)
+
+
+def test_ascii_run_selection_precedes_lowercasing():
+    assert parse_text("AKb İD? OK!") == (
+        Sentence((Token("a"), Token("b"), Token("d"))),
+        Sentence((Token("ok"),)),
+    )
+    with pytest.raises(ConnectedInputError, match="no ASCII"):
+        parse_text("Kİ")
+
+
 def test_word_score_is_the_prior_before_any_word_letters(model, result):
     for token in result.tokens:
         index = model.lexicon.word_to_index[token.form]

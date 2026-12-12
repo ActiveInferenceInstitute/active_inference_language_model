@@ -179,6 +179,17 @@ class ConnectedRuntime:
         message[ALPHA_TO_IDX[" "]] = lexical[END_INDEX]
         return message
 
+    def _letter_forecast(
+        self,
+        previous: tuple[NDArray[np.float64], ...],
+        word_prior: tuple[NDArray[np.float64], ...],
+        supported: bool,
+    ) -> tuple[NDArray[np.float64], ...]:
+        """Use only the observed prefix. Lexical END predicts a token space."""
+        if not supported:
+            return previous
+        return (self._mix(Channel.WORD_LETTER, previous[0], self._letter_message(word_prior)),)
+
     def infer_text(self, text: str) -> DocumentResult:
         """Infer a raw document under the explicit ASCII lexical normalization."""
         return self.infer_document(parse_text(text))
@@ -229,14 +240,8 @@ class ConnectedRuntime:
                 supported = True
                 for position, char in enumerate(token.form):
                     clock = (si, ti, position)
+                    letter_prior = self._letter_forecast(letter_prior, word_prior, supported)
                     if supported:
-                        letter_prior = (
-                            self._mix(
-                                Channel.WORD_LETTER,
-                                letter_prior[0],
-                                self._letter_message(word_prior),
-                            ),
-                        )
                         lexical_phone = (
                             model.phone_given_word_position[
                                 min(position, model.lexicon.n_positions - 1)
@@ -285,6 +290,8 @@ class ConnectedRuntime:
                     else:
                         supported = False
                 clock = (si, ti, len(token.form))
+                # Freeze the space forecast before testing or assimilating lexical END.
+                letter_prior = self._letter_forecast(letter_prior, word_prior, supported)
                 if supported and _predict(model.word, word_prior)[END_INDEX] > 1e-12:
                     word_q = _infer(
                         model.word,
