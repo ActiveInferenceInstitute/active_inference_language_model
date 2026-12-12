@@ -39,7 +39,7 @@
       },
       "document_id": "GUM_essay_fear",
       "integrated": {
-        "letter_log_loss": 1.9875191405322845,
+        "letter_log_loss": 1.8940705813440377,
         "level_events": [
           [
             "case",
@@ -115,7 +115,7 @@
       },
       "document_id": "GUM_essay_system",
       "integrated": {
-        "letter_log_loss": 1.89978061750923,
+        "letter_log_loss": 1.787067949817645,
         "level_events": [
           [
             "case",
@@ -191,7 +191,7 @@
       },
       "document_id": "GUM_fiction_falling",
       "integrated": {
-        "letter_log_loss": 2.0705421667887585,
+        "letter_log_loss": 1.976639120777641,
         "level_events": [
           [
             "case",
@@ -267,7 +267,7 @@
       },
       "document_id": "GUM_fiction_teeth",
       "integrated": {
-        "letter_log_loss": 1.9752040079161826,
+        "letter_log_loss": 1.87884515205615,
         "level_events": [
           [
             "case",
@@ -343,7 +343,7 @@
       },
       "document_id": "GUM_interview_hill",
       "integrated": {
-        "letter_log_loss": 1.8729552592126066,
+        "letter_log_loss": 1.7578876212958356,
         "level_events": [
           [
             "case",
@@ -419,7 +419,7 @@
       },
       "document_id": "GUM_interview_libertarian",
       "integrated": {
-        "letter_log_loss": 1.9394003544767229,
+        "letter_log_loss": 1.8457995956489153,
         "level_events": [
           [
             "case",
@@ -495,7 +495,7 @@
       },
       "document_id": "GUM_letter_attorney",
       "integrated": {
-        "letter_log_loss": 1.8720061520671274,
+        "letter_log_loss": 1.7742483193821645,
         "level_events": [
           [
             "case",
@@ -571,7 +571,7 @@
       },
       "document_id": "GUM_letter_mandela",
       "integrated": {
-        "letter_log_loss": 1.8063739499075715,
+        "letter_log_loss": 1.7053305225665498,
         "level_events": [
           [
             "case",
@@ -647,7 +647,7 @@
       },
       "document_id": "GUM_news_nasa",
       "integrated": {
-        "letter_log_loss": 1.9950205710753828,
+        "letter_log_loss": 1.916767684154349,
         "level_events": [
           [
             "case",
@@ -723,7 +723,7 @@
       },
       "document_id": "GUM_news_sensitive",
       "integrated": {
-        "letter_log_loss": 1.9957257613087374,
+        "letter_log_loss": 1.918820069429615,
         "level_events": [
           [
             "case",
@@ -799,7 +799,7 @@
       },
       "document_id": "GUM_podcast_bezos",
       "integrated": {
-        "letter_log_loss": 1.9391260390755152,
+        "letter_log_loss": 1.837322045016335,
         "level_events": [
           [
             "case",
@@ -875,7 +875,7 @@
       },
       "document_id": "GUM_podcast_multitasking",
       "integrated": {
-        "letter_log_loss": 1.892220433427697,
+        "letter_log_loss": 1.77776773841823,
         "level_events": [
           [
             "case",
@@ -951,7 +951,7 @@
       },
       "document_id": "GUM_speech_austria",
       "integrated": {
-        "letter_log_loss": 1.9020963983083352,
+        "letter_log_loss": 1.8216853882962434,
         "level_events": [
           [
             "case",
@@ -1027,7 +1027,7 @@
       },
       "document_id": "GUM_speech_newzealand",
       "integrated": {
-        "letter_log_loss": 1.8435048281354134,
+        "letter_log_loss": 1.7327387675926138,
         "level_events": [
           [
             "case",
@@ -1103,7 +1103,7 @@
       },
       "document_id": "GUM_textbook_chemistry",
       "integrated": {
-        "letter_log_loss": 1.8739509679096231,
+        "letter_log_loss": 1.7964862542322584,
         "level_events": [
           [
             "case",
@@ -1179,7 +1179,7 @@
       },
       "document_id": "GUM_textbook_union",
       "integrated": {
-        "letter_log_loss": 1.9084018201831408,
+        "letter_log_loss": 1.8270499034323349,
         "level_events": [
           [
             "case",
@@ -1255,7 +1255,7 @@
       },
       "document_id": "GUM_vlog_london",
       "integrated": {
-        "letter_log_loss": 1.911873357622725,
+        "letter_log_loss": 1.7708317389694144,
         "level_events": [
           [
             "case",
@@ -1331,7 +1331,7 @@
       },
       "document_id": "GUM_vlog_studying",
       "integrated": {
-        "letter_log_loss": 1.9736544296153922,
+        "letter_log_loss": 1.8307588608797178,
         "level_events": [
           [
             "case",
@@ -1407,7 +1407,7 @@
       },
       "document_id": "GUM_voyage_oakland",
       "integrated": {
-        "letter_log_loss": 1.9584487252381289,
+        "letter_log_loss": 1.8782342371049576,
         "level_events": [
           [
             "case",
@@ -1483,7 +1483,7 @@
       },
       "document_id": "GUM_voyage_vavau",
       "integrated": {
-        "letter_log_loss": 1.9906771631284668,
+        "letter_log_loss": 1.908145065931727,
         "level_events": [
           [
             "case",
@@ -1559,7 +1559,7 @@
       },
       "document_id": "GUM_whow_cactus",
       "integrated": {
-        "letter_log_loss": 1.9694625893872577,
+        "letter_log_loss": 1.8624106599224912,
         "level_events": [
           [
             "case",
@@ -1635,7 +1635,7 @@
       },
       "document_id": "GUM_whow_mice",
       "integrated": {
-        "letter_log_loss": 1.9830883738130096,
+        "letter_log_loss": 1.874036264867897,
         "level_events": [
           [
             "case",
@@ -1688,20 +1688,20 @@
     "data/case_word/ud_ewt_case_word_counts.json": "64ddd48465745a23b9beda4733670897192b3d95efe1e613c7e66fd65d8b4c90",
     "data/widened/ud_ewt_clause_widened_counts.json": "28664a4c9efe690aa69997ea312f1597bce9723c12dc4a839d6a829f9603c4aa",
     "gnn/models/L1_letter.gnn.md": "afca00114d35064fd1d8f3e0546e7e68aab76721857c3d27c27476686bf5d842",
-    "gnn/models/L1g_letter_generation.gnn.md": "dd011196a42429c8ef8f4a4296ca622ebe56d85b4a2f02ec76b59f908226dd69",
+    "gnn/models/L1g_letter_generation.gnn.md": "996e58b9ac4500e715014d8dbb7262509a3cf61ed1f043050d096dfa29102ace",
     "gnn/models/L2a_phoneme_sequence.gnn.md": "185789218d0c966a02ce7da51e5ff96c43487d7c01a4c4d65e692fa8c541f725",
     "gnn/models/L2b_grapheme_to_phoneme.gnn.md": "405d21b510e4f09e9999b6b61fcb7b0b725236c0fd14d32c0bf212b659ce8f73",
-    "gnn/models/L3_word.gnn.md": "f76f81b0c839a1307cdfb56a4b1141b77da86018f3e359f9797ef31f073c03e8",
-    "gnn/models/L4_case.gnn.md": "01c3bc56779818dc27105051c8f83119d570577d053090bdd3aca6e068db1715",
-    "gnn/models/L5_clause.gnn.md": "60e39a0314061eaaccfcc84d3575fb7e83000f03e247813d664deb2218d9fa16",
-    "gnn/models/L5w_clause_widened.gnn.md": "f96b42f753775900a56ae18ab3f66dda6f85cf9aa598d836658f271e9a06a5fa",
-    "gnn/models/L6_narrative.gnn.md": "5d87426eb2d6ed0eb65079ce9498224bbb4e5480c550da15389b578b77e1394d",
+    "gnn/models/L3_word.gnn.md": "ef0db48c676ea4a234f055f7ad3c369f8d0687431799c9f59a6e67c9efa01719",
+    "gnn/models/L4_case.gnn.md": "ddd338c2c0ded8915a22965b741f8b6a3ffd0104d2401e4af98f4d1a9904a243",
+    "gnn/models/L5_clause.gnn.md": "bf0b0e2e652f79b3bcd6e7a1ac01170a46cba1f2cc510f73f83e5afda50997fb",
+    "gnn/models/L5w_clause_widened.gnn.md": "ea9dad82fd09c72c002ef4a4220963b626f98a92bbe023514859cd468aca1dd7",
+    "gnn/models/L6_narrative.gnn.md": "ea9beb7de4ba945a89d27cd0e22b7b91263221d18769122d3e035f23c92d043e",
     "pyproject.toml": "d5a78054b8b0ad44a11d67d2ed0accd1a2a6acfeda2401e4f40d38ceb5fea353",
     "scripts/_artifact_io.py": "f87c8d73b879bedb14828dbda43da6906b27b895ca3ca2381a37db4560393f8b",
     "scripts/record_connected_gum_claims.py": "f0d8096af7d5f9fb3a5026fff02e3ab3283fc65a6873981899046ffe59ada3a4",
     "src/ailm/__init__.py": "5df7a711329b1a8d9191c4ae900235aa44792bd538c4dcdfeaea518f06e47423",
     "src/ailm/cases.py": "0373f419360e81f4c426df3d834b079b8ea00ff335e666f9de58e06ba98de80d",
-    "src/ailm/claims.py": "23196cb762d0c8cc25093d8d4b845e22d1b18a99cdff4bf0c1071364882598df",
+    "src/ailm/claims.py": "ec9e90738fb9ca0c0b9f7f9bd50ddea19dbb4e9f01876ec4adee9be275531c51",
     "src/ailm/config.py": "a8e17769aba5e4046c86ec330a3a7ecfd6ce5ef24a92561f73826c33055a10bc",
     "src/ailm/corpus/__init__.py": "7feeda6ba3835db5b093712d3efc45672c7f39a2a99aa6bfede69a19761107bf",
     "src/ailm/corpus/_download.py": "72ca3df4005909785eee00856c7631ecb132c828b779e18882666ec8b14ac1a2",
@@ -1722,30 +1722,30 @@
     "src/ailm/ledger_lock.py": "e858d1b013494ce26380f8688627bf48b61ca8310ffc4139a08519d0960a8c03",
     "src/ailm/levels/__init__.py": "10a9670a6cfd6fbcdb4c11311049978490b892a6d49785f3021acac60eaa9313",
     "src/ailm/levels/_stochastic.py": "8a6e8837bb4097b80bd99750b086eadb39d3f51ae5746a85dac3b2da3b67389d",
-    "src/ailm/levels/case.py": "c180a6a312ada8d2d870e0c3e1eec273099f55e90c497d8d33bfa2c8d8469c1b",
-    "src/ailm/levels/case_czech.py": "e41158ef5c35c8ce879dab3c9e331d06f972e8a0d0cb16ab11aa960b6f0d4d0e",
-    "src/ailm/levels/clause.py": "3dc5dd9b310bb33cab1ef61e190143aa39bb5b0095c43af58facb673726ca643",
-    "src/ailm/levels/clause_channel.py": "fb34d6e192b00aca783b35c3ad996f2228ce772ed3a7cf176ebc7ae16d597c66",
-    "src/ailm/levels/connected.py": "7c40e2d9f6d71eec3d7c66db61f6d3e4faa1479334f531b0c5b65b098388c4c6",
+    "src/ailm/levels/case.py": "b788cb554eee4735b747a9a3d5c4c4cae1e9e914ed3ee2a27e0d7c6cc8993cd0",
+    "src/ailm/levels/case_czech.py": "6c9d35869de6ccc67f427160bfc5be12617766179071592211047ab334e19eb8",
+    "src/ailm/levels/clause.py": "e08c67c29d5090c47f9132f341183c89cae78a725c8637bace6cf6cf87341e8a",
+    "src/ailm/levels/clause_channel.py": "ba8fd838501de5bfb010e871751909d282acbc62b1d2676c81522644bd9d1e3c",
+    "src/ailm/levels/connected.py": "9db8267df9dc44e960cfec53f1debad2c64cb7f3fb8ecb951018f735949998ad",
     "src/ailm/levels/connected_builder.py": "9174f4444957d93762560a10b7c3e78b977de5207bec45b05eab47bc5b71dcf3",
     "src/ailm/levels/connected_evaluation.py": "79145aa07a4123b5120b37b4d1f3a61290d22aad3b4332d47fb90f142628dfe4",
-    "src/ailm/levels/connected_types.py": "e590d32baeba31c8b076254c0e21eece9101648038b56ba74f09561456118e7b",
-    "src/ailm/levels/coupling.py": "f65665faca350f7ede634ba6748fa729a1eaa4233923e1fefb301f6fcec94d8c",
-    "src/ailm/levels/g2p_learning.py": "c09afdf719b837853f5dd366ebe1730d5d6c8ea8d65fdebce0857c26a13ec227",
-    "src/ailm/levels/letter.py": "2f1832c08aec0000bfc26d4a8e0d3fe3e67486f5cfd768c2967d75b3d5110506",
-    "src/ailm/levels/lexical_channel.py": "24bafd2baa7169d03e352c9477ce0bac7c84f6af105a8ca9dd20f34cc090d7f6",
+    "src/ailm/levels/connected_types.py": "b0016d021860a2b4fc800645e5d0aa6c845b9d879a5e35ad621e443f89e2dedb",
+    "src/ailm/levels/coupling.py": "12895214fa55788efcdfee111d902f2e904261b5bc9e3b4726d7b4378ee7bd61",
+    "src/ailm/levels/g2p_learning.py": "85b3d00ae3cadffcaa1206880c2eaee5d8571668bae4110dc8d63f387b63150c",
+    "src/ailm/levels/letter.py": "aefa0b653ddf06ec1006edc582bbde79d3a04b7fb4fec8a675226ee68dcae6f4",
+    "src/ailm/levels/lexical_channel.py": "af2db58acd0911d3905097c20fe4f6fa93371aa173f3e0553f19173a0ede801f",
     "src/ailm/levels/narrative.py": "bd1a4040c04c5f45be52ab32c9ab9afa39ca2143062219aea935d02a2027a261",
-    "src/ailm/levels/online_learning.py": "567648942e70a6f98c06ae4eda176bebf9317d95c11a4956b03a95fbe42cc367",
-    "src/ailm/levels/phoneme.py": "3d408889bc574c98e4238a8bb3bcbf1234273a9fe7a221fc1e7391df585e15e8",
+    "src/ailm/levels/online_learning.py": "1ae724ba0c5a8569878e1bc05fa6e6c2953642ca50617457aff731205f7b7d0e",
+    "src/ailm/levels/phoneme.py": "800fe24759f931c9c75cc4b91091b60a00b65bbd8f30febe171331f15893afce",
     "src/ailm/levels/synthetic.py": "8cc41fe14ca38fe0de25713d9300a216e4aea16db9ab6381c909a8f06c4b1ed6",
     "src/ailm/levels/widened.py": "5a2174bc03cb11dccb50b9bd06722a6aead1042fd2cbb0e272398c8a5e8b4e86",
-    "src/ailm/levels/word.py": "57cec0c5b0a519958d3d7de341445cb713176ae83f894c1a8947843df649debf",
+    "src/ailm/levels/word.py": "a7c6d00fc8c6d981dd8320723e2e1c760d45882f25da6ec324b2d84bf2952125",
     "src/ailm/resources.py": "394ccf5a795bacfa807dbe96a9b3a25643fc6e0f5c9c9c204354870615264ec7",
-    "src/ailm/spec_agent.py": "ca8bc24f113c9d0ad9643c31b219667edc6aeaa9cdfe8e50b9322e4564cc0125",
+    "src/ailm/spec_agent.py": "9271ae4f9b6306ab82e30863cfc2f94142c6ac0596a57fe68c339fd687fe72c9",
     "src/ailm/statistics.py": "f577e0b72231a0ff4333c651fd5743c571ef7e88eb1a3dfd7e37e4fc58195a34",
     "src/ailm/verification/__init__.py": "e093f12b7a85f212bf61ed330cc5a6763fd0a8d1063cbddd560fac3cdeef00bc",
     "src/ailm/verification/connected_provenance.py": "6c96cd0e090c032eaa3218b5a6131c449a33632bc3cf968444c50166d5bd8f51",
-    "src/ailm/verification/oracle.py": "323808c6dbf96f848a5259ff2f381b828dd65218e37264d26750c3f626971cea",
+    "src/ailm/verification/oracle.py": "13b74c9c847f914ed92661c84108f6b5094b639fd0153368b6580a1755befbe5",
     "uv.lock": "c2fb1d2fdd4179e6a58206b0fae5fa7e393f7fb481239da9f5bf34aaef969ca5",
     "vendor/brown_clause_word_counts.json": "3f061df8fb36103db6eb52e9232bd9efb6bb9de04db6bddee422e740fdae7e63",
     "vendor/brown_counts.json": "778e2b31740b417e2cc3829e4919a5e4d8f9a180a18695474ad05060d1f5f660",
@@ -1762,18 +1762,18 @@
     "vendor/ud_ewt_clause_counts.json": "e3fe327068149fbc64144d8fda4a8befe7ea4dc5a32393d0a79ab071f92a71d3",
     "vendor/ud_ewt_narrative_counts.json": "11e7b49ce27d61a173de8ac296212fd801095612d312f694c875cca91c185133"
   },
-  "execution_sha256": "eb30ae0ae1f33944663ecfc47a723d52208224a0b532ac2c7d68d52b66f1c4c5",
+  "execution_sha256": "463809cad335024b0efa3a5a1427752a64f207ed99b9687bd56fa2e04a1ffcb6",
   "full_stream_word_loss_status": "infinite_oov",
   "input_manifest_sha256": "ca5f0e69d07c3328ec23f9dec6647b71a05cd3ba2e56483fd812cae4e80cf2e0",
   "protocol_sha256": "c2ad1ee3b9aa285b5ef80ff29895665e959748bb9a90e94d1890ff18c7b2578d",
-  "runtime_sha256": "7c40e2d9f6d71eec3d7c66db61f6d3e4faa1479334f531b0c5b65b098388c4c6",
+  "runtime_sha256": "9db8267df9dc44e960cfec53f1debad2c64cb7f3fb8ecb951018f735949998ad",
   "schema": "ailm-connected-gum-report-v1",
   "scope": "locally prospectively specified population; not external preregistration or global exact inference",
   "uncertainty": {
-    "ci_high": 0.46325671494396264,
-    "ci_low": 0.42010385279024465,
+    "ci_high": 0.5648750721153657,
+    "ci_low": 0.5169538890164938,
     "confidence": 0.95,
-    "document_mean_gain": 0.4420177562251402,
+    "document_mean_gain": 0.5414763728388761,
     "outcome": "integrated_lower_loss",
     "resamples": 10000,
     "seed": 20261005
@@ -1782,6 +1782,6 @@
     "inferactively-pymdp": "1.0.4",
     "jax": "0.4.38",
     "numpy": "2.3.5",
-    "python": "3.12.15"
+    "python": "3.12.16"
   }
 }

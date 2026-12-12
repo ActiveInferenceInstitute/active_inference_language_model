@@ -15376,7 +15376,7 @@
       "status": "descriptive"
     },
     "connected_gum_document_integrated_log_loss": {
-      "value": 1.9345924139381503,
+      "value": 1.8351337973244144,
       "run_id": "connected_gum_unexamined_v1",
       "source": "scripts/record_connected_gum_claims.py",
       "status": "descriptive"
@@ -15388,19 +15388,19 @@
       "status": "descriptive"
     },
     "connected_gum_document_mean_gain": {
-      "value": 0.4420177562251402,
+      "value": 0.5414763728388761,
       "run_id": "connected_gum_unexamined_v1",
       "source": "scripts/record_connected_gum_claims.py",
       "status": "descriptive"
     },
     "connected_gum_document_ci_low": {
-      "value": 0.42010385279024465,
+      "value": 0.5169538890164938,
       "run_id": "connected_gum_unexamined_v1",
       "source": "scripts/record_connected_gum_claims.py",
       "status": "descriptive"
     },
     "connected_gum_document_ci_high": {
-      "value": 0.46325671494396264,
+      "value": 0.5648750721153657,
       "run_id": "connected_gum_unexamined_v1",
       "source": "scripts/record_connected_gum_claims.py",
       "status": "descriptive"
@@ -15448,19 +15448,19 @@
       "status": "descriptive"
     },
     "connected_gum_execution_sha256": {
-      "value": "eb30ae0ae1f33944663ecfc47a723d52208224a0b532ac2c7d68d52b66f1c4c5",
+      "value": "463809cad335024b0efa3a5a1427752a64f207ed99b9687bd56fa2e04a1ffcb6",
       "run_id": "connected_gum_unexamined_v1",
       "source": "scripts/record_connected_gum_claims.py",
       "status": "descriptive"
     },
     "connected_gum_runtime_sha256": {
-      "value": "7c40e2d9f6d71eec3d7c66db61f6d3e4faa1479334f531b0c5b65b098388c4c6",
+      "value": "9db8267df9dc44e960cfec53f1debad2c64cb7f3fb8ecb951018f735949998ad",
       "run_id": "connected_gum_unexamined_v1",
       "source": "scripts/record_connected_gum_claims.py",
       "status": "descriptive"
     },
     "connected_gum_report_sha256": {
-      "value": "ce31e58b324d5b5af1b1f6edc02ecd800bff42f22515e2779ac5a58ceaf9dacb",
+      "value": "7eab04c757f69d9945f9fb6f64ffabdee4e97e97f12635c99ffb7a9dab89032d",
       "run_id": "connected_gum_unexamined_v1",
       "source": "scripts/record_connected_gum_claims.py",
       "status": "descriptive"
