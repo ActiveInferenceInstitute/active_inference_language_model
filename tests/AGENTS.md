@@ -140,11 +140,13 @@ markers, so a drifting count fails the suite rather than the hosted run.
 
 **The two slowest self-contained contract files do not run in the quick profile either.** `test_wheel_resources.py`
 and `test_openrouter_client_contracts.py` carry `pytestmark = pytest.mark.contract_gate` and are selected by the
-`contract` profile in their own hosted job (`contract gate`, 2100 s watchdog, own receipt). They contribute
-**117** tests (38 + 79), so quick falls from **9,169** to **9,052**. The 9,169 is the 9,168 the post-merge
-receipt measured plus the one orchestration test this change adds. Both files keep their per-test timeouts:
-the wheel build's 900 s allowance and the client's real retry waits. `test_release_orchestration.py` collects
-the 117 and requires the marked set to be exactly the quick set, so a drifting count fails the suite.
+`contract` profile in their own hosted job (`contract gate`, 2100 s watchdog, own receipt).
+The wheel file contributes **46** cases, including dependency metadata controls.
+The real-socket client file contributes **79** cases. Both files keep their per-test
+timeouts, including the wheel build's 900 s allowance and the client's real retry waits.
+`test_release_orchestration.py` checks the two counts independently and compares
+the full marked and unmarked node sets. Update both the relevant count and the
+collection receipt when changing that population.
 
 **The documentation gates are their own arm.** `test_documentation.py` is selected
 by name by the `docs` profile in the hosted `docs` job, which runs the index and
