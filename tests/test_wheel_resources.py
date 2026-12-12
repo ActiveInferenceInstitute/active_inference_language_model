@@ -475,8 +475,13 @@ def test_installed_wheel_embeds_exact_artifacts_and_default_loaders_work(
 
     pyproject = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text())
     source_metadata = pyproject["project"]
-    assert pyproject["build-system"]["requires"] == ["hatchling==1.32.0"]
-    assert "hatchling==1.32.0" in pyproject["dependency-groups"]["dev"]
+    hatchling_pin = "hatchling==1.33.0"
+    assert pyproject["build-system"]["requires"] == [hatchling_pin]
+    assert hatchling_pin in pyproject["dependency-groups"]["dev"]
+    assert hatchling_pin in pyproject["project"]["optional-dependencies"]["dev"]
+    assert pyproject["tool"]["uv"]["build-constraint-dependencies"] == [hatchling_pin]
+    release_uv = tomllib.loads((PROJECT_ROOT / "release-uv.toml").read_text())
+    assert release_uv["build-constraint-dependencies"] == [hatchling_pin]
     assert pyproject["tool"]["hatch"]["build"]["targets"]["sdist"]["only-include"] == [
         "src/ailm",
         "vendor",

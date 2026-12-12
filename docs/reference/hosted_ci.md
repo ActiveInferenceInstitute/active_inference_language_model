@@ -101,7 +101,9 @@ separates AILM's reader from the upstream Markdown parser.
 
 The portable `quick` profile verifies the live JAX precision and dependency
 pins, plus the presence of the recorded platform metadata. The `full` profile
-also verifies that the release host matches the recorded measurement architecture.
+also requires the release host architecture and the installed JAX, jaxlib and
+pymdp versions to match the recorded measurement environment. Updating a
+dependency pin does not update the historical environment in the claims ledger.
 
 The `full` profile is publication acceptance, and it is not a hosted arm: it
 consumes the ignored machine-local external-call cache, rechecks a sample against
