@@ -31,19 +31,63 @@ ROOT = Path(__file__).resolve().parents[1]
 # measurement profile selects this mark in its own job with its own watchdog.
 pytestmark = pytest.mark.measurement_gate
 
-_REVIEWED_FIXTURE_PATHS = (
-    "tests/test_claims_single_writer.py",
-    "tests/test_docs_hydration.py",
-)
+# Reconstruct the two reviewed blobs offline. Each inverse edit is confined to
+# a temporary file. Any other development change must fail the identity check.
+# The expected identities come from the named Git blobs, independently of the
+# validator's allowlist. Neither the live tests nor the publication data change.
+_REVIEWED_FIXTURES = {
+    # Before the package-fixture repair in #68, de9ab63cd87426eed9b639ef1d5e0aebb0d7e16b.
+    "tests/test_claims_single_writer.py": (
+        rb"""    # The live side of this fixture represents a publication URL change to
+    # the frozen package, even when the development checkout has new pins.
+    published_package = original_package.replace(
+        b"[project.urls]\n",
+        b'[project.urls]\nFixture = "https://example.invalid/ailm"\n',
+        1,
+    )
+    assert published_package != original_package, "the fixture must exercise a URL change"
+    (root / "pyproject.toml").write_bytes(published_package)
+""",
+        b'    (root / "pyproject.toml").write_bytes((PROJECT_ROOT / "pyproject.toml").read_bytes())\n',
+        derivative.FileIdentity(
+            "53c66c82515d4f24b1942da09a00a86af166b3232a9f003e5ac07eae4549c602", 55950, "100644"
+        ),
+    ),
+    # Hydration test in v1.0.0, e8f0a4d199906d457b115c050d48cbada453d371.
+    "tests/test_docs_hydration.py": (
+        b'    blocked = output_dir / "docs" / "provenance/decisions.md"',
+        b'    blocked = output_dir / "docs" / "decisions.md"',
+        derivative.FileIdentity(
+            "ca2c5755046799c1821a8077b29898ca1de7c9ed211ef3875d4eede1edc9fbef", 58610, "100644"
+        ),
+    ),
+}
+_REVIEWED_FIXTURE_PATHS = tuple(_REVIEWED_FIXTURES)
+
+
+def _accepted_fixture(tmp_path: Path, name: str) -> tuple[derivative.FileIdentity, Path]:
+    """Require a real accepted pair before exercising any refusal."""
+    declaration = json.loads((ROOT / "data/publication_derivative.json").read_bytes())
+    original = derivative.FileIdentity(**declaration["original_inventory"][name])
+    live, historical, expected = _REVIEWED_FIXTURES[name]
+    source = (ROOT / name).read_bytes()
+    assert source.count(live) == 1, name
+    candidate = tmp_path / Path(name).name
+    candidate.write_bytes(source.replace(live, historical, 1))
+    candidate.chmod(0o644)
+    identity = derivative.file_identity(candidate)
+    assert identity == expected
+    derivative._validate_reviewed_test_fixture_delta(name, original, identity)
+    return original, candidate
 
 
 @pytest.mark.parametrize("name", _REVIEWED_FIXTURE_PATHS)
-def test_exact_reviewed_fixture_pair_is_accepted(name: str) -> None:
-    declaration = json.loads((ROOT / "data/publication_derivative.json").read_bytes())
-    original = derivative.FileIdentity(**declaration["original_inventory"][name])
-    derivative._validate_reviewed_test_fixture_delta(
-        name, original, derivative.file_identity(ROOT / name)
-    )
+def test_exact_reviewed_fixture_pair_is_accepted(tmp_path: Path, name: str) -> None:
+    original, _ = _accepted_fixture(tmp_path, name)
+    # A valid archived pair does not authorize the development version.
+    live = derivative.file_identity(ROOT / name)
+    with pytest.raises(derivative.DerivativeError, match="reviewed test fixture identity differs"):
+        derivative._validate_reviewed_test_fixture_delta(name, original, live)
 
 
 @pytest.mark.parametrize("name", _REVIEWED_FIXTURE_PATHS)
@@ -55,11 +99,7 @@ def test_reviewed_fixture_pair_refuses_other_identities(
     name: str,
     mutation: Literal["original_hash", "original_size", "original_mode", "content", "mode", "path"],
 ) -> None:
-    declaration = json.loads((ROOT / "data/publication_derivative.json").read_bytes())
-    original = derivative.FileIdentity(**declaration["original_inventory"][name])
-    candidate = tmp_path / "candidate.py"
-    candidate.write_bytes((ROOT / name).read_bytes())
-    candidate.chmod(0o644)
+    original, candidate = _accepted_fixture(tmp_path, name)
     candidate_name = name
     match mutation:
         case "original_hash":
@@ -69,7 +109,9 @@ def test_reviewed_fixture_pair_refuses_other_identities(
         case "original_mode":
             original = replace(original, mode="100755")
         case "content":
-            candidate.write_bytes(candidate.read_bytes() + b"\n")
+            content = bytearray(candidate.read_bytes())
+            content[0] ^= 1  # Change the digest while preserving size and mode.
+            candidate.write_bytes(content)
         case "mode":
             candidate.chmod(0o755)
         case "path":
@@ -99,10 +141,14 @@ def _crop_candidate(original: bytes) -> bytes:
 
 
 @pytest.mark.parametrize("name", _REVIEWED_FIXTURE_PATHS)
-def test_capture_refuses_forged_fixture_original_even_with_fresh_support_hash(project, name: str):
+def test_capture_refuses_forged_fixture_original_even_with_fresh_support_hash(
+    project, tmp_path: Path, name: str
+):
     root, contract = project
+    _, candidate = _accepted_fixture(tmp_path, name)
     path = root / name
-    path.write_bytes((ROOT / name).read_bytes())
+    path.write_bytes(candidate.read_bytes())
+    path.chmod(0o644)
     forged_support = {**contract.support, name: derivative.file_hash(path)}
     with pytest.raises(derivative.DerivativeError, match="reviewed test fixture identity differs"):
         derivative.capture_derivative_state(replace(contract, support=forged_support), root)
