@@ -14,7 +14,7 @@
   },
   "manuscript_variables": {
     "path": "output/data/manuscript_variables.json",
-    "sha256": "a01f5afec8b13b470b0894513d102cc4b2844b51d02366f23fc77ff5afa703c3"
+    "sha256": "11e5191bba89ea94f11ac58ee76604b8987565eebb2b42fdbebcee6edadd71e6"
   },
   "shared_sources": [
     {
@@ -301,7 +301,7 @@
     },
     {
       "path": "src/ailm/figures/connected.py",
-      "sha256": "f6678913c9ac61cde02c61b23b798f4aa288db92b65a3fad976cf07ceade65fc"
+      "sha256": "27f0d1dad56515bf64465d883af7c6f5732b03c2933221e8148c213fcd8f76c3"
     },
     {
       "path": "src/ailm/figures/dashboard_observation.py",
@@ -1079,12 +1079,12 @@
       "module": "connected",
       "source": {
         "path": "src/ailm/figures/connected.py",
-        "sha256": "f6678913c9ac61cde02c61b23b798f4aa288db92b65a3fad976cf07ceade65fc"
+        "sha256": "27f0d1dad56515bf64465d883af7c6f5732b03c2933221e8148c213fcd8f76c3"
       },
       "outputs": [
         {
           "path": "connected_core.png",
-          "sha256": "d7525fc042451d703ecab6b1c96fe5ea9302e3f1b3b7a2f8890d8d70022f357d"
+          "sha256": "2ed5141f3eab813a03a3f9bdf63d3e401a6b5cc923b746b1fd8056cb4daca6c1"
         }
       ]
     },

@@ -1,8 +1,8 @@
 {
   "algorithm": "web-renderer-combine-v1",
-  "binding_sha256": "669726dc8441cf79304ce676a2b3cd68a595b15451b9638309ad9a12c8ec61c0",
+  "binding_sha256": "8a65abca9a9ab8a6b33e5e099ce8e2ca4cc4fc6d4c91911271cc45e001c77439",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "5e4b7bade5d265e566758d0e2365fba047b4747d28f113bc64e32a00e62a4794",
+  "combined_sha256": "25acfa36e040e3fb5452ba10b4ca8a94cd38e48b96d96b374c1211865ae37e8b",
   "combined_size_bytes": 792617,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
@@ -51,7 +51,7 @@
     {
       "ordinal": 8,
       "path": "output/manuscript/07_reproducibility.md",
-      "sha256": "670dd5057810118ec25003231a9b6000db8dfcc23eb2e66458dd7ba94747a226",
+      "sha256": "bbc84b75b979951cbe158e55d71488ba9ae843884cce7537866cd4b1c63efb06",
       "size_bytes": 32440
     },
     {
@@ -103,7 +103,7 @@
       "size_bytes": 31
     }
   ],
-  "ordered_inputs_sha256": "a42777a623e364deeffeef2e167309d44ad421386313b0778ed0ff5ca63e9842",
-  "project": "active/active_inference_language_model",
+  "ordered_inputs_sha256": "c7cb0583c410f0a4204ba171278bf614a4597996c4d8511d62330eba623e9935",
+  "project": "working/active_inference_language_model",
   "schema_version": "template-manuscript-composition-v1"
 }
