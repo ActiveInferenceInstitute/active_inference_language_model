@@ -22,6 +22,8 @@ from ailm.figures.connected import connected_core_data
 from ailm.value_formatting import ManuscriptVariableError
 from ailm.verification.connected_provenance import canonical_execution_binding
 
+pytest_plugins = ("tests.connected_render_evidence",)
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = """[project]
 name='fixture'
@@ -283,19 +285,33 @@ def _retained_report() -> Path:
 
 def _portable_checkout(tmp_path: Path):
     root = tmp_path / "public"
-    (root / "data").mkdir(parents=True)
-    for name in (
-        "pyproject.toml",
-        "data/publication_derivative.json",
-        "data/publication_sources.json",
-    ):
+    # This orphan repository exercises the metadata bridge independently of
+    # dependency and model changes in the development checkout.
+    historical = json.loads(_retained_report().read_bytes())["execution_binding"]
+    for name in canonical_execution_binding(ROOT):
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((ROOT / name).read_bytes())
+    for name in ("data/publication_derivative.json", "data/publication_sources.json"):
         (root / name).write_bytes((ROOT / name).read_bytes())
+    declaration = json.loads((root / "data/publication_derivative.json").read_bytes())
+    original = publication_source_bytes(root, declaration["measurement_commit"], "pyproject.toml")
+    package = root / "pyproject.toml"
+    package.write_bytes(original)
+    recorded = canonical_execution_binding(root)
+    assert recorded.keys() == historical.keys()
+    assert recorded["pyproject.toml"] == historical["pyproject.toml"]
+
+    published = original.replace(
+        b"[project.urls]\n", b'[project.urls]\nFixture = "https://example.invalid/ailm"\n', 1
+    )
+    assert published != original
+    package.write_bytes(published)
     _git(root, "init", "--quiet")
-    _git(root, "add", "-f", "--", "pyproject.toml", "data")
+    _git(root, "add", "-f", "--", ".")
     _git(root, "commit", "--quiet", "-m", "Public source fixture")
     assert _git(root, "rev-list", "--count", "HEAD") == "1"
-    recorded = json.loads(_retained_report().read_bytes())["execution_binding"]
-    return root, recorded, canonical_execution_binding(ROOT)
+    return root, recorded, canonical_execution_binding(root)
 
 
 def test_public_orphan_source_preserves_original_package_binding(tmp_path: Path) -> None:
@@ -409,9 +425,12 @@ def test_retained_original_report_reconciles_current_metadata():
 
 
 @pytest.mark.parametrize("change", ["package", "lock", "core", "model", "missing", "extra"])
-def test_consumer_refuses_refreshed_artifact_and_ledger_hashes(tmp_path, change):
-    report = json.loads(_retained_report().read_bytes())
-    ledger = json.loads((ROOT / "data/claims.json").read_bytes())
+def test_consumer_refuses_refreshed_artifact_and_ledger_hashes(
+    tmp_path, historical_connected_renderer, change
+):
+    root = historical_connected_renderer
+    report = json.loads((root / "output/reports/connected_gum.json").read_bytes())
+    ledger = json.loads((root / "data/claims.json").read_bytes())
     ledger["claims"] = {k: v for k, v in ledger["claims"].items() if k.startswith("connected_gum_")}
     binding = report["execution_binding"]
     names = {
@@ -438,7 +457,14 @@ def test_consumer_refuses_refreshed_artifact_and_ledger_hashes(tmp_path, change)
     report_path.write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n")
     ledger["claims"]["connected_gum_report_sha256"]["value"] = file_hash(report_path)
     ledger_path.write_text(json.dumps(ledger))
+    message = (
+        "recorded package hash differs from original measurement source"
+        if change == "package"
+        else "connected report execution inventory is incomplete or changed"
+    )
     with pytest.raises(
         ManuscriptVariableError, match="execution inventory is incomplete or changed"
-    ):
+    ) as exc:
         connected_core_data(ledger_path, report_path)
+    assert isinstance(exc.value.__cause__, DerivativeError)
+    assert str(exc.value.__cause__) == message

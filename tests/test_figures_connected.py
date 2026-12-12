@@ -28,13 +28,17 @@ from ailm.levels.connected_types import Channel
 from ailm.required_claims import CONNECTED_GUM_REQUIRED_CLAIMS
 from ailm.value_formatting import ManuscriptVariableError
 
+pytest_plugins = ("tests.connected_render_evidence",)
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _write_evidence(directory: Path, direction: str = "positive") -> tuple[Path, Path]:
+def _write_evidence(
+    directory: Path, source_root: Path, direction: str = "positive"
+) -> tuple[Path, Path]:
     """Transform existing measured pairs only for explicitly synthetic render controls."""
-    report = json.loads((ROOT / "output/reports/connected_gum.json").read_text())
-    source = json.loads((ROOT / "data/claims.json").read_text())
+    report = json.loads((source_root / "output/reports/connected_gum.json").read_text())
+    source = json.loads((source_root / "data/claims.json").read_text())
     claims = {key: source["claims"][key] for key in CONNECTED_GUM_REQUIRED_CLAIMS}
     for row in report["documents"]:
         if direction == "harmful":
@@ -77,11 +81,11 @@ def _save_pair(paths: tuple[Path, Path], ledger: dict, report: dict) -> None:
     ],
 )
 def test_real_measured_pairs_and_transformed_controls_render_without_direction_assumption(
-    tmp_path, direction, outcome
+    tmp_path, historical_connected_renderer, direction, outcome
 ):
     from tests.test_figure_layout import assert_layout_is_clean
 
-    paths = _write_evidence(tmp_path, direction)
+    paths = _write_evidence(tmp_path, historical_connected_renderer, direction)
     data = connected_core_data(*paths)
     assert data.outcome == outcome
     figure = generate_connected_core_figure(*paths)
@@ -125,6 +129,7 @@ def test_current_claims_and_frozen_report_reconcile_exactly():
         assert getattr(values, attribute) == claims["connected_gum_" + suffix]["value"]
 
 
+@pytest.mark.usefixtures("historical_connected_renderer")
 def test_connected_export_preserves_layout_and_meets_print_resolution(tmp_path):
     manuscript = tmp_path / "docs/manuscript"
     manuscript.mkdir(parents=True)
@@ -145,8 +150,8 @@ def test_connected_export_preserves_layout_and_meets_print_resolution(tmp_path):
         plt.close(figure)
 
 
-def test_every_missing_typed_claim_refuses_a_figure(tmp_path):
-    paths = _write_evidence(tmp_path)
+def test_every_missing_typed_claim_refuses_a_figure(tmp_path, historical_connected_renderer):
+    paths = _write_evidence(tmp_path, historical_connected_renderer)
     full = json.loads(paths[0].read_text())
     for label in CONNECTED_GUM_REQUIRED_CLAIMS:
         missing = copy.deepcopy(full)
@@ -157,26 +162,28 @@ def test_every_missing_typed_claim_refuses_a_figure(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "defect",
+    "defect,expected",
     [
-        "missing_report",
-        "digest",
-        "gain",
-        "mixed_run",
-        "unpaired",
-        "bootstrap",
-        "source",
-        "duplicate",
-        "nonfinite",
-        "omitted_binding",
-        "extra_binding",
-        "renamed_binding",
-        "document_identity",
-        "document_order",
+        ("missing_report", "report.json"),
+        ("digest", "connected_gum_report_sha256"),
+        ("gain", "connected_gum_document_mean_gain"),
+        ("mixed_run", "not all bound"),
+        ("unpaired", "unpaired counts"),
+        ("bootstrap", "bootstrap does not reproduce"),
+        ("source", "execution inventory is incomplete or changed"),
+        ("duplicate", "duplicate evidence key: schema"),
+        ("nonfinite", "finite"),
+        ("omitted_binding", "execution inventory is incomplete or changed"),
+        ("extra_binding", "execution inventory is incomplete or changed"),
+        ("renamed_binding", "execution inventory is incomplete or changed"),
+        ("document_identity", "document identities differ"),
+        ("document_order", "document identities differ"),
     ],
 )
-def test_inconsistent_evidence_refuses_before_rendering(tmp_path, defect):
-    paths = _write_evidence(tmp_path)
+def test_inconsistent_evidence_refuses_before_rendering(
+    tmp_path, historical_connected_renderer, defect, expected
+):
+    paths = _write_evidence(tmp_path, historical_connected_renderer)
     ledger = json.loads(paths[0].read_text())
     report = json.loads(paths[1].read_text())
     if defect == "missing_report":
@@ -232,6 +239,7 @@ def test_inconsistent_evidence_refuses_before_rendering(tmp_path, defect):
         ).hexdigest()
         paths[0].write_text(json.dumps(ledger))
     before = plt.get_fignums()
-    with pytest.raises((ManuscriptVariableError, FileNotFoundError)):
+    error = FileNotFoundError if defect == "missing_report" else ManuscriptVariableError
+    with pytest.raises(error, match=expected):
         generate_connected_core_figure(*paths)
     assert plt.get_fignums() == before

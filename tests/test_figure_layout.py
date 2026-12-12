@@ -17,6 +17,7 @@ sees rather than what the code intended.
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -37,6 +38,8 @@ from ailm.figures._common import (
     rendered_texts,
     text_extent,
 )
+
+pytest_plugins = ("tests.connected_render_evidence",)
 
 #: Permitted overlap between two text bounding boxes, as a fraction of the area of
 #: the smaller box. Rendered glyph boxes include a little padding and adjacent
@@ -579,14 +582,40 @@ def built_figure(request, _no_publication_writes):
     its own before.
     """
     stem, _display, builder = request.param
-    try:
-        fig = _layout_figure(stem, builder)
-    except MissingVariableError as exc:
-        pytest.skip(f"{stem} requires manuscript tokens not yet in the ledger: {exc}")
+    if stem == "connected_core":
+        # Exercise the current in-memory builder on the report's authenticated
+        # sources. Separate integration tests still require live source parity.
+        root = request.getfixturevalue("historical_connected_root")
+        with pytest.MonkeyPatch.context() as environment:
+            environment.setenv("AILM_PROJECT_ROOT", str(root))
+            fig = _layout_figure(stem, builder)
+    else:
+        try:
+            fig = _layout_figure(stem, builder)
+        except MissingVariableError as exc:
+            pytest.skip(f"{stem} requires manuscript tokens not yet in the ledger: {exc}")
     try:
         yield stem, fig
     finally:
         plt.close(fig)
+
+
+def test_connected_layout_fixture_rejects_a_changed_observation(historical_connected_root):
+    """The documentation path may differ. No observed symbol may change."""
+    from tests.connected_render_evidence import REPORT, ROOT, WIDENED, historical_widened_bytes
+
+    recorded = json.loads((historical_connected_root / REPORT).read_bytes())
+    digest = recorded["execution_binding"][WIDENED]
+    source = (ROOT / WIDENED).read_bytes()
+    accepted = historical_widened_bytes(source, digest)
+    assert accepted == (historical_connected_root / WIDENED).read_bytes()
+    data = json.loads(source)
+    assert (json.dumps(data, indent=1) + "\n").encode() == source
+    symbols = data["splits"]["train"][0]["symbols"]
+    symbols[0] = "GEN" if symbols[0] != "GEN" else "ACC"
+    changed = (json.dumps(data, indent=1) + "\n").encode()
+    with pytest.raises(AssertionError, match="historical widened counts differ"):
+        historical_widened_bytes(changed, digest)
 
 
 def test_at_least_one_figure_builder_was_discovered():
