@@ -4,7 +4,8 @@
 
 - **Run the model.** Follow the [quick start](guides/quickstart.md) for the
   locked environment and a first run. Use [troubleshooting](guides/troubleshooting.md)
-  if a command fails.
+  if a command fails. The [CUDA marker reference](troubleshooting.md) preserves
+  the path recorded with the package configuration.
 - **Understand the model.** Read the [project overview](../README.md), then the
   [governing hierarchy](design/hierarchy.md) and [glossary](reference/glossary.md).
 - **Audit a claim.** Use the [claims ledger](../data/claims.json),
