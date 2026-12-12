@@ -246,7 +246,21 @@ class TestNumericEnvironment:
         )
         assert self._recorded("env_jax_enable_x64") == live
 
+    def test_installed_numeric_versions_match_current_project_pins(self):
+        import importlib.metadata
+        import tomllib
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        with (root / "pyproject.toml").open("rb") as stream:
+            dependencies = tomllib.load(stream)["project"]["dependencies"]
+        for name in ("jax", "jaxlib", "inferactively-pymdp"):
+            pin = f"{name}=={importlib.metadata.version(name)}"
+            assert pin in dependencies, f"Installed distribution {pin} differs from the project pin"
+
+    @pytest.mark.publication_context
     def test_recorded_versions_match_the_live_environment(self):
+        """Publication must use the numeric versions under which the claims were recorded."""
         import importlib.metadata
 
         import jax
