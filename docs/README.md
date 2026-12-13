@@ -66,3 +66,12 @@ The [gate design](development/gate_design.md) defines `VACUOUS`, `UNREACHABLE`,
 [Licenses](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md) ·
 [Source distribution](../SOURCE_DISTRIBUTION.md) · [Change log](../CHANGELOG.md) ·
 [InstituteOS metadata](../.aii/README.md)
+
+## Which words entered the evaluation?
+
+Find the letter-to-phone comparison in the
+[model methods](manuscript/03_methods.md). Then follow the
+[sampling audit](manuscript/98_supplement_audit_trails.md) from a prefix
+of the alphabetically sorted held-out pairs to an evenly spaced sample.
+Compare the word initials covered by each selection and its margin against
+the full held-out set. A reproducible sample can still distort the margin.
