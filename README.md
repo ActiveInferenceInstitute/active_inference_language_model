@@ -140,7 +140,8 @@ The case structure (Level 4 — syntactic case roles (UD-derived), not
 grammatical case) is grounded in two of the author's papers:
 - **CEREBRUM** (Friedman 2025) — the core case ontology, a separate novel
   Generative role, structurally distinct case free-energy formulations, and the
-  [Supplement {{CEREBRUM_POMDP_SUPPLEMENT}}]({{CEREBRUM_POMDP_SUPPLEMENT_URL}}) POMDP tuple
+  [POMDP tuple from the supplement](docs/design/cerebrum_mapping.md).
+  The guide distinguishes the source symbols from AILM’s interpretation in pymdp.
 - **Compositional Approaches to Linguistic Case for Cognitive Modeling**
   (Friedman 2026) — enriched categorical formalism, the belief update equation
   `q^(t+1)(c_k) ∝ q^(t)(c_k) · exp(w_k · o_k)`, and a case-typed DisCoCat
