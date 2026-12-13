@@ -616,6 +616,12 @@ def test_every_relative_link_resolves(document: Path, documentation_variables: d
     assert not broken, f"{document.name} links to paths that do not exist: {broken}"
 
 
+def test_root_readme_links_work_before_hydration() -> None:
+    """GitHub displays the root README without the documentation renderer."""
+    document = REPO_ROOT / "README.md"
+    assert not _relative_link_defects(document, {})
+
+
 def test_metadata_links_are_resolved_without_exempting_broken_targets(
     tmp_path: Path, documentation_variables: dict[str, str]
 ) -> None:
