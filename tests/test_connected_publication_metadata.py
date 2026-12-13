@@ -135,6 +135,26 @@ def test_url_only_bridge_authenticates_original_blob(package_source):
     assert recorded["pyproject.toml"] == hashlib.sha256(PACKAGE.encode()).hexdigest()
 
 
+def test_recorder_rejects_changed_or_stale_package_before_recording(package_source, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from record_connected_gum_claims import recorded_binding
+
+    root, original = package_source
+    current = _binding(root)
+    assert current["pyproject.toml"] != original["pyproject.toml"]
+    assert recorded_binding(root, current) == original
+
+    with pytest.raises(DerivativeError, match="current package hash differs"):
+        recorded_binding(root, original)
+
+    package = root / "pyproject.toml"
+    content = package.read_text()
+    assert "jax==0.4.38" in content
+    package.write_text(content.replace("jax==0.4.38", "jax==999"))
+    with pytest.raises(DerivativeError, match="outside publication URLs"):
+        recorded_binding(root, _binding(root))
+
+
 def test_unchanged_original_package_is_accepted(package_source):
     root, recorded = package_source
     (root / "pyproject.toml").write_text(PACKAGE)
