@@ -1,0 +1,17 @@
+{
+  "schema": "aii-skills-install/v1",
+  "skills": {
+    "aii-inspect-language-trace": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "SKILL.md": "fe03082b64389e152ca1add3220151abb3fcf1b7f4904cd37f73cdbe5c38cc5a",
+      "references/connected-trace.md": "a96d05baebdbe77f288b9dc327b4cbb058ce8c3dcbf4fe2a67b0f29ab433e19c",
+      "references/offline-g2p.md": "5fd09d85061d2f1f8f8e20b4067a02734e2a4ecf17bfd47579af3bc5981d8351"
+    },
+    "aii-trace-research-claim": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "SKILL.md": "ebc6cf84f0f18641d2b3648ebe63a5cf1ba2e332bc5e11c70d9cf6662ccd5ee1",
+      "references/upstream-receipts.md": "ebe08612b4080e6c4c2b8d6e125320cb1aceb829df8907d578a09021bae5ca6f"
+    }
+  },
+  "target": "portable"
+}
