@@ -36,6 +36,7 @@ name = "ailm"
 version = "1.0.0"
 source = { editable = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "cycler" },
     { name = "inferactively-pymdp" },
     { name = "jax" },
@@ -43,10 +44,13 @@ dependencies = [
     { name = "matplotlib" },
     { name = "nltk" },
     { name = "numpy" },
+    { name = "pillow" },
     { name = "pyyaml" },
     { name = "requests" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "setuptools", marker = "python_full_version >= '3.12'" },
+    { name = "urllib3" },
 ]
 
 [package.optional-dependencies]
@@ -79,6 +83,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi", specifier = ">=2026.10.23" },
     { name = "cycler", specifier = ">=0.11" },
     { name = "hatchling", marker = "extra == 'dev'", specifier = "==1.33.0" },
     { name = "inferactively-pymdp", specifier = "==1.0.5" },
@@ -87,8 +92,9 @@ requires-dist = [
     { name = "jaxlib", specifier = "==0.4.38" },
     { name = "matplotlib", specifier = ">=3.7" },
     { name = "mypy", marker = "extra == 'dev'", specifier = "==2.4.1" },
-    { name = "nltk", specifier = ">=3.8" },
+    { name = "nltk", specifier = ">=3.10.4" },
     { name = "numpy", specifier = ">=1.24,<2.5" },
+    { name = "pillow", specifier = ">=13.0.0" },
     { name = "psutil", marker = "extra == 'gnn-interop'", specifier = ">=5.9" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==9.2.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = "==7.1.0" },
@@ -98,6 +104,8 @@ requires-dist = [
     { name = "requests", specifier = ">=2.28" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.17.6" },
     { name = "scipy", specifier = ">=1.10" },
+    { name = "setuptools", marker = "python_full_version >= '3.12'", specifier = ">=84.2.1" },
+    { name = "urllib3", specifier = ">=2.8.0" },
 ]
 provides-extras = ["dev", "cuda12", "gnn-interop"]
 
