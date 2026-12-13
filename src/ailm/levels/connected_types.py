@@ -74,9 +74,9 @@ def parse_text(text: str) -> tuple[Sentence, ...]:
     """
     sentences: list[Sentence] = []
     current: list[Token] = []
-    for chunk in re.findall(r"[a-z]+|[.!?]+", text.lower()):
+    for chunk in re.findall(r"[A-Za-z]+|[.!?]+", text):
         if chunk[0].isalpha():
-            current.append(Token(chunk))
+            current.append(Token(chunk.lower()))
         elif current:
             sentences.append(Sentence(tuple(current)))
             current = []
