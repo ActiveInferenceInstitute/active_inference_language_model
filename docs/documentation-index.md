@@ -10,6 +10,7 @@ names the producer for each generated document.
 | [`README.md`](README.md) | Documentation hub: entry points by audience, grouped by question |
 | [`_generated/README.md`](_generated/README.md) | Policy for generated documents and the script that refreshes each |
 | [`_generated/gate_arms.md`](_generated/gate_arms.md) | Measured wall time per gate arm, rendered from release receipts |
+| [`decisions.md`](decisions.md) | Historical reference to the [decisions guide](provenance/decisions.md) |
 | [`design/AGENTS.md`](design/AGENTS.md) | How to write and verify a decision record |
 | [`design/README.md`](design/README.md) | Index of the decision records, with the decision each one records |
 | [`design/architecture.md`](design/architecture.md) | The scientific architecture: levels, A/B/C/D, scale arithmetic |
@@ -27,6 +28,7 @@ names the producer for each generated document.
 | [`development/code-architecture.md`](development/code-architecture.md) | Code architecture: package map, module ownership, import contract |
 | [`development/gate_design.md`](development/gate_design.md) | Comparator-typed gate taxonomy and what an impossibility claim requires |
 | [`development/testing_philosophy.md`](development/testing_philosophy.md) | What a green suite is allowed to mean here |
+| [`gate_design.md`](gate_design.md) | Historical reference to the [gate design guide](development/gate_design.md) |
 | [`guides/README.md`](guides/README.md) | User and contributor guides |
 | [`guides/agent_instructions.md`](guides/agent_instructions.md) | Hard behavioral rules and the canonical command reference |
 | [`guides/faq.md`](guides/faq.md) | Recurring questions |
@@ -83,3 +85,4 @@ names the producer for each generated document.
 | [`reference/output_conventions.md`](reference/output_conventions.md) | `output/` is regenerable; what is tracked and the regeneration order |
 | [`reference/output_inventory.md`](reference/output_inventory.md) | Every generated figure, token map, and render product |
 | [`reference/syntax_guide.md`](reference/syntax_guide.md) | The `{{TOKEN}}` and `claim:<label>` numeric protocols |
+| [`troubleshooting.md`](troubleshooting.md) | Historical reference to the [troubleshooting guide](guides/troubleshooting.md) |
