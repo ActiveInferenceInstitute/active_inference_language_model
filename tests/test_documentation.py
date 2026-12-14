@@ -563,6 +563,8 @@ def test_measured_inputs_still_point_to_current_guides():
     routes = {
         "decisions.md": "provenance/decisions.md",
         "gate_design.md": "development/gate_design.md",
+        "extension_protocols.md": "reference/extension_protocols.md",
+        "gnn_composition.md": "reference/gnn_composition.md",
         "troubleshooting.md": "guides/troubleshooting.md",
     }
     for retained, current in routes.items():

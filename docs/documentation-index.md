@@ -28,7 +28,9 @@ names the producer for each generated document.
 | [`development/code-architecture.md`](development/code-architecture.md) | Code architecture: package map, module ownership, import contract |
 | [`development/gate_design.md`](development/gate_design.md) | Comparator-typed gate taxonomy and what an impossibility claim requires |
 | [`development/testing_philosophy.md`](development/testing_philosophy.md) | What a green suite is allowed to mean here |
+| [`extension_protocols.md`](extension_protocols.md) | Reference from the retained paper to the [extension protocols guide](reference/extension_protocols.md) |
 | [`gate_design.md`](gate_design.md) | Historical reference to the [gate design guide](development/gate_design.md) |
+| [`gnn_composition.md`](gnn_composition.md) | Reference from the retained paper to the [gnn composition guide](reference/gnn_composition.md) |
 | [`guides/README.md`](guides/README.md) | User and contributor guides |
 | [`guides/agent_instructions.md`](guides/agent_instructions.md) | Hard behavioral rules and the canonical command reference |
 | [`guides/faq.md`](guides/faq.md) | Recurring questions |
