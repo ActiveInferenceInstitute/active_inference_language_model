@@ -7,7 +7,7 @@ uv sync --locked
 .venv/bin/python -m ailm
 ```
 
-Distinguish the retained gate rows from the new local grapheme-to-phoneme decode. The catalogue receipt `ailm-public-quickstart` reports eight retained rows, agreement with the Stage 1 ledger, and seven live letter positions for `science`. Its recorded top phones are `S K IY AH N K EH` for those positions. Compare like with like at the recorded revision and log any difference before claiming replay agreement.
+Distinguish the retained gate rows from the new local grapheme-to-phoneme decode. The catalog receipt `ailm-public-quickstart` reports eight retained rows, agreement with the Stage 1 ledger, and seven live letter positions for `science`. Its recorded top phones are `S K IY AH N K EH` for those positions. Compare like with like at the recorded revision and log any difference before claiming replay agreement.
 
 Record the command, revision, actual interpreter, runtime, input and trace output. If the reviewed local environment is unavailable, report the retained observation and skip the execution claim.
 

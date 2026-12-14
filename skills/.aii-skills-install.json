@@ -4,13 +4,13 @@
     "aii-inspect-language-trace": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "SKILL.md": "fe03082b64389e152ca1add3220151abb3fcf1b7f4904cd37f73cdbe5c38cc5a",
-      "references/connected-trace.md": "a96d05baebdbe77f288b9dc327b4cbb058ce8c3dcbf4fe2a67b0f29ab433e19c",
-      "references/offline-g2p.md": "10be6382910449f910138c1eceade7c20c0ab44ddf404467fc150c58545d14b6"
+      "references/connected-trace.md": "5e77cfbd3a983e7facecff747c1e015ca3365256afd2ab980f938ac9a6071c33",
+      "references/offline-g2p.md": "d52c6c8c65f5e25f7f25e7bdb39ea24bd3596bf7efac2140af0b0043c95288d7"
     },
     "aii-trace-research-claim": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "SKILL.md": "ebc6cf84f0f18641d2b3648ebe63a5cf1ba2e332bc5e11c70d9cf6662ccd5ee1",
-      "references/upstream-receipts.md": "5d42b6699fcf500453ee8340ae58add31da47f98ad71c4042a187e57fe713a8c"
+      "references/upstream-receipts.md": "37e74380d92bb5307eef209ff9b9ab36c182094660163e061dbdf3b593d12b42"
     }
   },
   "target": "portable"
