@@ -49,6 +49,16 @@ running checkout, or [`docs/README.md`](docs/README.md#start-here) for a short
 start-here path by audience (newcomer, reviewer, contributor), with a
 [glossary](docs/reference/glossary.md) of every project-specific term.
 
+### How to read the recorded measurements
+
+A `claim:` label points to a measurement in the [claims ledger](data/claims.json).
+For a readable copy with the recorded values filled in, follow the
+[checkout instructions](docs/guides/quickstart.md) and run
+`.venv/bin/python -I -S scripts/verify_release.py docs` from the repository root.
+Open `output/docs/README.md` for the overview and
+`output/docs/docs/manuscript/04_results.md` for the results. Rendering uses
+existing measurements. It does not repeat the corpus experiment.
+
 > **Data-use notice:** the repository and built wheel include Brown-derived
 > material subject to NLTK's non-commercial-use metadata and Czech-PDTC-derived
 > material under CC BY-NC-SA 4.0. The source distribution also includes the GUM
@@ -118,7 +128,7 @@ claim:connected_gum_oov_tokens out-of-vocabulary tokens remain in the scored
 stream. Full-stream closed-vocabulary word loss is infinite, as recorded by the
 `connected_gum_word_loss_is_infinite` ledger flag. This is a local
 prospective comparison, not external registration or replication; the
-[manuscript results](docs/manuscript/04_results.md#sec:connected_gum) state the
+[connected inference results for GUM](docs/manuscript/04_results.md#connected-inference-on-the-locally-frozen-gum-population-secconnected_gum) state the
 normalized-stream and conditional-inference limits.
 
 The installed wheel includes the runtime's GNN specifications and bounded data
