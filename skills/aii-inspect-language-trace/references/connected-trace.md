@@ -7,6 +7,6 @@ uv sync --locked
 .venv/bin/python scripts/run_connected_ailm.py --text "the man." --trace
 ```
 
-Inspect one event for its clock or level, prior, predicted observation, actual observation, and posterior. Report input mode, event count, token coverage and out-of-vocabulary handling at their actual scopes. The public catalogue connects this example to the upstream instructions. A trace receipt for the connected route requires a separate matching run.
+Inspect one event for its clock or level, prior, predicted observation, actual observation, and posterior. Report input mode, event count, token coverage and out-of-vocabulary handling at their actual scopes. The public catalog connects this example to the upstream instructions. A trace receipt for the connected route requires a separate matching run.
 
 If the execution needs a provider, corpus access, credentials, or non-public text, confirm the applicable permissions and data boundary before running it. Report only findings from the documented inputs and environment, or explain which trace fields you would need if execution is unavailable.

@@ -558,6 +558,19 @@ def _flat_index_missing(index: Path, docs: Path) -> list[Path]:
     ]
 
 
+def test_measured_inputs_still_point_to_current_guides():
+    """Keep paths in the recorded execution inventory readable after a docs move."""
+    routes = {
+        "decisions.md": "provenance/decisions.md",
+        "gate_design.md": "development/gate_design.md",
+        "extension_protocols.md": "reference/extension_protocols.md",
+        "gnn_composition.md": "reference/gnn_composition.md",
+        "troubleshooting.md": "guides/troubleshooting.md",
+    }
+    for retained, current in routes.items():
+        assert (DOCS / current).resolve() in _index_destinations(DOCS / retained)
+
+
 def test_the_flat_index_lists_every_document_under_docs():
     """The hub reaches every document by question; the flat index by path.
 

@@ -1,5 +1,5 @@
 {
-  "host_baseline": "ff7f30f5a2f3121834cb7de057a32162b94d43eb",
+  "host_baseline": "b679904fee5d11cfe261b0d67662ed8ef87bd222",
   "host_repository": "ActiveInferenceInstitute/active_inference_language_model",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -55,7 +55,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "9e35c0c4c175c4a115715c9c65b42409db934257",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }

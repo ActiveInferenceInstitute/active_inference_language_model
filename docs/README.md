@@ -59,6 +59,18 @@ The [gate design](development/gate_design.md) defines `VACUOUS`, `UNREACHABLE`,
   docxology/template sidecar route. [Release qualification](method/release_checklist.md)
   covers the evidence and checks for publication.
 
+## References in the retained measurement
+
+The connected GUM report records hashes of its model descriptions, Python sources and input metadata. Even a moved path in a docstring changes the recorded bytes. Follow these short routes when reading an earlier measurement.
+
+- [Decisions](decisions.md) leads to the numbered entries cited in the models.
+- [Gate design](gate_design.md) explains how to specify a falsifiable stage test.
+- [Extension protocols](extension_protocols.md) links the published paper to the current guide. Check which proposed experiments have measurements and which still need a test.
+- [GNN composition](gnn_composition.md) links the published paper to the current guide. Compare the placement of transitions and emissions with the declarations in the model.
+- [Troubleshooting](troubleshooting.md) includes the JAX and CUDA installation guidance.
+
+When reorganizing the guides, update these routes and verify the retained report with `tests/test_connected_publication_metadata.py`. Preserve the report and measurement inputs together. Record changes to the computation as a separate measurement.
+
 ## Repository resources
 
 [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) ·
