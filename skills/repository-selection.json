@@ -1,61 +1,61 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "ff7f30f5a2f3121834cb7de057a32162b94d43eb",
   "host_repository": "ActiveInferenceInstitute/active_inference_language_model",
-  "host_baseline": "7c5c84ae1dcee701a6de705d5224fd9b2669a27d",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-inspect-language-trace",
     "aii-trace-research-claim"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/active_inference_language_model",
-    "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
-    "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md",
     "direct_skills": [
       "aii-inspect-language-trace",
       "aii-trace-research-claim"
     ],
     "prerequisite_skills": [],
+    "repository": "ActiveInferenceInstitute/active_inference_language_model",
+    "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
     "routes": [
       {
-        "route_id": "ailm-connected-trace",
+        "qualification": "reference",
         "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
-        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md",
+        "route_id": "ailm-connected-trace",
+        "run_ids": [],
         "runtime": "connected",
         "skills": [
           "aii-inspect-language-trace"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
       },
       {
-        "route_id": "ailm-offline-g2p",
+        "qualification": "pass",
         "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
-        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md",
+        "route_id": "ailm-offline-g2p",
+        "run_ids": [
+          "ailm-public-quickstart"
+        ],
         "runtime": "local",
         "skills": [
           "aii-inspect-language-trace"
         ],
-        "qualification": "pass",
-        "run_ids": [
-          "ailm-public-quickstart"
-        ]
+        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
       },
       {
-        "route_id": "repo-1391521066",
+        "qualification": "reference",
         "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
-        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md",
+        "route_id": "repo-1391521066",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-inspect-language-trace",
           "aii-trace-research-claim"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
