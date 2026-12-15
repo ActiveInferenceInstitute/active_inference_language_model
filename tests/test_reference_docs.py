@@ -290,3 +290,24 @@ def test_reference_errors_preserve_historical_identity_and_real_catch_contract(t
     target.write_text('{"_schema":"wrong"}')
     with pytest.raises(historical_reference_error, match="must declare schema"):
         stdlib_presenter(tmp_path)
+
+
+def test_formalism_map_links_before_and_after_substitution():
+    """GitHub needs real destinations before the release renderer runs."""
+    page = ROOT / "docs/reference/formalism_map.md"
+    source = page.read_text(encoding="utf-8")
+    assert "]({{" not in source
+    design = ROOT / "docs/design/cerebrum_mapping.md"
+    rendered_design = _html(design.read_text(encoding="utf-8"))
+    for anchor in ("per-case-free-energy", "two-different-transformation-equations"):
+        assert f"](../design/cerebrum_mapping.md#{anchor})" in source
+        assert f'id="{anchor}"' in rendered_design
+
+    values = _load_reference_variables(ROOT)
+    for topic in ("CASE", "TRANSFORMATION", "EFE_TRANSITION"):
+        key = f"CEREBRUM_{topic}_SUPPLEMENT_URL"
+        target = values[key]
+        token = "{{" + key + "}}"
+        assert source.count(token) == 1
+        html = _html(source.replace(token, target))
+        assert f'href="{target}"' in html
