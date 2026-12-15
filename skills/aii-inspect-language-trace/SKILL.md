@@ -30,7 +30,7 @@ For the connected reference, report only the events and inputs available in the 
 
 ## First check
 
-For a first check, start with the retained offline receipt for `science` and label its grapheme-to-phoneme output separately from retained gate rows. If the user needs connected-runtime events, begin a separate scoped record using the connected reference and leave its status unknown until a matching trace is inspected.
+Use the retained offline decode of `science` and return seven rows with the observed grapheme, position and top phone. For a nearby comparison, distinguish a per-letter result from a connected trace's word-loss record. If the latter has `word_loss_status: infinite_oov`, keep its coverage count and null loss in the result. An offline output cannot be substituted for the missing connected observation.
 
 ## Choose a reference
 
