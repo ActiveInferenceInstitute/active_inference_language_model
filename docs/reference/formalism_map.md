@@ -181,20 +181,36 @@ Design rationale: [`design/generation_problem.md`](../design/generation_problem.
 `claim:stage0_case_roles` linguistic roles and `claim:stage0_function_roles`
 scoped CEREBRUM model roles exist as separate enumerations. The source reuses
 `[GEN]` for core Genitive and a novel Generative role; their serialized values
-remain distinct. CEREBRUM [Supplement {{CEREBRUM_CASE_SUPPLEMENT}}]({{CEREBRUM_CASE_SUPPLEMENT_URL}}) does **not** assign a generic scalar
-$(\alpha_c,\beta_c)$ pair to every case: NOM weights the likelihood term, ACC
-weights the complexity term, and GEN/DAT/INS/LOC/ABL/VOC introduce distinct
-auxiliary latent variables and precision relations. `CEREBRUM_CASE_FORMULATIONS`
+remain distinct. In the [CEREBRUM case formulations](../design/cerebrum_mapping.md#per-case-free-energy),
+NOM weights the likelihood term and ACC weights the complexity term.
+GEN, DAT, INS, LOC, ABL and VOC introduce distinct auxiliary variables
+and precision relations. The source gives no generic scalar
+$(\alpha_c,\beta_c)$ pair for every case. `CEREBRUM_CASE_FORMULATIONS`
 records those structural distinctions.
 
-AILM separately implements `eq:case_free_energy` as a deliberately narrow scalar
-approximation for NOM and ACC. `AILM_SCALAR_CASE_WEIGHTS` contains its
-project-owned numerical defaults; requesting a non-scalar source case fails
-closed. [`case_conditioned_free_energy`](../../src/ailm/cases.py) implements that
-equation. [`transformation_cost`](../../src/ailm/cases.py) implements [Supplement {{CEREBRUM_TRANSFORMATION_SUPPLEMENT}}]({{CEREBRUM_TRANSFORMATION_SUPPLEMENT_URL}})'s distinct, unscaled
-$F_{\mathrm{trans}}=F_{\mathrm{target}}+D_{\mathrm{KL}}(q_{\mathrm{target}}\|q_{\mathrm{source}})$,
-while [`expected_free_energy_transition`](../../src/ailm/cases.py) implements
-[Supplement {{CEREBRUM_EFE_TRANSITION_SUPPLEMENT}}]({{CEREBRUM_EFE_TRANSITION_SUPPLEMENT_URL}})'s separately $\gamma$-scaled expected-free-energy transition.
+AILM implements `eq:case_free_energy` as a scalar approximation for NOM
+and ACC. `AILM_SCALAR_CASE_WEIGHTS` contains the project’s numerical
+defaults. [`case_conditioned_free_energy`](../../src/ailm/cases.py)
+rejects requests for non-scalar source cases.
+
+The [two transition costs](../design/cerebrum_mapping.md#two-different-transformation-equations)
+serve different purposes. [`transformation_cost`](../../src/ailm/cases.py)
+adds an **unscaled**, directed divergence to the target variational free energy,
+$F_{\mathrm{trans}}=F_{\mathrm{target}}+D_{\mathrm{KL}}(q_{\mathrm{target}}\|q_{\mathrm{source}})$.
+[`expected_free_energy_transition`](../../src/ailm/cases.py) starts
+from the base expected free energy and scales only the divergence,
+$G_{\mathrm{transition}}=G_{\mathrm{base}}+\gamma D_{\mathrm{KL}}(q_{\mathrm{target}}\|q_{\mathrm{source}})$.
+The orientation is the same in both costs. A change of base functional
+or penalty scale can change which transition the model prefers.
+
+The [source registry](../../data/reference_sources.json) identifies the
+deposited CEREBRUM edition. The documentation build resolves each
+supplement to its physical page in that edition.
+
+- Case formulations, Supplement {{CEREBRUM_CASE_SUPPLEMENT}} · <{{CEREBRUM_CASE_SUPPLEMENT_URL}}>
+- Transformation cost, Supplement {{CEREBRUM_TRANSFORMATION_SUPPLEMENT}} · <{{CEREBRUM_TRANSFORMATION_SUPPLEMENT_URL}}>
+- Expected free energy, Supplement {{CEREBRUM_EFE_TRANSITION_SUPPLEMENT}} · <{{CEREBRUM_EFE_TRANSITION_SUPPLEMENT_URL}}>
+
 Each contract is independently tested in [`tests/test_cases.py`](../../tests/test_cases.py)
 and bound to exact-PDF locators by
 [`tests/test_reference_source_fidelity.py`](../../tests/test_reference_source_fidelity.py).
