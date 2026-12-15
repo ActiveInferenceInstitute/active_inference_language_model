@@ -80,6 +80,92 @@ def test_exact_oracle_detects_an_anti_informative_posterior(model, result):
         np.testing.assert_allclose(corrupted, expected[0], atol=3e-6, rtol=2e-5)
 
 
+@pytest.mark.parametrize("prefix", ["a", "th", "zzzzzzzzzzzz"])
+def test_letter_prediction_does_not_peek_at_the_boundary(model, prefix):
+    """Matched histories give the same forecast for a space or a continuation."""
+
+    def next_event(runtime, suffix):
+        result = runtime.infer_text(prefix + suffix)
+        return next(
+            event
+            for event in result.events
+            if event.level == "letter" and event.position == len(prefix)
+        )
+
+    live = ConnectedRuntime(model)
+    stop = next_event(live, "")
+    more = next_event(live, "e")
+    assert np.argmax(stop.observation) == ALPHA_TO_IDX[" "]
+    assert np.argmax(more.observation) == ALPHA_TO_IDX["e"]
+    np.testing.assert_allclose(stop.prior[0], more.prior[0], rtol=0, atol=1e-12)
+    np.testing.assert_allclose(stop.predictive, more.predictive, rtol=0, atol=1e-12)
+
+    disabled = ConnectedRuntime(model, Connections(disabled=frozenset({Channel.WORD_LETTER})))
+    base = next_event(disabled, "")
+    np.testing.assert_allclose(base.predictive, next_event(disabled, "e").predictive, atol=1e-12)
+    if prefix == "a":
+        # A solution that drops the lexical channel for every forecast must fail.
+        assert not np.allclose(stop.predictive, base.predictive)
+
+
+def test_every_permitted_next_symbol_shares_one_forecast(model):
+    """Even an unsupported continuation must receive the prefix forecast."""
+    runtime = ConnectedRuntime(model)
+    reference = None
+    for symbol in " abcdefghijklmnopqrstuvwxyz":
+        result = runtime.infer_text("a" + symbol)
+        (event,) = (e for e in result.events if e.level == "letter" and e.position == 1)
+        assert np.argmax(event.observation) == ALPHA_TO_IDX[symbol]
+        if reference is None:
+            reference = event
+        np.testing.assert_allclose(event.prior[0], reference.prior[0], rtol=0, atol=1e-12)
+        np.testing.assert_allclose(event.predictive, reference.predictive, rtol=0, atol=1e-12)
+
+
+def test_ascii_run_selection_precedes_lowercasing():
+    assert parse_text("AKb İD? OK!") == (
+        Sentence((Token("a"), Token("b"), Token("d"))),
+        Sentence((Token("ok"),)),
+    )
+    with pytest.raises(ConnectedInputError, match="no ASCII"):
+        parse_text("Kİ")
+
+
+def test_second_token_forecast_matches_transition_and_lexical_end(model):
+    """Build the pre-observation mixture from public tensors and recorded events."""
+    runtime = ConnectedRuntime(model)
+    stopped = runtime.infer_text("see a")
+    continued = runtime.infer_text("see an")
+
+    def at(result, level, position):
+        return next(
+            event
+            for event in result.events
+            if event.level == level and event.token == 1 and event.position == position
+        )
+
+    previous = at(stopped, "letter", 0)
+    stopped_event = at(stopped, "letter", 1)
+    continued_event = at(continued, "letter", 1)
+    assert np.argmax(stopped_event.observation) == ALPHA_TO_IDX[" "]
+    assert np.argmax(continued_event.observation) == ALPHA_TO_IDX["n"]
+
+    transition = np.asarray(model.letter.B[0], dtype=np.float64)[0, :, :, 0]
+    base = transition @ previous.posterior[0]
+    lexical_event = at(stopped, "word", 1)
+    _, lexical = _exact_marginals(lexical_event, model.word)
+    message = np.zeros_like(base)
+    for symbol, probability in zip("abcdefghijklmnopqrstuvwxyz ", lexical, strict=True):
+        message[ALPHA_TO_IDX[symbol]] = probability
+    weight = runtime.connections.strength
+    expected = (1 - weight) * base / base.sum() + weight * message / message.sum()
+    assert not np.allclose(expected, base)
+    emission = np.asarray(model.letter.A[0], dtype=np.float64)[0]
+    for event in (stopped_event, continued_event):
+        np.testing.assert_allclose(event.prior[0], expected, atol=3e-6, rtol=2e-5)
+        np.testing.assert_allclose(event.predictive, emission @ expected, atol=3e-6, rtol=2e-5)
+
+
 def test_word_score_is_the_prior_before_any_word_letters(model, result):
     for token in result.tokens:
         index = model.lexicon.word_to_index[token.form]

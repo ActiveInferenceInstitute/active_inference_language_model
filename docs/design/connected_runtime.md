@@ -20,7 +20,9 @@ or generalization claim.
 
 ## Available observations
 
-Raw text becomes lowercase ASCII letter runs. Punctuation closes a sentence but
+Raw text becomes lowercase ASCII letter runs. The parser selects ASCII letters
+before lowercasing, so a non-ASCII character whose lowercase form includes an
+ASCII letter still delimits runs. Punctuation closes a sentence but
 its identity is withheld; apostrophes, hyphens, digits and non-ASCII characters
 delimit lexical runs. The scored character stream consists of each retained run
 followed by a space. It is therefore a normalized lexical stream, not the original
@@ -68,6 +70,23 @@ transition predicts the next token. On sentence completion, the L5 type
 distribution updates L6 and its temporal transition predicts the next sentence.
 Each call stores all mutable beliefs locally, so processing another document
 cannot retain a preceding document's state.
+
+The next-symbol forecast after a given prefix must be the same whether the
+next observation is a letter or a token space. In
+[`ConnectedRuntime._letter_forecast`](../../src/ailm/levels/connected.py),
+lexical END contributes to the space coordinate before END is tested or
+assimilated. If the observed prefix has already lost lexical support, both
+outcomes use the previous-letter model alone. Choosing a different forecast
+after seeing the boundary would leak the outcome into the score.
+[Matched-prefix controls](../../tests/test_connected.py) exercise both outcomes
+and disable the lexical channel as a separate check. A second-token control
+reconstructs the expected mixture from the letter transition matrix, the
+previous posterior and the word emission tensor. It checks the prior and
+the predictive distribution against both observed outcomes.
+
+The archived connected GUM score belongs to the earlier forecast rule.
+A replay with this rule uses a previously observed population and needs
+[separate evidence and edition review](../method/README.md#check-publication-prerequisites).
 
 `update_empirical_prior` performs only these within-agent temporal transitions.
 Cross-agent messages are computed and inserted explicitly by `ConnectedRuntime`.
