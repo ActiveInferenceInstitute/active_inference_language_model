@@ -3,14 +3,14 @@
   "skills": {
     "aii-inspect-language-trace": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "SKILL.md": "fe03082b64389e152ca1add3220151abb3fcf1b7f4904cd37f73cdbe5c38cc5a",
-      "references/connected-trace.md": "5e77cfbd3a983e7facecff747c1e015ca3365256afd2ab980f938ac9a6071c33",
+      "SKILL.md": "0219cb34376a95e095ead8e2f4676b8c33cc827742d7c6325f02c565df12b84a",
+      "references/connected-trace.md": "8322a66a2fc7acbe6b2b2d1c00d75ce1ff2a3985ba723e6dfb8ab452b0cf22d0",
       "references/offline-g2p.md": "d52c6c8c65f5e25f7f25e7bdb39ea24bd3596bf7efac2140af0b0043c95288d7"
     },
     "aii-trace-research-claim": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "SKILL.md": "ebc6cf84f0f18641d2b3648ebe63a5cf1ba2e332bc5e11c70d9cf6662ccd5ee1",
-      "references/upstream-receipts.md": "37e74380d92bb5307eef209ff9b9ab36c182094660163e061dbdf3b593d12b42"
+      "SKILL.md": "32c6df6fe686541b12a21a23ff375b9b838daff103e75455f071baca21e0ed67",
+      "references/upstream-receipts.md": "de5bf9c1b622fb4c72a27e547ed3164a2a3fd928863a1a7f39a11122b55cc622"
     }
   },
   "target": "portable"
