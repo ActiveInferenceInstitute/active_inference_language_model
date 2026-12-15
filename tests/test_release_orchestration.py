@@ -17,6 +17,7 @@ import sysconfig
 import threading
 import time
 import tomllib
+from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
 
@@ -560,8 +561,8 @@ def test_profiles_have_distinct_bounded_acceptance_surfaces(tmp_path, monkeypatc
         "the release profile refreshed the token map but skipped the resolved manuscript tree"
     )
     registry_check = next(step for step in full if step["name"] == "figure-registry-check")
-    assert "--check" in registry_check["argv"], (
-        "the registry was written but never rebuilt in non-writing validation mode"
+    assert "--check-published" in registry_check["argv"], (
+        "the written registry must match the authenticated rebuild before rendering"
     )
     assert "not recorder_replay" in next(
         " ".join(step["argv"]) for step in quick if step["name"] == "tests-quick"
@@ -4697,20 +4698,17 @@ def test_measurement_gate_selects_exactly_the_moved_population():
 
 
 def test_contract_gate_selects_exactly_the_moved_contract_population():
-    """The two contract files carry the mark and contribute 117 quick tests.
+    """The contract arm owns both files, including the dependency metadata controls.
 
-    Quick falls from 9,169 to 9,052 with this split (38 wheel-resource tests and
-    79 real-socket client tests); 9,169 is the 9,168 the post-merge receipt
-    measured plus the one orchestration test this change adds. The unmarked
-    collection is the control: the mark selects the population, and every marked
-    test stays inside the hosted population, so no contract test needs an input
-    the job does not carry.
+    Check each file's size independently so an added wheel case cannot mask a
+    missing real-socket case. The unmarked collection controls membership and
+    ensures the hosted job carries every input required by the marked tests.
     """
 
-    files = (
-        "tests/test_wheel_resources.py",
-        "tests/test_openrouter_client_contracts.py",
-    )
+    expected = {
+        "tests/test_wheel_resources.py": 46,
+        "tests/test_openrouter_client_contracts.py": 79,
+    }
     quick_inside = (
         "not recorder_replay and not raw_corpus_regeneration and not requires_cuda12 "
         "and not publication_context and not template_context and not measurement_gate"
@@ -4730,7 +4728,7 @@ def test_contract_gate_selects_exactly_the_moved_contract_population():
                 "--no-cov",
                 "-m",
                 expression,
-                *files,
+                *expected,
             ],
             cwd=PROJECT_ROOT,
             stdin=subprocess.DEVNULL,
@@ -4745,7 +4743,7 @@ def test_contract_gate_selects_exactly_the_moved_contract_population():
         }
 
     selected = collect("contract_gate and " + quick_inside)
-    assert len(selected) == 117, (len(selected), sorted(selected)[:3])
+    assert Counter(node.split("::", 1)[0] for node in selected) == expected
     marked = collect("contract_gate")
     assert marked == selected, (
         "every marked test in these files must stay inside the hosted population; "
@@ -4753,8 +4751,7 @@ def test_contract_gate_selects_exactly_the_moved_contract_population():
     )
     unmarked = collect(quick_inside)
     assert unmarked == selected, (
-        "the moved population changed; update the 117 count and the PR's collection "
-        "receipt together rather than silently widening the split"
+        "the contract population changed. Check each file against the collection receipt"
     )
     assert collect("measurement_gate") == set(), (
         "the contract files must not also be measurement gates, or two hosted jobs "

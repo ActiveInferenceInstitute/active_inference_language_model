@@ -31,6 +31,7 @@ from scripts.generate_figure_registry import (  # noqa: E402
     SCHEMA_VERSION,
     FigureSpec,
     _is_manuscript_section,
+    _verify_published_registry,
     build_specs,
     collect_manuscript_figures,
     load_provenance,
@@ -229,14 +230,19 @@ def test_every_referenced_figure_was_actually_generated():
         assert (REPO_ROOT / "output" / "figures" / spec.filename).is_file()
 
 
-@needs_figures
-def test_specs_are_unique_on_label_and_filename():
-    """The builder rejects duplicates; catching them here names the offender."""
-    specs = build_specs()
-    labels = [spec.label for spec in specs]
-    filenames = [spec.filename for spec in specs]
-    assert len(set(labels)) == len(labels), "duplicate figure label"
-    assert len(set(filenames)) == len(filenames), "duplicate figure filename"
+@pytest.mark.skipif(not REGISTRY.exists(), reason="registry not published in this checkout")
+def test_published_registry_has_unique_manuscript_labels_and_filenames():
+    """Check the authored and published declarations independently of the render receipt."""
+    manuscript = collect_manuscript_figures()
+    assert manuscript, "the manuscript declares no figures"
+    figures = json.loads(REGISTRY.read_text(encoding="utf-8"))["figures"]
+    labels = [entry["label"] for entry in figures]
+    filenames = [entry["filename"] for entry in figures]
+    assert len(set(labels)) == len(labels), "duplicate published figure label"
+    assert len(set(filenames)) == len(filenames), "duplicate published figure filename"
+    assert dict(zip(filenames, labels, strict=True)) == {
+        filename: label for filename, (label, _) in manuscript.items()
+    }
 
 
 def test_figure_spec_satisfies_the_template_protocol_structurally():
@@ -326,6 +332,31 @@ def test_registry_rejects_a_fifo_receipt_in_a_bounded_real_process(tmp_path: Pat
     assert result.returncode != 0
     assert "must be a regular file" in result.stderr
     assert receipt.is_fifo()
+
+
+def test_published_registry_verification_checks_every_entry_without_writing(tmp_path):
+    path = tmp_path / "figure_registry.json"
+    expected = {
+        "schema_version": SCHEMA_VERSION,
+        "figures": [{"label": "fig:a", "metadata": {"alt_text": "An observed trace."}}],
+    }
+    with pytest.raises(ValueError, match="publish the figure registry first"):
+        _verify_published_registry(path, expected)
+    assert not path.exists()
+
+    for published in (
+        expected,
+        {**expected, "figures": [{"label": "fig:a", "metadata": {"alt_text": "Another trace."}}]},
+        {**expected, "figures": [*expected["figures"], {"label": "fig:extra"}]},
+    ):
+        content = json.dumps(published).encode()
+        path.write_bytes(content)
+        if published == expected:
+            _verify_published_registry(path, expected)
+        else:
+            with pytest.raises(ValueError, match="differs from the authenticated figure registry"):
+                _verify_published_registry(path, expected)
+        assert path.read_bytes() == content
 
 
 # ── The published artifact ───────────────────────────────────────────────────

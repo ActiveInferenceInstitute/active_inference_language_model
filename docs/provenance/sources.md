@@ -207,6 +207,10 @@ revision inspected for this provenance record.
 
 ### Confirmatory replication artifacts — `data/confirmatory/` (decision 111)
 
+The three confirmatory artifacts and the widened artifact below retain the
+registration path from the [archived decision log](https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model/blob/e8f0a4d199906d457b115c050d48cbada453d371/docs/decisions.md).
+Entries 111 and 112 are now in the [current decision log](decisions.md).
+
 - **Source:** the whole of `vendor/en_ewt-ud-test.conllu` above, at the same
   pinned revision, read through `ailm.corpus.ud.load_ud_ewt_test`
 - **Generator:** `scripts/generate_confirmatory_ewt_counts.py --population ud_ewt_test`
