@@ -19,6 +19,8 @@ from email.parser import BytesParser
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 import pytest
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 from ailm.resources import (
     RAW_CORPUS_CACHE_ENV,
@@ -393,6 +395,44 @@ def test_runtime_data_resources_preserve_source_paths_and_refuse_unknown_inputs(
             resolve_data_artifact(unregistered)
 
 
+_INSTALLED_FLOORS = (
+    "nltk>=3.10.4",
+    "certifi>=2026.10.23",
+    "pillow>=13.0.0",
+    "urllib3>=2.8.0",
+    "setuptools>=84.2.1; python_version >= '3.12'",
+)
+
+
+def _check_installed_floors(dependencies: Iterable[str]) -> None:
+    """Check the published requirements independently of both local project files."""
+    expected = {Requirement(row) for row in _INSTALLED_FLOORS}
+    names = {req.name for req in expected}
+    actual = [req for req in map(Requirement, dependencies) if canonicalize_name(req.name) in names]
+    assert len(actual) == len(expected)
+    assert set(actual) == expected
+
+
+@pytest.mark.parametrize("target", _INSTALLED_FLOORS)
+def test_installed_floors_require_one_reviewed_bound_per_package(target: str) -> None:
+    remaining = [row for row in _INSTALLED_FLOORS if row != target]
+    _check_installed_floors([*remaining, target, "requests>=2.28"])
+    requirement = Requirement(target)
+    lowered = f"{requirement.name}>=0"
+    if requirement.marker:
+        lowered += f"; {requirement.marker}"
+    for replacement in ([], [lowered], [target, target]):
+        with pytest.raises(AssertionError):
+            _check_installed_floors([*remaining, *replacement])
+
+
+@pytest.mark.parametrize("suffix", ["", "; python_version < '3.12'", "; python_version >= '3.13'"])
+def test_installed_floors_require_the_setuptools_python_boundary(suffix: str) -> None:
+    remaining = [row for row in _INSTALLED_FLOORS if Requirement(row).name != "setuptools"]
+    with pytest.raises(AssertionError):
+        _check_installed_floors([*remaining, "setuptools>=84.2.1" + suffix])
+
+
 @pytest.mark.timeout(900)
 def test_installed_wheel_embeds_exact_artifacts_and_default_loaders_work(
     tmp_path: Path, local_http_server
@@ -505,6 +545,7 @@ def test_installed_wheel_embeds_exact_artifacts_and_default_loaders_work(
         metadata_member = metadata_members[0]
         metadata = BytesParser().parsebytes(archive.read(metadata_member))
         assert metadata["Version"] == source_metadata["version"]
+        _check_installed_floors(metadata.get_all("Requires-Dist", []))
         assert (
             metadata["License-Expression"] == source_metadata["license"] == "LicenseRef-AILM-Mixed"
         )
@@ -520,6 +561,11 @@ def test_installed_wheel_embeds_exact_artifacts_and_default_loaders_work(
             f"{sorted(unsafe_sdist_members)}"
         )
         names = [member.name for member in archive_members]
+        pkg_info = archive.extractfile(f"ailm-{PACKAGE_VERSION}/PKG-INFO")
+        assert pkg_info is not None
+        with pkg_info:
+            sdist_metadata = BytesParser().parsebytes(pkg_info.read())
+        _check_installed_floors(sdist_metadata.get_all("Requires-Dist", []))
         members = {Path(name).parts[-1] for name in names}
         assert {"pyproject.toml", "LICENSE", "THIRD_PARTY_NOTICES.md"} <= members
         assert not _unexpected_sdist_members(names), (

@@ -336,7 +336,10 @@ Regenerate this table from `[project].dependencies` and the `dev` group in
 | `numpy` | Array math | ≥1.24,<2.5 |
 | `scipy` | `scipy.stats.binomtest` — the exact binomial behind every McNemar test | ≥1.10 |
 | `requests` | CMUdict / UD EWT download | ≥2.28 |
-| `nltk` | Brown corpus access for the vendored count generators | ≥3.8 |
+| `nltk` | Brown corpus access for the vendored count generators | ≥3.10.4 |
+| `certifi`, `urllib3` | Installed dependency floors for Requests | ≥2026.10.23, ≥2.8.0 |
+| `pillow` | Installed dependency floor for Matplotlib | ≥13.0.0 |
+| `setuptools` | Installed dependency floor for the Chex path on Python 3.12 and later | ≥84.2.1 |
 | `pyyaml` | Reads `docs/manuscript/config.yaml` for the `META_*` tokens | ≥6.0 |
 | `matplotlib` | Figure generation; declared rather than inherited from pymdp | ≥3.7 |
 | `cycler` | Figure palette cycling | ≥0.11 |
