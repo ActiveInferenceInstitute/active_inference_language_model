@@ -558,6 +558,19 @@ def _flat_index_missing(index: Path, docs: Path) -> list[Path]:
     ]
 
 
+def test_measured_inputs_still_point_to_current_guides():
+    """Keep paths in the recorded execution inventory readable after a docs move."""
+    routes = {
+        "decisions.md": "provenance/decisions.md",
+        "gate_design.md": "development/gate_design.md",
+        "extension_protocols.md": "reference/extension_protocols.md",
+        "gnn_composition.md": "reference/gnn_composition.md",
+        "troubleshooting.md": "guides/troubleshooting.md",
+    }
+    for retained, current in routes.items():
+        assert (DOCS / current).resolve() in _index_destinations(DOCS / retained)
+
+
 def test_the_flat_index_lists_every_document_under_docs():
     """The hub reaches every document by question; the flat index by path.
 
@@ -614,6 +627,12 @@ def test_every_relative_link_resolves(document: Path, documentation_variables: d
     """Resolve metadata URLs before classifying local paths; missing targets fail."""
     broken = _relative_link_defects(document, documentation_variables)
     assert not broken, f"{document.name} links to paths that do not exist: {broken}"
+
+
+def test_root_readme_links_work_before_hydration() -> None:
+    """GitHub displays the root README without the documentation renderer."""
+    document = REPO_ROOT / "README.md"
+    assert not _relative_link_defects(document, {})
 
 
 def test_metadata_links_are_resolved_without_exempting_broken_targets(

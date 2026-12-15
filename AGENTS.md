@@ -41,6 +41,16 @@ commands. Changing a recorded value that the Lean reads means
 
 ---
 
+## Reviewing a reported result
+
+Edit the tagged Markdown sources. Trace the label in [the ledger](data/claims.json)
+and check the population and scoring condition in the corresponding results section.
+For the [GUM comparison](docs/manuscript/04_results.md#connected-inference-on-the-locally-frozen-gum-population-secconnected_gum),
+keep the conditional score separate from full-stream closed-vocabulary loss.
+Run `.venv/bin/python -I -S scripts/verify_release.py docs` and inspect
+`output/docs/README.md` beside the rendered results. The mirror is generated
+by [the renderer](scripts/z_render_docs.py). Never hand-edit it to repair a claim.
+
 ## Stage Gates
 
 | Stage | Name | Gate Condition | Status |

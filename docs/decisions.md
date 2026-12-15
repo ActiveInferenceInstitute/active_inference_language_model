@@ -1,3 +1,5 @@
-# Decision log
+# Decisions for retained source references
 
-See the current [decision log](provenance/decisions.md). Published manuscript editions cite this historical path.
+Open the current [decisions guide](provenance/decisions.md). Look up the entry number quoted by a model, recorder or level implementation.
+
+The [documentation hub](README.md#references-in-the-retained-measurement) explains why this path stays available.
