@@ -1,0 +1,61 @@
+{
+  "host_baseline": "2c6e997f594bf12247c057ea71bc7c46620cbc18",
+  "host_repository": "ActiveInferenceInstitute/active_inference_language_model",
+  "schema": "aii-host-skill-bundle/v1",
+  "selected_ids": [
+    "aii-inspect-language-trace",
+    "aii-trace-research-claim"
+  ],
+  "selection": {
+    "direct_skills": [
+      "aii-inspect-language-trace",
+      "aii-trace-research-claim"
+    ],
+    "prerequisite_skills": [],
+    "repository": "ActiveInferenceInstitute/active_inference_language_model",
+    "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+    "routes": [
+      {
+        "qualification": "reference",
+        "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+        "route_id": "ailm-connected-trace",
+        "run_ids": [],
+        "runtime": "connected",
+        "skills": [
+          "aii-inspect-language-trace"
+        ],
+        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
+      },
+      {
+        "qualification": "pass",
+        "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+        "route_id": "ailm-offline-g2p",
+        "run_ids": [
+          "ailm-public-quickstart"
+        ],
+        "runtime": "local",
+        "skills": [
+          "aii-inspect-language-trace"
+        ],
+        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
+      },
+      {
+        "qualification": "reference",
+        "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+        "route_id": "repo-1391521066",
+        "run_ids": [],
+        "runtime": null,
+        "skills": [
+          "aii-inspect-language-trace",
+          "aii-trace-research-claim"
+        ],
+        "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
+      }
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md"
+  },
+  "skills_source": {
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
+  }
+}

@@ -49,6 +49,16 @@ running checkout, or [`docs/README.md`](docs/README.md#start-here) for a short
 start-here path by audience (newcomer, reviewer, contributor), with a
 [glossary](docs/reference/glossary.md) of every project-specific term.
 
+### How to read the recorded measurements
+
+A `claim:` label points to a measurement in the [claims ledger](data/claims.json).
+For a readable copy with the recorded values filled in, follow the
+[checkout instructions](docs/guides/quickstart.md) and run
+`.venv/bin/python -I -S scripts/verify_release.py docs` from the repository root.
+Open `output/docs/README.md` for the overview and
+`output/docs/docs/manuscript/04_results.md` for the results. Rendering uses
+existing measurements. It does not repeat the corpus experiment.
+
 > **Data-use notice:** the repository and built wheel include Brown-derived
 > material subject to NLTK's non-commercial-use metadata and Czech-PDTC-derived
 > material under CC BY-NC-SA 4.0. The source distribution also includes the GUM
@@ -118,7 +128,7 @@ claim:connected_gum_oov_tokens out-of-vocabulary tokens remain in the scored
 stream. Full-stream closed-vocabulary word loss is infinite, as recorded by the
 `connected_gum_word_loss_is_infinite` ledger flag. This is a local
 prospective comparison, not external registration or replication; the
-[manuscript results](docs/manuscript/04_results.md#sec:connected_gum) state the
+[connected inference results for GUM](docs/manuscript/04_results.md#connected-inference-on-the-locally-frozen-gum-population-secconnected_gum) state the
 normalized-stream and conditional-inference limits.
 
 The installed wheel includes the runtime's GNN specifications and bounded data
@@ -140,7 +150,8 @@ The case structure (Level 4 — syntactic case roles (UD-derived), not
 grammatical case) is grounded in two of the author's papers:
 - **CEREBRUM** (Friedman 2025) — the core case ontology, a separate novel
   Generative role, structurally distinct case free-energy formulations, and the
-  [Supplement {{CEREBRUM_POMDP_SUPPLEMENT}}]({{CEREBRUM_POMDP_SUPPLEMENT_URL}}) POMDP tuple
+  [POMDP tuple from the supplement](docs/design/cerebrum_mapping.md).
+  The guide distinguishes the source symbols from AILM’s interpretation in pymdp.
 - **Compositional Approaches to Linguistic Case for Cognitive Modeling**
   (Friedman 2026) — enriched categorical formalism, the belief update equation
   `q^(t+1)(c_k) ∝ q^(t)(c_k) · exp(w_k · o_k)`, and a case-typed DisCoCat
@@ -583,6 +594,10 @@ attribution.
 
 This repository carries a committed [`.aii/`](.aii/README.md) sidecar with curated
 InstituteOS metadata (`aii-sidecar/v1`): category, maturity, ecosystem relations,
-key artifacts, provenance, and portable tasks. It is read by
-[InstituteOS](https://github.com/ActiveInferenceInstitute/InstituteOS) tooling and
-does not affect the project's build or runtime.
+key artifacts, provenance, and portable tasks. The
+[sidecar integration guide](.aii/docs/INTEGRATION.md) explains how InstituteOS
+reads the metadata. The sidecar does not affect the project's build or runtime.
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.

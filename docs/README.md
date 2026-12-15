@@ -62,6 +62,18 @@ The [gate design](development/gate_design.md) defines `VACUOUS`, `UNREACHABLE`,
   docxology/template sidecar route. [Release qualification](method/release_checklist.md)
   covers the evidence and checks for publication.
 
+## References in the retained measurement
+
+The connected GUM report records hashes of its model descriptions, Python sources and input metadata. Even a moved path in a docstring changes the recorded bytes. Follow these short routes when reading an earlier measurement.
+
+- [Decisions](decisions.md) leads to the numbered entries cited in the models.
+- [Gate design](gate_design.md) explains how to specify a falsifiable stage test.
+- [Extension protocols](extension_protocols.md) links the published paper to the current guide. Check which proposed experiments have measurements and which still need a test.
+- [GNN composition](gnn_composition.md) links the published paper to the current guide. Compare the placement of transitions and emissions with the declarations in the model.
+- [Troubleshooting](troubleshooting.md) includes the JAX and CUDA installation guidance.
+
+When reorganizing the guides, update these routes and verify the retained report with `tests/test_connected_publication_metadata.py`. Preserve the report and measurement inputs together. Record changes to the computation as a separate measurement.
+
 ## Repository resources
 
 [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) ·
@@ -69,3 +81,12 @@ The [gate design](development/gate_design.md) defines `VACUOUS`, `UNREACHABLE`,
 [Licenses](../LICENSE) · [Third-party notices](../THIRD_PARTY_NOTICES.md) ·
 [Source distribution](../SOURCE_DISTRIBUTION.md) · [Change log](../CHANGELOG.md) ·
 [InstituteOS metadata](../.aii/README.md)
+
+## Which words entered the evaluation?
+
+Find the letter-to-phone comparison in the
+[model methods](manuscript/03_methods.md). Then follow the
+[sampling audit](manuscript/98_supplement_audit_trails.md) from a prefix
+of the alphabetically sorted held-out pairs to an evenly spaced sample.
+Compare the word initials covered by each selection and its margin against
+the full held-out set. A reproducible sample can still distort the margin.
