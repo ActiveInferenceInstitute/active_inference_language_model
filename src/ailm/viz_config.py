@@ -87,6 +87,7 @@ PALETTE: dict[str, str] = {
     "MUTED": "#6E6E6E",  # secondary text, pending/not-yet-built content
     "PANEL": "#F2F2F2",  # panel fill behind a group of rows
     "GATE": "#D1495B",  # the declared gate threshold line and its annotation
+    "PAIRED_ESTIMATE": "#A61C2A",  # paired mean and interval on a neutral document plot
     "BACKGROUND": "#FFFFFF",
 }
 
