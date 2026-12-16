@@ -37,6 +37,9 @@ from ailm.figures._common import (
     rendered_texts,
     text_extent,
 )
+from ailm.figures.connected import generate_connected_core_figure
+
+pytest_plugins = ("tests.connected_render_evidence",)
 
 #: Permitted overlap between two text bounding boxes, as a fraction of the area of
 #: the smaller box. Rendered glyph boxes include a little padding and adjacent
@@ -561,13 +564,22 @@ def _no_publication_writes():
     )
 
 
-@pytest.fixture(
-    scope="module",
-    params=_FIGURE_INVENTORY,
-    ids=[display for _, display, _ in _FIGURE_INVENTORY],
-)
+def _layout_parameters():
+    for stem, display, builder in _FIGURE_INVENTORY:
+        if builder is generate_connected_core_figure:
+            # Exercise the authentic published report on portable checkouts. Full also
+            # requires this exact builder to authenticate the current publication source.
+            yield pytest.param((stem, builder, "historical"), id=f"{display}-historical")
+            yield pytest.param(
+                (stem, builder, "current"), id=display, marks=pytest.mark.publication_context
+            )
+        else:
+            yield pytest.param((stem, builder, "current"), id=display)
+
+
+@pytest.fixture(scope="module", params=list(_layout_parameters()))
 def built_figure(request, _no_publication_writes):
-    """One real build per shipped figure, shared by the three layout sweeps.
+    """One real build per figure and evidence source, shared by the three layout sweeps.
 
     ``test_figure_layout_is_clean``, ``test_legend_colors_are_distinguishable``
     and ``test_no_label_is_struck_through_by_a_reference_rule`` examine the same
@@ -578,9 +590,13 @@ def built_figure(request, _no_publication_writes):
     absent skips here — once, for all three — exactly as each sweep skipped on
     its own before.
     """
-    stem, _display, builder = request.param
+    stem, builder, evidence = request.param
     try:
-        fig = _layout_figure(stem, builder)
+        with pytest.MonkeyPatch.context() as environment:
+            if evidence == "historical":
+                root = request.getfixturevalue("historical_connected_root")
+                environment.setenv("AILM_PROJECT_ROOT", str(root))
+            fig = _layout_figure(stem, builder)
     except MissingVariableError as exc:
         pytest.skip(f"{stem} requires manuscript tokens not yet in the ledger: {exc}")
     try:

@@ -28,6 +28,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from _artifact_io import atomic_write_bytes  # noqa: E402
 
+from ailm._publication_inventory import validate_publication_execution_binding  # noqa: E402
 from ailm.claims import ClaimBatch, ClaimsLedger, load_ledger  # noqa: E402
 from ailm.corpus.connected_gum import (  # noqa: E402
     GumPopulation,
@@ -61,14 +62,18 @@ def execution_binding(root: Path) -> dict[str, str]:
         raise GumProtocolError(str(error)) from error
 
 
-def recorded_binding(root: Path) -> dict[str, str]:
+def recorded_binding(root: Path, current: dict[str, str] | None = None) -> dict[str, str]:
     """The binding the report records: canonical inputs, package at the measurement source.
 
     The publication bridge authenticates the original package bytes and admits only a
     URL-only delta in the live file, so the recorded package entry is the measurement
     source's digest while every other entry is the live environment.
     """
-    return measurement_source_binding(root, execution_binding(root))
+    if current is None:
+        current = execution_binding(root)
+    recorded = measurement_source_binding(root, current)
+    validate_publication_execution_binding(root, recorded, current)
+    return recorded
 
 
 def _json_bytes(payload: dict) -> bytes:
@@ -175,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
     before = execution_binding(PROJECT_ROOT)
+    recorded = recorded_binding(PROJECT_ROOT, before)
     model = load_connected_model()
     pairs = []
     for pair in evaluate_documents(model, selected):
@@ -190,16 +196,18 @@ def main(argv: list[str] | None = None) -> int:
             ),
             flush=True,
         )
-    if execution_binding(PROJECT_ROOT) != before:
+    after = execution_binding(PROJECT_ROOT)
+    if after != before:
         raise GumProtocolError("implementation or model inputs changed during evaluation")
     validate_registration(PROJECT_ROOT)
+    if recorded_binding(PROJECT_ROOT, after) != recorded:
+        raise GumProtocolError("measurement source binding changed during evaluation")
     override = os.environ.get("AILM_CLAIMS_PATH")
     report = args.report or (
         Path(override).parent / "connected_gum_report.json"
         if override
         else PROJECT_ROOT / "output" / "reports" / "connected_gum.json"
     )
-    recorded = recorded_binding(PROJECT_ROOT)
     values = publish_measurement(
         tuple(pairs), recorded, load_ledger(PROJECT_ROOT), report, population
     )
