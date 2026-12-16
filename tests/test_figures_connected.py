@@ -235,3 +235,41 @@ def test_inconsistent_evidence_refuses_before_rendering(tmp_path, defect):
     with pytest.raises((ManuscriptVariableError, FileNotFoundError)):
         generate_connected_core_figure(*paths)
     assert plt.get_fignums() == before
+
+
+@pytest.mark.parametrize("direction", ["null", "harmful"])
+def test_reanalysis_of_the_same_population_does_not_claim_a_fresh_sample(tmp_path, direction):
+    # The synthetic controls retain the original run ID, runtime and corpus.
+    # None of those fields distinguishes a new analysis from a published record.
+    paths = _write_evidence(tmp_path, direction)
+    figure = generate_connected_core_figure(*paths)
+    try:
+        labels = "\n".join(text.get_text() for text in figure.texts)
+        assert "Replay on previously scored GUM documents" in labels
+        assert "prospective" not in labels.lower()
+        assert "no global joint posterior" in labels.lower()
+        figure.canvas.draw()
+        pixels = np.asarray(figure.canvas.buffer_rgba(), dtype=np.int16)
+        red, green, blue = (pixels[..., index] for index in range(3))
+        assert not np.any(blue > red + 5)
+        assert np.any(red > green + 40)
+        assert any(line.get_marker() == "D" for line in figure.axes[1].lines)
+    finally:
+        plt.close(figure)
+
+
+def test_published_artwork_is_selected_by_authenticated_report_bytes():
+    report = (ROOT / "output/reports/connected_gum.json").read_bytes()
+    values = connected_core_data()
+    original = hashlib.sha256(report).hexdigest() in {
+        "045d953dd1d46227e1d4e3d484479c50c947f485514b820f3f82a24cd90c5255",
+        "ce31e58b324d5b5af1b1f6edc02ecd800bff42f22515e2779ac5a58ceaf9dacb",
+    }
+    assert values.historical_artwork is original
+    figure = generate_connected_core_figure()
+    try:
+        labels = "\n".join(text.get_text() for text in figure.texts)
+        assert ("Local prospective comparison" in labels) is original
+        assert ("Replay on previously scored GUM documents" in labels) is not original
+    finally:
+        plt.close(figure)
