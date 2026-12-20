@@ -15,9 +15,19 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # The root lock is an authenticated publication input. Security updates
+    # remain eligible under GitHub's separate security pull request limit.
+    open-pull-requests-limit: 0
     groups:
       pip-dependencies:
         patterns:
           - "*"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "uv"
+    directory: "/.github/ruff"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
     cooldown:
       default-days: 7
