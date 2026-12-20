@@ -2,7 +2,7 @@
 name = "ailm-maintenance-ruff"
 version = "0.0.0"
 requires-python = ">=3.12"
-dependencies = ["ruff==0.17.6"]
+dependencies = ["ruff==0.17.7"]
 
 [tool.uv]
 package = false
