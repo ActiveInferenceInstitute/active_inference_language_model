@@ -1,5 +1,5 @@
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-0-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-0-start-->
 ```
 
 # Abstract {#sec:abstract}
@@ -47,7 +47,7 @@ The release repository is
 <https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model>.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-0-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-0-end-->
 ```
 
 
@@ -57,7 +57,7 @@ The release repository is
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-1-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-1-start-->
 ```
 
 # Language and Cognition Through Explicit Active Inference {#sec:introduction}
@@ -566,7 +566,7 @@ system built this way and a learned one might call each other — as proposals
 to be built and measured, never as results reported here.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-1-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-1-end-->
 ```
 
 
@@ -576,7 +576,7 @@ to be built and measured, never as results reported here.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-2-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-2-start-->
 ```
 
 # Generative Models of Linguistic Belief and Action {#sec:background}
@@ -909,7 +909,7 @@ exceedable comparator on the derived oracle. Decision 16 records the historical
 `UNREACHABLE` wording; decision 75 corrects it to `ABOVE_REFERENCE`.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-2-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-2-end-->
 ```
 
 
@@ -919,7 +919,7 @@ exceedable comparator on the derived oracle. Decision 16 records the historical
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-3-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-3-start-->
 ```
 
 # Model Construction, Conditional Coupling, and Falsifiable Verification {#sec:methods}
@@ -3182,7 +3182,7 @@ amendment that corrected this is recorded in the same decision entry, before
 any result of this arm was written to the ledger.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-3-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-3-end-->
 ```
 
 
@@ -3192,7 +3192,7 @@ any result of this arm was written to the ledger.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-4-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-4-start-->
 ```
 
 # Connected and Component Results Under Their Registered Comparators {#sec:results}
@@ -5334,7 +5334,7 @@ contrast that survives restriction to alphabetic targets, not the raw census
 margin, is the finding.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-4-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-4-end-->
 ```
 
 
@@ -5344,7 +5344,7 @@ margin, is the finding.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-5-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-5-start-->
 ```
 
 # Interpretation, External-Validity Limits, and Unmeasured Extensions {#sec:discussion}
@@ -6138,7 +6138,7 @@ make the next claims worth believing; it supplies no new empirical result,
 human validation, paid-model acquisition or commitment to clinical deployment.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-5-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-5-end-->
 ```
 
 
@@ -6148,7 +6148,7 @@ human validation, paid-model acquisition or commitment to clinical deployment.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-6-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-6-start-->
 ```
 
 # Related Work: Active Inference, Finite-State Language, and Evaluation {#sec:related}
@@ -6923,7 +6923,7 @@ non-neural alternative. The stronger left-context lookup audit in [@sec:results]
 shows why those are different claims.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-6-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-6-end-->
 ```
 
 
@@ -6933,7 +6933,7 @@ shows why those are different claims.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-7-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-7-start-->
 ```
 
 # Source-Bound Reproduction, Deterministic Builds, and Availability {#sec:reproducibility}
@@ -7277,7 +7277,7 @@ out in [@sec:lean].
 
 ## Deterministic build epoch and figures
 
-This document was rendered at 2026-11-17T20:09:00Z from version
+This document was rendered at 2026-12-20T04:08:40Z from version
 1.0.0. The timestamp honors `SOURCE_DATE_EPOCH`; when it is omitted,
 the manuscript orchestrator derives the epoch of the last audited commit that
 touched an input outside the regenerable `output/` tree, so the build stamp
@@ -7342,7 +7342,7 @@ any kind. The author has no competing interests to declare.
 gate-audit method's own evidence.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-7-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-7-end-->
 ```
 
 
@@ -7352,7 +7352,7 @@ gate-audit method's own evidence.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-8-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-8-start-->
 ```
 
 # Established Findings and the Next Independent Tests {#sec:conclusion}
@@ -7609,7 +7609,7 @@ proposal from certifying its own circularity. None of that is claimed to have
 happened. It is what the method this paper reports is for.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-8-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-8-end-->
 ```
 
 
@@ -7619,7 +7619,7 @@ happened. It is what the method this paper reports is for.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-9-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-9-start-->
 ```
 
 # Supplement A: Gate Audits, Mutation Controls, and Held-Back Replication {#sec:audit_trails}
@@ -8481,7 +8481,7 @@ document-clustered log-loss interval spans zero. Neither was allowed to stand in
 for the other.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-9-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-9-end-->
 ```
 
 
@@ -8491,7 +8491,7 @@ for the other.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-10-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-10-start-->
 ```
 
 # Supplement B: Channel Factorial and Proper-Loss Re-Scoring {#sec:channel_factorial}
@@ -8806,7 +8806,7 @@ total-variation distance and lexicon membership) and the L6→L5 prior intervent
 remain off this axis and would each need their own construction to join it.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-10-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-10-end-->
 ```
 
 
@@ -8816,7 +8816,7 @@ remain off this axis and would each need their own construction to join it.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-11-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-11-start-->
 ```
 
 # Supplement C: Exact Computational and Memory Costs {#sec:complexity}
@@ -9177,7 +9177,7 @@ bound together by exact equality, and `scripts/record_complexity_claims.py`
 re-derives all of them on every run.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-11-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-11-end-->
 ```
 
 
@@ -9187,7 +9187,7 @@ re-derives all of them on every run.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-12-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-12-start-->
 ```
 
 # Supplement D: Non-Comparative Reference Probes on the Same Next-Symbol Tasks {#sec:external_benchmarks}
@@ -10900,7 +10900,7 @@ No arm of it orders the participating systems as language models, and this manus
 makes no such ordering anywhere.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-12-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-12-end-->
 ```
 
 
@@ -10910,7 +10910,7 @@ makes no such ordering anywhere.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-13-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-13-start-->
 ```
 
 # Supplement E: Machine-Checked Lean Proofs and Their Scope {#sec:lean}
@@ -10976,7 +10976,7 @@ acquire a theorem of global posterior correctness from this layer. The Lean
 results retain the specific statements and measurement bindings listed above.
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-13-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-13-end-->
 ```
 
 
@@ -10986,7 +10986,7 @@ results retain the specific statements and measurement bindings listed above.
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-14-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-14-start-->
 ```
 
 # Supplement F: Paired Tests, Multiplicity, and Null Bounds {#sec:statistics}
@@ -12147,7 +12147,7 @@ external probe attaches only to the reconstructed distribution
 ([@sec:external_benchmarks]).
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-14-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-14-end-->
 ```
 
 
@@ -12157,11 +12157,11 @@ external probe attaches only to the reconstructed distribution
 
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-15-start-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-15-start-->
 ```
 
 # References {#sec:references}
 
 ```{=html}
-<!--template-web-source-b671e7c7c2d535313b10c21556102db2dc2eb1493d3935c19b3499f491ceb3e9-15-end-->
+<!--template-web-source-2f3903b3f02bdd8a441d20833a3eb7a5e8410f527f685537dc6815a2a7ae426c-15-end-->
 ```

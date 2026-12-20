@@ -27,10 +27,10 @@
         },
         "docs": {
           "exists": true,
-          "file_count": 73,
+          "file_count": 82,
           "largest_file": "decisions.md",
-          "largest_file_path": "docs/docs/decisions.md",
-          "size_mb": "2.62"
+          "largest_file_path": "docs/docs/provenance/decisions.md",
+          "size_mb": "2.63"
         },
         "docx": {
           "exists": false,
@@ -71,7 +71,7 @@
           "file_count": 1,
           "largest_file": "active_inference_language_model_combined.pdf",
           "largest_file_path": "pdf/active_inference_language_model_combined.pdf",
-          "size_mb": "12.07"
+          "size_mb": "12.06"
         },
         "reports": {
           "exists": true,
@@ -90,7 +90,7 @@
           "file_count": 16,
           "largest_file": "03_methods_slides.pdf",
           "largest_file_path": "slides/03_methods_slides.pdf",
-          "size_mb": "12.87"
+          "size_mb": "12.91"
         },
         "web": {
           "exists": true,
@@ -102,7 +102,7 @@
       },
       "file_counts": {
         "data": 1,
-        "docs": 73,
+        "docs": 82,
         "figures": 41,
         "manuscript": 19,
         "pdf": 1,
@@ -122,7 +122,7 @@
           "combined_pdf": {
             "exists": true,
             "readable": true,
-            "size_mb": 12.07
+            "size_mb": 12.06
           },
           "data": {
             "exists": true,
@@ -134,11 +134,11 @@
           },
           "docs": {
             "exists": true,
-            "files": 73,
+            "files": 82,
             "optional": false,
             "readable": true,
             "required": true,
-            "size_mb": 2.62
+            "size_mb": 2.63
           },
           "docx": {
             "exists": false,
@@ -190,7 +190,7 @@
             "optional": false,
             "readable": true,
             "required": true,
-            "size_mb": 12.07
+            "size_mb": 12.06
           },
           "reports": {
             "exists": true,
@@ -213,7 +213,7 @@
             "optional": false,
             "readable": true,
             "required": true,
-            "size_mb": 12.87
+            "size_mb": 12.91
           },
           "web": {
             "exists": true,
@@ -231,7 +231,7 @@
         "valid": true,
         "warnings": []
       },
-      "total_size_mb": 40.89228439331055
+      "total_size_mb": 40.922844886779785
     },
     "figures": {
       "files": 41,
@@ -240,7 +240,7 @@
     "inventory_mode": "stable-local-output-v1",
     "pdf": {
       "files": 1,
-      "size_mb": 12.068639755249023
+      "size_mb": 12.06149673461914
     },
     "stable_inventory": {
       "categories": {
@@ -249,8 +249,8 @@
           "size_bytes": 568265
         },
         "docs": {
-          "files": 73,
-          "size_bytes": 2752165
+          "files": 82,
+          "size_bytes": 2754180
         },
         "figures": {
           "files": 41,
@@ -258,11 +258,11 @@
         },
         "manuscript": {
           "files": 19,
-          "size_bytes": 858682
+          "size_bytes": 858717
         },
         "pdf": {
           "files": 1,
-          "size_bytes": 12654886
+          "size_bytes": 12647396
         },
         "reports": {
           "files": 4,
@@ -270,16 +270,16 @@
         },
         "slides": {
           "files": 16,
-          "size_bytes": 13496365
+          "size_bytes": 13533035
         },
         "web": {
           "files": 2,
-          "size_bytes": 1893694
+          "size_bytes": 1894509
         }
       },
       "mode": "stable-local-output-v1",
-      "total_files": 157,
-      "total_size_bytes": 42878668
+      "total_files": 166,
+      "total_size_bytes": 42910713
     }
   },
   "recommendations": [],
@@ -290,21 +290,21 @@
     "passed": 9,
     "total_checks": 9
   },
-  "timestamp": "2026-11-17T20:09:00Z",
+  "timestamp": "2026-12-20T04:08:40Z",
   "validated_inputs": {
     "artifact_manifest": {
       "path": "output/reports/artifact_manifest.json",
-      "sha256": "a1b8a28c371e3e42cd70cf559ded91be3c2ca26b1a9c63a4debad3b0b18e3c25",
-      "size_bytes": 51177
+      "sha256": "c52701a5aa2cccd70c598338a2f62229763fe5def4782bee5e6851903bd855ad",
+      "size_bytes": 54182
     },
     "combined_manuscript": {
       "path": "output/web/_combined_manuscript.md",
-      "sha256": "4727cebf3df9edab9849c91eb2cb1d9643c2fd9bccc6b8af6ea27e421eb3e72e",
+      "sha256": "eae53cddc408ef614a5109b07f94ca3147153d6c671fa453349e92c027d62da4",
       "size_bytes": 796051
     },
     "composition_manifest": {
       "path": "output/reports/manuscript_composition.json",
-      "sha256": "d348deb54d16d10e2deca8b9baaab50efbe3fc694d75e2c4bcb6acd17c454a4a",
+      "sha256": "5b4bf3b8220d41a8c72ab43f06c24f4b5abc1d185e5373f32d3c545d3f9e669e",
       "size_bytes": 3791
     },
     "consumed_manuscript": [
@@ -352,7 +352,7 @@
       },
       {
         "rendered_path": "output/manuscript/07_reproducibility.md",
-        "rendered_sha256": "5a9c1c0cc96b4fb52e0936b36058e99bffe9006a7d64669b99b1c43594677a31",
+        "rendered_sha256": "0113d6de862226b68826c50c6df63e06b77bcaeb5b131e4ee73c3c6c6171ef2d",
         "source_path": "docs/manuscript/07_reproducibility.md",
         "source_sha256": "6b0d785820f0664b77d723362d1ab43fbf452b0c9fbb23b0a304868453b27aa2"
       },
@@ -407,20 +407,20 @@
     ],
     "fingerprints": {
       "config": {
-        "file_count": 23,
-        "sha256": "df97cf3f663f21f9334fc563a1a8dcc68bf33552c42f3a83d9e7fb1706a6e349"
+        "file_count": 26,
+        "sha256": "ad5b38c62387fa3de087eb64416ed0cf9e02cd1c286c3f128a7c22689cff91ba"
       },
       "output": {
-        "file_count": 157,
-        "sha256": "40595338cd6dc1f6eb3109bfc78b28fba2100c2012417948d0f090dc435046ac"
+        "file_count": 166,
+        "sha256": "8cfecebf3e116bd83b26db93c3ec685f517369881f064e189c27ceb1f7f90ba8"
       },
       "source": {
-        "file_count": 376,
-        "sha256": "d97d2a5dccb23a64b0bb50ebef652fff055038eb7f9fcd0f99af741ecc8bc424"
+        "file_count": 390,
+        "sha256": "b3a0a9a0d3e7ed893ed5ecefca53078b49a34e28e342338311e3339a78dda511"
       },
       "stage": {
-        "file_count": 1640,
-        "sha256": "fa351c1637738459e3c62b563545dfaad3906bb7801dad4bc6139f48a45b7699"
+        "file_count": 1677,
+        "sha256": "ae1883a254535865a245fd454514f304fdb7b23ff006bf07face93fe0beb23e7"
       }
     },
     "project": "working/active_inference_language_model",
