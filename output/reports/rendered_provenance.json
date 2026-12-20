@@ -44,7 +44,7 @@
     },
     {
       "rendered_path": "output/manuscript/07_reproducibility.md",
-      "rendered_sha256": "5a9c1c0cc96b4fb52e0936b36058e99bffe9006a7d64669b99b1c43594677a31",
+      "rendered_sha256": "0113d6de862226b68826c50c6df63e06b77bcaeb5b131e4ee73c3c6c6171ef2d",
       "source_path": "docs/manuscript/07_reproducibility.md",
       "source_sha256": "6b0d785820f0664b77d723362d1ab43fbf452b0c9fbb23b0a304868453b27aa2"
     },
@@ -100,42 +100,42 @@
   "evidence_files": {
     "artifact_manifest": {
       "path": "output/reports/artifact_manifest.json",
-      "sha256": "a1b8a28c371e3e42cd70cf559ded91be3c2ca26b1a9c63a4debad3b0b18e3c25",
-      "size_bytes": 51177
+      "sha256": "c52701a5aa2cccd70c598338a2f62229763fe5def4782bee5e6851903bd855ad",
+      "size_bytes": 54182
     },
     "combined_manuscript": {
       "path": "output/web/_combined_manuscript.md",
-      "sha256": "4727cebf3df9edab9849c91eb2cb1d9643c2fd9bccc6b8af6ea27e421eb3e72e",
+      "sha256": "eae53cddc408ef614a5109b07f94ca3147153d6c671fa453349e92c027d62da4",
       "size_bytes": 796051
     },
     "composition_manifest": {
       "path": "output/reports/manuscript_composition.json",
-      "sha256": "d348deb54d16d10e2deca8b9baaab50efbe3fc694d75e2c4bcb6acd17c454a4a",
+      "sha256": "5b4bf3b8220d41a8c72ab43f06c24f4b5abc1d185e5373f32d3c545d3f9e669e",
       "size_bytes": 3791
     },
     "validation_report": {
       "path": "output/reports/validation_report.json",
-      "sha256": "be4c49b1284d7dc247c31a6c5ac71cd00fe60d4b38f17fc845f85325d50282fd",
-      "size_bytes": 14178
+      "sha256": "0087b38a22c6f37e5d3b66f8bf98e2446010d469c4e8907c72db1208d21a88df",
+      "size_bytes": 14189
     }
   },
   "evidence_mode": "validated-co-snapshot-fingerprint-bridge",
   "fingerprints": {
     "config": {
-      "file_count": 23,
-      "sha256": "df97cf3f663f21f9334fc563a1a8dcc68bf33552c42f3a83d9e7fb1706a6e349"
+      "file_count": 26,
+      "sha256": "ad5b38c62387fa3de087eb64416ed0cf9e02cd1c286c3f128a7c22689cff91ba"
     },
     "output": {
-      "file_count": 157,
-      "sha256": "40595338cd6dc1f6eb3109bfc78b28fba2100c2012417948d0f090dc435046ac"
+      "file_count": 166,
+      "sha256": "8cfecebf3e116bd83b26db93c3ec685f517369881f064e189c27ceb1f7f90ba8"
     },
     "source": {
-      "file_count": 376,
-      "sha256": "d97d2a5dccb23a64b0bb50ebef652fff055038eb7f9fcd0f99af741ecc8bc424"
+      "file_count": 390,
+      "sha256": "b3a0a9a0d3e7ed893ed5ecefca53078b49a34e28e342338311e3339a78dda511"
     },
     "stage": {
-      "file_count": 1640,
-      "sha256": "fa351c1637738459e3c62b563545dfaad3906bb7801dad4bc6139f48a45b7699"
+      "file_count": 1677,
+      "sha256": "ae1883a254535865a245fd454514f304fdb7b23ff006bf07face93fe0beb23e7"
     }
   },
   "project": "working/active_inference_language_model",

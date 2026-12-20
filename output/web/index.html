@@ -540,6 +540,24 @@ figcaption {
   figure img {
     width: 100% !important;
   }
+
+  .table-scroll > table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 }
 
 @media (max-width: 800px) {
@@ -547,6 +565,13 @@ figcaption {
     width: 100%;
     max-width: 100vw;
     margin: 0 auto;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  /* Keep resized figures proportional when the reading column constrains their width. */
+  figure img:not(table img) {
+    height: auto !important;
   }
 }
 
@@ -11712,7 +11737,7 @@ are set out in sec. <a href="#sec:lean">14</a>.</p>
 <h2 data-number="8.6" id="deterministic-build-epoch-and-figures"><span
 class="header-section-number">8.6</span> Deterministic build epoch and
 figures</h2>
-<p>This document was rendered at 2026-11-17T20:09:00Z from version
+<p>This document was rendered at 2026-12-20T04:08:40Z from version
 1.0.0. The timestamp honors <code>SOURCE_DATE_EPOCH</code>; when it is
 omitted, the manuscript orchestrator derives the epoch of the last
 audited commit that touched an input outside the regenerable
@@ -16016,6 +16041,7 @@ href="#fig:incontext_sweep">35</a> retain both percent-accuracy axes and
 reference lines. Blue circles show labeled transitions; orange squares
 show the matched derangement. The overview retains the shared legend and
 generated outcome headline.</p>
+<div class="figure"><img src="../figures/incontext_sweep.png" alt="../../output/figures/incontext_sweep" style="max-width: 0.86\linewidth; height: auto;"></div>
 <p>At the audit-specified final registered rung <em>k</em> = 128, probe
 accuracy minus the comparator was -37.25 percentage points for gemma3
 run (95% interval -40.36 to -32.82 percentage points, p = 2.29e-33);
@@ -16559,6 +16585,7 @@ retain their complete headlines, axes, intervals, and legends. The
 global identity headline and complete caption remain in the overview.
 The stipulated-chain panel uses hosted run cohorts; the other panels use
 the locally served model identities named in their legends.</p>
+<div class="figure"><img src="../figures/external_benchmarks.png" alt="../../output/figures/external_benchmarks" style="max-width: 0.98\linewidth; height: auto;"></div>
 <h2 data-number="13.5"
 id="external-reference-probes-and-same-position-comparators"><span
 class="header-section-number">13.5</span> External reference probes and
