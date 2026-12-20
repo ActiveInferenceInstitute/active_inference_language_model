@@ -8,12 +8,14 @@ use the Ruff version in the authenticated root lock.
 Run these commands from the repository root.
 
 ```sh
-uv sync --locked --project .github/ruff --python 3.12
-.github/ruff/.venv/bin/ruff check --no-cache src scripts tests
-.github/ruff/.venv/bin/ruff format --check --no-cache src scripts tests
+uv sync --locked --project ci/ruff --python 3.12
+ci/ruff/.venv/bin/ruff check --no-cache src scripts tests
+ci/ruff/.venv/bin/ruff format --check --no-cache src scripts tests
 ```
 
-Dependabot maintains this tool separately. Scheduled version pull requests
+Dependabot maintains this tool separately. Its GitHub updater needs the
+manifest and lock outside `.github/` to open uv update pull requests.
+Scheduled version pull requests
 for the root lock are paused because changing the lock requires release
 qualification. GitHub handles security updates under a separate limit.
 The runtime, build and testing changes grouped in #77 still require their
