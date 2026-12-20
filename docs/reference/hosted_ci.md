@@ -26,7 +26,7 @@ no local run reproduced is not evidence.
 | `measurement gate` | `measurement` | `measurement` | The `measurement_gate` files, serially, under their own watchdog |
 | `contract gate` | `contract` | `contract` | The `contract_gate` files (wheel builds, real-socket retries), serially |
 | `gnn conformance (pinned)` | `gnn-interop` | `gnn` | The pinned upstream GNN release and `tests/test_gnn_conformance.py` under `AILM_REQUIRE_GNN_INTEROP=1` |
-| `published output current` | `provenance` | `provenance` | `test_real_resolved_tree_is_exactly_current` alone, on pushes to `main` only, from a full-depth checkout |
+| `published output current` | `provenance` | `provenance` | Prepare the ignored typography auxiliary and run `test_real_resolved_tree_is_exactly_current` on pushes to `main` from a full-depth checkout |
 
 The `provenance` row exists because the committed output went stale without any
 row noticing (issue #12): the test that catches it is `template_context`, which
@@ -38,6 +38,11 @@ row runs on pushes to `main` only; a red row there means "refresh the published
 output", and stays red until that output-only commit lands. Merge the refresh as
 its own pull request, after every source change it covers, so a squash cannot
 fold a source path into it and move the epoch again.
+
+A fresh checkout lacks the ignored article typography file. The provenance
+arm generates only that file from the committed variables and authored rendering
+configuration. It refuses different existing bytes and checks the tracked
+manuscript and variable map as published.
 
 Each arm runs in exactly one job, and no job repeats another's command: format,
 lint and typing are the `lint` and `types` rows only, the documentation tests are
