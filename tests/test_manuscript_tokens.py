@@ -34,6 +34,7 @@ from scripts.z_generate_manuscript_variables import (
     _canonical_variable_bytes,
     _ensure_source_date_epoch,
     _load_canonical_variable_map,
+    _prepare_provenance_typography,
     _publish_staged_artifacts,
     _resolve_template_root,
     _stage_resolved_tree,
@@ -938,6 +939,39 @@ def test_article_style_auxiliary_refuses_missing_or_stale_bytes(tmp_path, defect
             variables.update(_load_rendering_variables(tmp_path))
     with pytest.raises(ManuscriptContractError, match="article_typography|typography variables"):
         validate_resolved_manuscript_tree(tmp_path, variables, target)
+
+
+def test_provenance_typography_prepares_fresh_checkout_and_preserves_tampering(tmp_path):
+    from ailm.manuscript_contract import ARTICLE_TYPOGRAPHY_INPUT, article_typography_bytes
+    from ailm.manuscript_variables.literature import _load_rendering_variables
+
+    _project(tmp_path)
+    source = tmp_path / "docs/manuscript"
+    (source / "config.yaml").write_bytes(
+        (PROJECT_ROOT / "docs/manuscript/config.yaml").read_bytes()
+    )
+    (source / "preamble.md").write_text(ARTICLE_TYPOGRAPHY_INPUT + "\n", encoding="utf-8")
+    variables = {"RESULT": "1.25", **_load_rendering_variables(tmp_path)}
+    target = _resolved(tmp_path, variables)
+    (target / "preamble.md").write_bytes((source / "preamble.md").read_bytes())
+    map_path = tmp_path / "output/data/manuscript_variables.json"
+    map_path.parent.mkdir()
+    map_path.write_bytes(_canonical_variable_bytes(variables))
+    auxiliary = target / "article_typography.sty"
+    expected = article_typography_bytes(tmp_path, variables)
+    before = {
+        path: path.read_bytes() for path in (tmp_path / "output").rglob("*") if path.is_file()
+    }
+    _prepare_provenance_typography(tmp_path)
+    assert auxiliary.read_bytes() == expected
+    assert all(path.read_bytes() == content for path, content in before.items())
+    validate_resolved_manuscript_tree(tmp_path, variables, target)
+    tampered = expected + b"% tampered\n"
+    auxiliary.write_bytes(tampered)
+    with pytest.raises(ManuscriptPublicationError, match="differs from canonical bytes"):
+        _prepare_provenance_typography(tmp_path)
+    assert auxiliary.read_bytes() == tampered
+    assert all(path.read_bytes() == content for path, content in before.items())
 
 
 @pytest.mark.template_context

@@ -1133,6 +1133,16 @@ def build_steps(
         # which by construction move the epoch they would be checked against.
         return environment_steps + (
             Step(
+                "provenance-typography",
+                _controlled_python_argv(
+                    "script",
+                    "scripts/z_generate_manuscript_variables.py",
+                    "--prepare-provenance-typography",
+                ),
+                60,
+                depends_on=("environment-compatibility",),
+            ),
+            Step(
                 "tests-provenance",
                 _controlled_python_argv(
                     "module",
@@ -1142,7 +1152,7 @@ def build_steps(
                     "--no-cov",
                 ),
                 300,
-                depends_on=("environment-compatibility",),
+                depends_on=("provenance-typography",),
                 forbid_pytest_skips=True,
             ),
         )
