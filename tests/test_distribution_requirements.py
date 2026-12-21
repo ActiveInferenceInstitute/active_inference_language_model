@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+import re
 import tomllib
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 from packaging.markers import Marker
 from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name, parse_wheel_filename
 from packaging.version import Version
+
+from scripts.check_python_portability import PROFILES
 
 ROOT = Path(__file__).resolve().parents[1]
 # These are reviewed installation minima. A lock satisfying them says nothing
@@ -54,6 +59,11 @@ def test_release_backend_matches_locked_and_isolated_builds():
         _check_builder(config, packages, release)
 
 
+def _check_minimum_versions(versions):
+    for name, minimum in MINIMUM.items():
+        assert name in versions and versions[name] >= Version(minimum), name
+
+
 def _check_cpu_paths(packages):
     for parent, children in (
         ("ailm", ("nltk", "requests", "matplotlib", "inferactively-pymdp")),
@@ -68,8 +78,7 @@ def _check_cpu_paths(packages):
             edge = _one(dependencies, child)
             expected = "python_full_version >= '3.12'" if child == "setuptools" else None
             assert edge.get("marker") == expected, f"unexpected condition on {parent} -> {child}"
-    for name, minimum in MINIMUM.items():
-        assert Version(_one(packages, name)["version"]) >= Version(minimum), name
+    _check_minimum_versions({name: Version(_one(packages, name)["version"]) for name in MINIMUM})
 
 
 @pytest.mark.parametrize(
@@ -97,6 +106,29 @@ def test_setuptools_is_conditional_on_the_chex_path():
     del edge["marker"]
     with pytest.raises(AssertionError, match="chex -> setuptools"):
         _check_cpu_paths(packages)
+
+
+@pytest.mark.parametrize("version", sorted(PROFILES))
+def test_isolated_python_profiles_keep_reviewed_floors(version):
+    # These Linux CPU diagnostics install their own wheels and never consult uv.lock.
+    major, minor = version
+    profile = ROOT / "scripts" / f"python-portability-{major}.{minor}.txt"
+    versions = {}
+    for row in profile.read_text(encoding="utf-8").splitlines():
+        if not row.strip() or row.lstrip().startswith("#"):
+            continue
+        raw, _, digest = row.partition(" --hash=sha256:")
+        requirement = Requirement(raw)
+        assert requirement.url and requirement.marker is None
+        assert re.fullmatch(r"[0-9a-f]{64}", digest)
+        wheel = Path(urlsplit(requirement.url).path).name
+        name, pinned, _, _ = parse_wheel_filename(wheel)
+        assert name == canonicalize_name(requirement.name) and name not in versions
+        versions[name] = pinned
+    _check_minimum_versions(versions)
+    del versions["nltk"]
+    with pytest.raises(AssertionError, match="nltk"):
+        _check_minimum_versions(versions)
 
 
 def assert_declared_requirements(project, emitted):
