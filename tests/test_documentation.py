@@ -25,6 +25,7 @@ import pytest
 
 from ailm.manuscript_contract import ManuscriptContractError, resolve_manuscript_text
 from ailm.manuscript_variables import generate_manuscript_variables
+from tests.test_publication_readers import READER_FILES
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DOCS = REPO_ROOT / "docs"
@@ -159,11 +160,16 @@ def _output_tracking_documentation_defects(text: str, visible: set[str]) -> list
         "output/web/_combined_manuscript.md",
         "output/web/index.html",
     }
-    allowed = exact | {
-        path
-        for path in visible
-        if path.startswith("output/figures/") or path.startswith("output/manuscript/")
-    }
+    # The post-render provenance profile requires every reader file in the index.
+    allowed = (
+        exact
+        | READER_FILES
+        | {
+            path
+            for path in visible
+            if path.startswith("output/figures/") or path.startswith("output/manuscript/")
+        }
+    )
     defects = [f"unexpected publication output:{path}" for path in sorted(visible - allowed)]
     defects.extend(f"missing publication output:{path}" for path in sorted(exact - visible))
     for phrase in (
@@ -173,6 +179,10 @@ def _output_tracking_documentation_defects(text: str, visible: set[str]) -> list
         "the eight report files",
         "`output/web/_combined_manuscript.md` and",
         "`output/web/index.html`",
+        "`output/web/assets/source-web-fonts.js`",
+        "`output/web/favicon.ico`",
+        "`output/web/ailm-supporting-docs/`",
+        "`output/pdf/ailm-supporting-docs/`",
     ):
         if phrase not in text:
             defects.append(f"missing documentation:{phrase}")
@@ -192,12 +202,20 @@ def test_output_tracking_inventory_matches_git_and_has_a_live_negative_control()
     conventions = (DOCS / "reference" / "output_conventions.md").read_text(encoding="utf-8")
     inventory = (DOCS / "reference" / "output_inventory.md").read_text(encoding="utf-8")
     assert _output_tracking_documentation_defects(conventions, visible) == []
+    manifest = json.loads(
+        (REPO_ROOT / "output/reports/artifact_manifest.json").read_text(encoding="utf-8")
+    )
+    assert f"`{manifest['inventory_mode']}`" in conventions
     assert "curated set of publication surfaces is tracked" in " ".join(inventory.split())
     assert "fresh clone has no `output/`" not in inventory
 
     planted = conventions.replace("`output/web/index.html`", "`output/web/demo.html`")
     assert "missing documentation:`output/web/index.html`" in (
         _output_tracking_documentation_defects(planted, visible)
+    )
+    unexpected = "output/web/ailm-supporting-docs/context/private.md"
+    assert f"unexpected publication output:{unexpected}" in (
+        _output_tracking_documentation_defects(conventions, visible | {unexpected})
     )
     missing_ablation = visible - {"output/reports/gate_audit_ablation.json"}
     assert "missing publication output:output/reports/gate_audit_ablation.json" in (
