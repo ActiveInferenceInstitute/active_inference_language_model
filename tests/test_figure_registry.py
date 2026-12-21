@@ -31,6 +31,7 @@ from scripts.generate_figure_registry import (  # noqa: E402
     SCHEMA_VERSION,
     FigureSpec,
     _is_manuscript_section,
+    _verify_published_registry,
     build_specs,
     collect_manuscript_figures,
     load_provenance,
@@ -328,6 +329,31 @@ def test_registry_rejects_a_fifo_receipt_in_a_bounded_real_process(tmp_path: Pat
     assert receipt.is_fifo()
 
 
+def test_published_registry_verification_checks_every_entry_without_writing(tmp_path):
+    path = tmp_path / "figure_registry.json"
+    expected = {
+        "schema_version": SCHEMA_VERSION,
+        "figures": [{"label": "fig:a", "metadata": {"alt_text": "An observed trace."}}],
+    }
+    with pytest.raises(ValueError, match="publish the figure registry first"):
+        _verify_published_registry(path, expected)
+    assert not path.exists()
+
+    for published in (
+        expected,
+        {**expected, "figures": [{"label": "fig:a", "metadata": {"alt_text": "Another trace."}}]},
+        {**expected, "figures": [*expected["figures"], {"label": "fig:extra"}]},
+    ):
+        content = json.dumps(published).encode()
+        path.write_bytes(content)
+        if published == expected:
+            _verify_published_registry(path, expected)
+        else:
+            with pytest.raises(ValueError, match="differs from the authenticated figure registry"):
+                _verify_published_registry(path, expected)
+        assert path.read_bytes() == content
+
+
 # ── The published artifact ───────────────────────────────────────────────────
 
 
@@ -359,7 +385,8 @@ def test_the_published_registry_matches_the_current_specs():
 
 
 @needs_figures
-def test_registry_cli_uses_the_sidecar_figure_contract() -> None:
+@pytest.mark.parametrize("mode", ("--check", "--check-published"))
+def test_registry_cli_uses_the_sidecar_figure_contract(mode: str) -> None:
     """The template's unrelated ``scripts`` package cannot shadow this one."""
     template_root = resolve_template_root()
     if template_root is None:
@@ -367,7 +394,7 @@ def test_registry_cli_uses_the_sidecar_figure_contract() -> None:
     env = dict(os.environ)
     env["TEMPLATE_REPO_ROOT"] = str(template_root)
     result = subprocess.run(
-        [sys.executable, str(REPO_ROOT / "scripts" / "generate_figure_registry.py"), "--check"],
+        [sys.executable, str(REPO_ROOT / "scripts" / "generate_figure_registry.py"), mode],
         cwd=REPO_ROOT,
         env=env,
         capture_output=True,
@@ -376,6 +403,29 @@ def test_registry_cli_uses_the_sidecar_figure_contract() -> None:
     )
     assert result.returncode == 0, result.stderr
     assert "Traceback" not in result.stderr
+
+
+def test_published_registry_rejects_duplicate_keys_and_symlinks(tmp_path: Path) -> None:
+    path = tmp_path / "figure_registry.json"
+    expected = {"schema_version": SCHEMA_VERSION, "figures": []}
+    original = json.dumps(expected).encode()
+    # A permissive decoder would discard the first key and see a match.
+    ambiguous = b'{"figures": ["unexpected"],' + original[1:]
+    assert json.loads(ambiguous) == expected
+    path.write_bytes(ambiguous)
+    with pytest.raises(ValueError, match="duplicate JSON key"):
+        _verify_published_registry(path, expected)
+    assert path.read_bytes() == ambiguous
+
+    target = tmp_path / "real.json"
+    target.write_bytes(original)
+    _verify_published_registry(target, expected)
+    path.unlink()
+    path.symlink_to(target)
+    with pytest.raises(ValueError, match="non-symlink"):
+        _verify_published_registry(path, expected)
+    assert path.is_symlink()
+    assert target.read_bytes() == original
 
 
 # ── The import boundary ──────────────────────────────────────────────────────

@@ -946,6 +946,25 @@ def test_manuscript_readme_distinguishes_publication_order_from_its_inventory():
     assert "Assembled in lexicographic order" not in text
 
 
+def test_render_guides_link_to_the_checked_local_hydration_sequence():
+    destination = "../manuscript/README.md#rendering"
+    for page in ("method/rendering_pipeline.md", "reference/output_conventions.md"):
+        text = (DOCS / page).read_text(encoding="utf-8")
+        assert destination in {target for _, target in LINK_RE.findall(text)}, page
+
+    manual = (DOCS / "manuscript/README.md").read_text(encoding="utf-8")
+    rendering = manual.split("## Rendering\n", 1)[1].split("\n## ", 1)[0]
+    commands = re.findall(r"```bash\n(.*?)```", rendering, re.DOTALL)
+    hydrate = ".venv/bin/python scripts/z_generate_manuscript_variables.py"
+    skip = "--skip-manuscript-hydration"
+    # A reader following the manual route must first generate the checked tree.
+    (generate,) = [i for i, block in enumerate(commands) if hydrate in block]
+    (consume,) = [i for i, block in enumerate(commands) if skip in block]
+    assert generate < consume
+    assert "scripts/pipeline/stage_03_render.py" in commands[consume]
+    assert "--project working/active_inference_language_model" in commands[consume]
+
+
 def test_cache_receipt_docs_state_the_unkeyed_trusted_local_boundary():
     """A digest detects drift; it does not authenticate a hostile writer."""
 

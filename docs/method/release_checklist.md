@@ -214,7 +214,7 @@ Select the frozen derivative route above for publication-only repairs.
    MPLBACKEND=Agg .venv/bin/python scripts/generate_cover.py
    MPLBACKEND=Agg .venv/bin/python scripts/generate_cover.py --check
    TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py
-   TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py --check
+   TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py --check-published
    ```
 
 5. **Review the measured and generated changes before acceptance.** Read every
