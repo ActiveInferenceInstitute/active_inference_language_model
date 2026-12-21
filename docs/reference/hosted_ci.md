@@ -65,11 +65,15 @@ constraints in `pyproject.toml` and `release-uv.toml`. A build that reuses an
 installed backend can otherwise miss an incompatible release constraint.
 
 The same check follows the locked CPU paths through Requests, Matplotlib and
-Chex, including the Python condition on setuptools. The `contract` profile
-compares the wheel and source distribution requirements with the project
-declarations and reads the metadata back after installation. Matching
-declarations do not guarantee that an ordinary installer will select the
-versions in the lock. For the released wheel, follow the
+Chex, including the Python condition on setuptools. It also reads the wheel
+names and versions in the separate Linux CPU profiles. Run the
+[portability diagnostic](../guides/troubleshooting.md#the-project-lock-cannot-install-jaxlib-on-python-314-or-315)
+on each target interpreter to test those wheels.
+
+The `contract` profile compares the wheel and source distribution requirements
+with the project declarations and reads the metadata back after installation.
+An ordinary installer may select other compatible versions. For the released
+wheel, follow the
 [maintained installation procedure](../guides/quickstart.md#install-the-published-wheel-with-maintained-dependencies).
 
 ## Pinned actions

@@ -48,7 +48,8 @@ Read by the installed package and by any script that imports it.
 | `AILM_OPENROUTER_BUDGET_FILE` | `src/ailm/benchmarks/openrouter_budget.py` | Path of the shared JSON budget ledger (`ailm-openrouter-budget-v1`) that pins provider and pricing and reserves the worst-case charge before each hosted request | no budget is enforced only when both budget variables are unset; one without the other is refused |
 | `AILM_OPENROUTER_BUDGET_LIMIT_USD` | `src/ailm/benchmarks/openrouter_budget.py` | Independently configured spending cap; must be a finite, positive decimal equal to the ledger's own limit | see the row above |
 | `AILM_CORPUS_CACHE_DIR` | `src/ailm/resources.py` | Destination for raw corpus downloads (CMUdict, UD EWT) | a source checkout keeps `vendor/`; an installed wheel uses the platform's per-user cache directory; an empty or relative value is refused |
-| `AILM_BROWN_SOURCE_ZIP` | `src/ailm/corpus/brown.py` | Candidate path of the pinned NLTK Brown archive, searched before the NLTK data roots and then digest-verified | only the NLTK data roots are searched; when nothing verifies, the error names this variable |
+| `AILM_BROWN_SOURCE_ZIP` | `src/ailm/corpus/brown.py` | Candidate path of the pinned Brown archive for standalone commands. The reader also checks the [NLTK data root](../guides/troubleshooting.md#a-pinned-raw-corpus-input-is-missing). | Search the NLTK data roots for `corpora/brown.zip` |
+| `NLTK_DATA` | `nltk.data` | Adds data roots for standalone commands. The `full` verifier clears both this variable and `AILM_BROWN_SOURCE_ZIP`. | Use NLTK's default data roots |
 | `AILM_PROJECT_ROOT` | `src/ailm/figures/_common.py` | Overrides the project root holding `output/`, `vendor/` and `docs/manuscript/` when a figure generator runs from another working directory; the path is resolved but not required to be absolute | walk up from the figures package |
 
 ## Recorders and scripts

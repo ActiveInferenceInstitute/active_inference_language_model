@@ -425,22 +425,39 @@ pair you are comparing before widening a tolerance. See
 
 Use the [upstream source list](../../vendor/README.md) to restore the raw
 inputs for regeneration. Fetch the archive pinned by
-[the Brown source constants](../../src/ailm/corpus/brown.py), and point
-`AILM_BROWN_SOURCE_ZIP` at that file. The Czech-PDTC source table
-[`UD_CZECH_PDTC_SHARDS`](../../src/ailm/corpus/ud_czech.py) gives the pinned URL
-and filename for each split.
+[the Brown source constants](../../src/ailm/corpus/brown.py). The Czech-PDTC
+source table [`UD_CZECH_PDTC_SHARDS`](../../src/ailm/corpus/ud_czech.py)
+gives the pinned URL and filename for each split.
 
-From the project root, print the release inventory before regenerating counts.
+### Brown passes the digest check but the reader raises `PermissionError`
+
+AILM verifies the archive bytes before NLTK opens the corpus. Setting
+`AILM_BROWN_SOURCE_ZIP` selects a file. NLTK also checks its location when
+the reader enumerates corpus members. A file outside its data roots can
+therefore pass the inventory check and still fail during regeneration.
+
+Put the verified archive at `corpora/brown.zip` inside a dedicated NLTK data
+directory. For a standalone check from the project root, set `NLTK_DATA` to
+that directory and exercise both the inventory and the reader.
 
 ```bash
-AILM_BROWN_SOURCE_ZIP=/path/to/brown.zip \
-  .venv/bin/python scripts/list_raw_corpus_inputs.py --project-root .
+(
+  unset AILM_BROWN_SOURCE_ZIP
+  export NLTK_DATA=/path/to/nltk_data
+  .venv/bin/python scripts/list_raw_corpus_inputs.py --project-root . &&
+  .venv/bin/python -c 'from ailm.corpus.brown import load_brown_corpus; print(load_brown_corpus().fileids()[0])'
+)
 ```
 
-The inventory checks the Brown archive and lists the expected paths, sizes and
-SHA-256 values for the remaining raw inputs. Compare the staged files to those
-values before running a generator. This preflight is read-only. Publication
-verification checks the original call store and recorder bindings separately.
+For the `full` profile, put the archive in a default data root, for example
+at `~/nltk_data/corpora/brown.zip`. The [release runner](../../scripts/verify_release.py)
+clears both shell overrides. Keep the archive intact and the reader's path
+checks enabled.
+
+The inventory lists the expected paths, sizes and SHA-256 values for the
+remaining raw inputs. Compare the staged files to those values before running
+a generator. Publication verification checks the original call store and
+recorder bindings separately.
 
 ---
 
