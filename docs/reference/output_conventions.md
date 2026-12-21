@@ -86,41 +86,28 @@ calls and their network-claim binding receipts live in `cache/`, which is an
 input. The curated tracked set is materially smaller than the complete output
 tree.
 
-**Why any of it is tracked.** The render pipeline's `stage_04_validate.py` binds
-a validation report to a manifest of the output tree, and
-`collect_current_artifact_manifest` drops every git-ignored file on purpose: the
-manifest is evidence a fresh clone must be able to reproduce, and an entry no
-clone can produce reads as drift. With `output/` ignored outright the manifest
-came back empty and the check could not run at all. The additional reader
-files keep local links usable when the rest of the render tree is absent.
+**Checking a fresh checkout.** Use `git ls-files -- output` to see the
+indexed files. The `provenance` profile relocates the indexed readers and
+figures together, then checks HTML links and anchors in that copy. This
+catches missing dependencies even if a local render has supplied them.
+The canonical and case-only gate reports also travel with the checkout
+because figure generation consumes both.
 
-**Why the rest is not.** Ignored render intermediates, documentation mirrors,
-and diagnostic logs can be regenerated and are not the distributed publication
-set. They can still be checked locally: for example, documentation check mode
-validates `output/docs/`, and a release receipt points to its step logs. Retain
-those logs when preserving a local validation receipt. The canonical and
-case-only gate reports are both publication inputs to figure consumers, so both
-belong in the allowlist.
+**Checking a local render.** Stage 04 binds its validation report to
+`output/reports/artifact_manifest.json`. Check the `inventory_mode` field
+before comparing the manifest to Git. AILM renders as a standalone project
+in `stable-local-output-v1` mode. That mode can include deliverables covered
+by the blanket `output/*` ignore rule, such as slides and the documentation
+mirror. More specific ignore rules still apply. Keep the validation logs
+with the local receipt when reviewing a complete render.
 
-Two consequences worth internalising:
+**Checking a claim.** Trace the `run_id` and `source` in `data/claims.json`
+to the producing command and its checksummed inputs. A verified artifact
+digest establishes file identity. Reproducing a number requires running the
+measurement under its declared conditions. Offline model inference and
+supported measurements can run without rendering the paper.
 
-- **A fresh clone has the publication surfaces and nothing else.** The figure
-  generators, the renderer and the token map still regenerate everything from
-  source; a clone does not need to render before it can read the paper, but it
-  does need the documented prerequisites before regenerating the complete
-  publication. Offline model inference and supported measurements do not require
-  first rendering a PDF.
-- **Tracked is not the same as authoritative.** A reviewer still verifies a claim
-  by re-running the producing command. The tracked artifacts are what the
-  pipeline hashes to prove a report describes the run it says it does; they are
-  not a substitute for reproducing the number. The authoritative evidence remains
-  `data/claims.json`, with a `run_id` and `source` per entry, and the checksummed
-  inputs under `vendor/`.
-
-Rule 2 above is unchanged and matters more now, not less: a tracked artifact is
-still never hand-edited to make something pass.
-
-Distinct from that: `vendor/brown_counts.json` and `vendor/cmudict_counts.json` are
+**Corpus inputs.** `vendor/brown_counts.json` and `vendor/cmudict_counts.json` are
 generated **and committed**, deliberately, so tests need no network. They are not in
 `output/` and they are not disposable in the same sense — their sha256 values are
 recorded in [`provenance/sources.md`](../provenance/sources.md) and enforced by
