@@ -55,6 +55,27 @@ optional Homebrew tools an arm shells out to, and the locked sync. Only the `qui
 row installs Pandoc and ripgrep, because only its test selection runs the
 destination proofs and the formal vacuity control that need them.
 
+### Dependency changes
+
+Before testing a grouped upgrade, run
+`.venv/bin/python -m pytest tests/test_distribution_requirements.py`. The
+`quick` profile includes this check. It compares the locked Hatchling version
+with both development declarations, the isolated build requirement and the
+constraints in `pyproject.toml` and `release-uv.toml`. A build that reuses an
+installed backend can otherwise miss an incompatible release constraint.
+
+The same check follows the locked CPU paths through Requests, Matplotlib and
+Chex, including the Python condition on setuptools. It also reads the wheel
+names and versions in the separate Linux CPU profiles. Run the
+[portability diagnostic](../guides/troubleshooting.md#the-project-lock-cannot-install-jaxlib-on-python-314-or-315)
+on each target interpreter to test those wheels.
+
+The `contract` profile compares the wheel and source distribution requirements
+with the project declarations and reads the metadata back after installation.
+An ordinary installer may select other compatible versions. For the released
+wheel, follow the
+[maintained installation procedure](../guides/quickstart.md#install-the-published-wheel-with-maintained-dependencies).
+
 ## Pinned actions
 
 The workflow and the composite action pin every third-party action to a full
