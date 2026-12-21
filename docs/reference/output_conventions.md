@@ -143,7 +143,12 @@ step 5 under its frozen source epoch, followed by its approved full recipe. Use
 read-only ledger/Lean checks when those inputs are unchanged; do not re-record
 or relabel historical measurements.
 
-The order is not arbitrary — each output step consumes the previous step’s output.
+For a trusted-local preview, Stage 03 may require a newer interpreter
+than AILM supports in its locked environment. Follow the [manual render
+sequence](../manuscript/README.md#rendering) in that case. Have AILM
+verify the resolved manuscript and figures before the template consumes
+them. Keep the post-render checks below. Release acceptance still
+requires the `full` profile.
 
 Set `AILM_TEMPLATE_ROOT` to the selected template checkout whose qualified project
 route resolves to this AILM root. Export that provider choice before local
@@ -186,7 +191,7 @@ MPLBACKEND=Agg .venv/bin/python scripts/generate_cover.py --check
 
 # 8. Bind the generated images to manuscript captions and accessibility text.
 TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py
-TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py --check
+TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/generate_figure_registry.py --check-published
 
 # 9. Render → resolve individual HTML references → check → validate.
 #    Rendering and final validation run in the template; HTML repair runs here.

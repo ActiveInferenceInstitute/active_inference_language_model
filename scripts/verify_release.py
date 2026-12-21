@@ -1500,7 +1500,9 @@ def build_steps(
             ),
             Step(
                 "figure-registry-check",
-                _controlled_python_argv("script", "scripts/generate_figure_registry.py", "--check"),
+                _controlled_python_argv(
+                    "script", "scripts/generate_figure_registry.py", "--check-published"
+                ),
                 300,
                 depends_on=("figure-registry",),
             ),

@@ -570,8 +570,8 @@ def test_profiles_have_distinct_bounded_acceptance_surfaces(tmp_path, monkeypatc
         "the release profile refreshed the token map but skipped the resolved manuscript tree"
     )
     registry_check = next(step for step in full if step["name"] == "figure-registry-check")
-    assert "--check" in registry_check["argv"], (
-        "the registry was written but never rebuilt in non-writing validation mode"
+    assert "--check-published" in registry_check["argv"], (
+        "the written registry must match the authenticated rebuild before rendering"
     )
     assert "not recorder_replay" in next(
         " ".join(step["argv"]) for step in quick if step["name"] == "tests-quick"
