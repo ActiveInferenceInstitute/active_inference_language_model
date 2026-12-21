@@ -20,7 +20,9 @@ or generalization claim.
 
 ## Available observations
 
-Raw text becomes lowercase ASCII letter runs. Punctuation closes a sentence but
+The parser selects ASCII letter runs before converting them to lowercase.
+This keeps non-ASCII characters whose lowercase form includes an ASCII letter
+from entering the lexical stream. Punctuation closes a sentence but
 its identity is withheld; apostrophes, hyphens, digits and non-ASCII characters
 delimit lexical runs. The scored character stream consists of each retained run
 followed by a space. It is therefore a normalized lexical stream, not the original
@@ -59,8 +61,20 @@ only the previous observations. The resulting role distribution modifies L3's
 initial word prior. This distribution is retained before any current letters
 and supplies the proper word-probability score.
 
-Before each current letter, L3's prefix belief supplies the predictive letter
-and phone messages. The current letter then updates the live L1, L2B and L3
+Before either a letter or a space, L3's prefix belief supplies the same L1
+forecast, with lexical END mapped to the space coordinate. Checking for a
+boundary before mixing the lexical forecast would give the predictor the
+answer it is about to score. Once an observed prefix has lost lexical
+support, both outcomes use the local L1 transition alone. The
+[matched-prefix tests](../../tests/test_connected.py) reconstruct the mixture
+from the model tensors and exercise the disabled channel separately.
+
+The archived GUM measurement used the earlier boundary rule. A corrected
+score requires a separate replay on the previously observed population and
+[review of the evidence](../method/release_checklist.md).
+
+For a letter, L3 also supplies a predictive phone message.
+The current letter then updates the live L1, L2B and L3
 agents. L3's position transition advances only after that observation. The END
 observation closes the word. Raw mode now obtains its lexical UPOS distribution
 and updates L4. The widened case/VERB/AUX distribution updates L5, whose temporal

@@ -24,6 +24,7 @@ from ailm.levels.connected_types import (
     parse_text,
 )
 from ailm.levels.letter import ALPHA_TO_IDX
+from ailm.levels.word import LETTERS
 
 
 @pytest.fixture(scope="module")
@@ -97,6 +98,69 @@ def test_raw_current_word_and_future_suffix_cannot_change_earlier_predictions(mo
     first_right = next(e for e in right.events if e.level == "letter")
     np.testing.assert_array_equal(first_left.predictive, first_right.predictive)
     assert not np.array_equal(first_left.posterior[0], first_right.posterior[0])
+
+
+def _after_prefix(runtime, prefix, continuation, upos=None):
+    sentence = Sentence((Token("see"), Token(prefix + continuation, upos)))
+    trace = runtime.infer_document((sentence,)).events
+    (event,) = (
+        e for e in trace if e.token == 1 and e.position == len(prefix) and e.level == "letter"
+    )
+    return event
+
+
+@pytest.mark.parametrize("prefix,supported", [("a", True), ("th", True), ("zzzzzzzzzzzz", False)])
+@pytest.mark.parametrize("upos", [None, "NOUN"])
+def test_prefix_forecast_precedes_the_choice_of_space_or_letter(model, prefix, supported, upos):
+    live = ConnectedRuntime(model)
+    ablated = ConnectedRuntime(model, Connections(disabled=frozenset({Channel.WORD_LETTER})))
+    boundary = _after_prefix(live, prefix, "", upos)
+    continuation = _after_prefix(live, prefix, "e", upos)
+    assert boundary.observation[ALPHA_TO_IDX[" "]] == 1
+    assert continuation.observation[ALPHA_TO_IDX["e"]] == 1
+    np.testing.assert_array_equal(boundary.prior[0], continuation.prior[0])
+    np.testing.assert_array_equal(boundary.predictive, continuation.predictive)
+    assert not np.array_equal(boundary.posterior[0], continuation.posterior[0])
+    local = _after_prefix(ablated, prefix, "", upos)
+    np.testing.assert_array_equal(
+        local.predictive, _after_prefix(ablated, prefix, "e", upos).predictive
+    )
+    # An always-disabled word channel would also satisfy prefix invariance.
+    if supported:
+        assert not np.allclose(boundary.predictive, local.predictive)
+    else:
+        np.testing.assert_array_equal(boundary.predictive, local.predictive)
+
+
+def test_all_next_observations_use_the_same_transition_and_lexical_forecast(model):
+    runtime = ConnectedRuntime(model)
+    trace = runtime.infer_text("see a").events
+    (previous,) = (e for e in trace if e.level == "letter" and e.token == 1 and e.position == 0)
+    (ending,) = (e for e in trace if e.level == "word" and e.token == 1 and e.position == 1)
+    transition = np.asarray(model.letter.B[0], dtype=np.float64)[0, :, :, 0]
+    local = transition @ previous.posterior[0]
+    _, lexical = _exact_marginals(ending, model.word)
+    message = np.zeros_like(local)
+    for symbol, probability in zip(LETTERS + " ", lexical, strict=True):
+        message[ALPHA_TO_IDX[symbol]] = probability
+    weight = runtime.connections.strength
+    expected = (1 - weight) * local / local.sum() + weight * message / message.sum()
+    assert not np.allclose(expected, local)
+    emission = np.asarray(model.letter.A[0], dtype=np.float64)[0]
+    for symbol in LETTERS + " ":
+        event = _after_prefix(runtime, "a", symbol.strip())
+        assert event.observation[ALPHA_TO_IDX[symbol]] == 1
+        np.testing.assert_allclose(event.prior[0], expected, rtol=2e-5, atol=3e-6)
+        np.testing.assert_allclose(event.predictive, emission @ expected, rtol=2e-5, atol=3e-6)
+
+
+def test_non_ascii_delimiters_cannot_become_lexical_observations_on_lowercasing():
+    assert parse_text("AKb İD? OK!") == (
+        Sentence((Token("a"), Token("b"), Token("d"))),
+        Sentence((Token("ok"),)),
+    )
+    with pytest.raises(ConnectedInputError, match="no ASCII"):
+        parse_text("Kİ")
 
 
 def test_raw_punctuation_type_is_not_an_oracle_input(model):

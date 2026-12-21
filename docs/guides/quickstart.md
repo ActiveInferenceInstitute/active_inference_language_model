@@ -37,11 +37,15 @@ that every acceptance dependency is present.
 
 ## 1. Clone and install
 
+For development, clone `main`. The historical `v1.0.0` tag keeps its original
+lock with older dependencies. To use that release with maintained dependencies,
+follow the [published wheel instructions](#install-the-published-wheel-with-maintained-dependencies).
+
 ```bash
 # [not re-run] — this checkout already existed. Clone anywhere; the render step
 # later symlinks this directory into a docxology/template checkout as
 # projects/working/active_inference_language_model.
-git clone --branch v1.0.0 https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model.git active_inference_language_model
+git clone --branch main https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model.git active_inference_language_model
 cd active_inference_language_model
 
 # Prepare this checkout from its committed lock.
@@ -65,6 +69,27 @@ writes `.venv/`. Dependency selection:
   existing `.venv` that has it; `uv sync --dry-run` shows the removal before it
   happens. That is correct behavior, not damage: the interoperability test then
   skips instead of running. Re-add it with `uv sync --extra gnn-interop`.
+
+### Choose a dependency policy for a local build
+
+An ordinary install uses the [project metadata](../../pyproject.toml) from the
+revision that built the wheel or source distribution. A newer `uv.lock` alone
+does not raise those minimum versions. Both `v1.0.0` and the reviewed `main`
+revision below declare `nltk>=3.8`.
+
+The proposed maintenance floors apply only to builds whose metadata declares
+`nltk>=3.10.4`, the Requests dependencies `certifi>=2026.10.23` and
+`urllib3>=2.8.0`, Matplotlib's `pillow>=13.0.0` and Chex's
+`setuptools>=84.2.1` on Python `3.12` and later.
+
+For the exact CPU selections, export the locked runtime dependencies from the
+same checkout with `uv export --locked --no-dev --no-emit-project`. Install the
+export with hash checking in a fresh environment, install the verified local
+wheel with `--no-deps` and run `uv pip check` as in the procedure below. The
+lock fixes the selected versions. An ordinary installation has no such pin.
+
+The published `v1.0.0` wheel retains its original requirements. Use the
+maintained dependency export below for that artifact.
 
 ### Install the published wheel with maintained dependencies
 

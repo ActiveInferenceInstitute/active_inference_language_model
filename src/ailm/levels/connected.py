@@ -227,7 +227,9 @@ class ConnectedRuntime:
                 phone_prior = _start(model.phone)
                 phones: list[NDArray[np.float64]] = []
                 supported = True
-                for position, char in enumerate(token.form):
+                # A space and a continuation must receive the same prefix forecast.
+                # Keep the established event order by assimilating space after END.
+                for position, char in enumerate(token.form + " "):
                     clock = (si, ti, position)
                     if supported:
                         letter_prior = (
@@ -237,6 +239,9 @@ class ConnectedRuntime:
                                 self._letter_message(word_prior),
                             ),
                         )
+                    if char == " ":
+                        break
+                    if supported:
                         lexical_phone = (
                             model.phone_given_word_position[
                                 min(position, model.lexicon.n_positions - 1)
@@ -284,7 +289,6 @@ class ConnectedRuntime:
                         word_prior = _advance(model.word, word_q, compiled=self.compile_agent_calls)
                     else:
                         supported = False
-                clock = (si, ti, len(token.form))
                 if supported and _predict(model.word, word_prior)[END_INDEX] > 1e-12:
                     word_q = _infer(
                         model.word,

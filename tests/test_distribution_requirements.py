@@ -131,6 +131,37 @@ def test_isolated_python_profiles_keep_reviewed_floors(version):
         _check_minimum_versions(versions)
 
 
+def _check_install_floor(dependencies, name):
+    marker = "; python_version >= '3.12'" if name == "setuptools" else ""
+    reviewed = Requirement(f"{name}>={MINIMUM[name]}{marker}")
+    matches = [req for req in map(Requirement, dependencies) if canonicalize_name(req.name) == name]
+    assert matches == [reviewed], f"expected one {reviewed} for ordinary installs"
+
+
+@pytest.mark.parametrize("name", sorted(MINIMUM))
+def test_ordinary_install_enforces_the_reviewed_floor(name):
+    dependencies = _read("pyproject.toml")["project"]["dependencies"]
+    _check_install_floor(dependencies, name)
+    edge = _one(_one(_read("uv.lock")["package"], "ailm")["dependencies"], name)
+    expected = "python_full_version >= '3.12'" if name == "setuptools" else None
+    assert edge.get("marker") == expected
+    others = [item for item in dependencies if canonicalize_name(Requirement(item).name) != name]
+    for broken in (others, [*others, f"{name}>=0"], [*dependencies, f"{name.upper()}>=0"]):
+        with pytest.raises(AssertionError, match=name):
+            _check_install_floor(broken, name)
+
+
+def test_ordinary_install_preserves_the_setuptools_marker():
+    dependencies = _read("pyproject.toml")["project"]["dependencies"]
+    _check_install_floor(dependencies, "setuptools")
+    others = [
+        item for item in dependencies if canonicalize_name(Requirement(item).name) != "setuptools"
+    ]
+    without_marker = [*others, f"setuptools>={MINIMUM['setuptools']}"]
+    with pytest.raises(AssertionError, match="setuptools"):
+        _check_install_floor(without_marker, "setuptools")
+
+
 def assert_declared_requirements(project, emitted):
     """Compare parsed PEP 508 requirements, retaining markers, extras and multiplicity."""
     expected = [Requirement(item) for item in project["dependencies"]]
