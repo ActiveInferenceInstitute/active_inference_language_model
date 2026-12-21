@@ -39,6 +39,7 @@ from scripts.z_generate_manuscript_variables import (
     _resolve_template_root,
     _stage_resolved_tree,
 )
+from tests.test_publication_readers import verify_tracked_readers
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -762,7 +763,7 @@ def test_real_authored_manuscript_has_no_hardcoded_variables():
 
 
 @pytest.mark.template_context
-def test_real_resolved_tree_is_exactly_current(monkeypatch):
+def test_real_resolved_tree_is_exactly_current(monkeypatch, tmp_path):
     published_path = PROJECT_ROOT / "output" / "data" / "manuscript_variables.json"
     published = _load_canonical_variable_map(published_path)
     input_epoch = _audited_input_epoch()
@@ -777,6 +778,7 @@ def test_real_resolved_tree_is_exactly_current(monkeypatch):
         "published manuscript variable map is stale or noncanonical against source inputs"
     )
     validate_resolved_manuscript_tree(PROJECT_ROOT, fresh)
+    verify_tracked_readers(tmp_path)
 
 
 def test_resolved_tree_rejects_a_stale_timestamp_from_an_independent_epoch(tmp_path):

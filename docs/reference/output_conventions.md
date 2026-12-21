@@ -69,7 +69,18 @@ project's source inventory.
 the eight report files `artifact_manifest.json`, `connected_gum.json`, `evidence_registry.json`,
 `gate_audit.json`, `gate_audit_ablation.json`, `manuscript_composition.json`,
 `rendered_provenance.json`, and `validation_report.json`; and both `output/web/_combined_manuscript.md` and
-`output/web/index.html`. Everything else stays ignored — hydrated docs, slides,
+`output/web/index.html`.
+
+The web reader also needs `output/web/favicon.ico` and
+`output/web/assets/source-web-fonts.js`. Both readers link to the extension
+protocols by relative path. Track the generated companions at
+`output/web/ailm-supporting-docs/` and `output/pdf/ailm-supporting-docs/`.
+Each contains the protocol page, data statement, icon, font loader and the
+hydrated context files enumerated by `ailm.supporting_package.CONTEXT_SOURCES`.
+Keep each companion beside its reader when copying the edition. Preserve
+`output/figures/` beside `output/web/` for the web reader's figure links.
+
+Everything else stays ignored, including the full documentation mirror, slides,
 `bench_raw`, diagnostics/logs, and every LaTeX intermediate. The memoized model
 calls and their network-claim binding receipts live in `cache/`, which is an
 input. The curated tracked set is materially smaller than the complete output
@@ -80,8 +91,8 @@ a validation report to a manifest of the output tree, and
 `collect_current_artifact_manifest` drops every git-ignored file on purpose: the
 manifest is evidence a fresh clone must be able to reproduce, and an entry no
 clone can produce reads as drift. With `output/` ignored outright the manifest
-came back empty and the check could not run at all. The split above is the
-template's own stable/transient convention, adopted rather than invented.
+came back empty and the check could not run at all. The additional reader
+files keep local links usable when the rest of the render tree is absent.
 
 **Why the rest is not.** Ignored render intermediates, documentation mirrors,
 and diagnostic logs can be regenerated and are not the distributed publication

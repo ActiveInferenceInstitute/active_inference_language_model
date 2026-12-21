@@ -13,11 +13,9 @@ build/
 #
 # Every project-owned current artifact under output/ is disposable and
 # regenerable. The active call store lives in cache/, which is an input
-# directory. So the default is "ignore", and the negations below
-# admit only the surfaces the template's own convention calls STABLE — the ones
-# `infrastructure/core/pipeline/artifacts.py` expects a fresh clone to have,
-# because the artifact manifest is committed evidence and an entry a clone
-# cannot produce reads as drift.
+# directory. The negations below admit the template's stable publication
+# inventory and the local files its readers link to. Both must survive a
+# fresh checkout without a local render.
 #
 # What that buys: `stage_04_validate.py` can bind its report to a real manifest.
 # What it costs: these are binaries that churn on every render. Slides (~19 MB),
@@ -27,7 +25,7 @@ build/
 # ledger entries are connected to those ignored inputs by the validated receipts
 # under cache/network_claim_bindings/, never by treating the cache as tracked data.
 #
-# The rule in docs/output_conventions.md still holds for everything here: no
+# The rule in docs/reference/output_conventions.md still holds for everything here: no
 # generated artifact is ever hand-edited to make a check pass.
 # `!output/` must come first: this repo's core.excludesFile is the sidecar's
 # .gitignore, which excludes the output/ DIRECTORY. Git does not descend into an
@@ -66,6 +64,35 @@ output/web/*
 # half a megabyte of diffable text from the same directory as the file above,
 # unlike the slide decks, which are ~19 MB of binaries nothing cites.
 !output/web/index.html
+# The combined readers rely on ordinary sibling files in a fresh checkout.
+# Only the public context named by ailm.supporting_package travels with them.
+!output/web/favicon.ico
+!output/web/assets/
+output/web/assets/*
+!output/web/assets/source-web-fonts.js
+!output/web/ailm-supporting-docs/
+!output/pdf/ailm-supporting-docs/
+output/*/ailm-supporting-docs/**
+!output/*/ailm-supporting-docs/**/
+!output/*/ailm-supporting-docs/assets/source-web-fonts.js
+!output/*/ailm-supporting-docs/context/TODO.md
+!output/*/ailm-supporting-docs/context/data/claims.json
+!output/*/ailm-supporting-docs/context/docs/README.md
+!output/*/ailm-supporting-docs/context/docs/design/README.md
+!output/*/ailm-supporting-docs/context/docs/design/connected_runtime.md
+!output/*/ailm-supporting-docs/context/docs/development/code-architecture.md
+!output/*/ailm-supporting-docs/context/docs/development/gate_design.md
+!output/*/ailm-supporting-docs/context/docs/development/testing_philosophy.md
+!output/*/ailm-supporting-docs/context/docs/manuscript/98_supplement_external_benchmarks.md
+!output/*/ailm-supporting-docs/context/docs/provenance/AGENTS.md
+!output/*/ailm-supporting-docs/context/docs/provenance/sources.md
+!output/*/ailm-supporting-docs/context/docs/reference/data_statement.md
+!output/*/ailm-supporting-docs/context/src/ailm/benchmarks/README.md
+!output/*/ailm-supporting-docs/context/src/ailm/benchmarks/fitted/README.md
+!output/*/ailm-supporting-docs/context/src/ailm/corpus/AGENTS.md
+!output/*/ailm-supporting-docs/docs__extension_protocols.html
+!output/*/ailm-supporting-docs/favicon.ico
+!output/*/ailm-supporting-docs/reference__data_statement.html
 # Vendored corpora — excluded from git, checksums tracked in docs/provenance/sources.md
 vendor/brown.zip
 vendor/cmudict.dict

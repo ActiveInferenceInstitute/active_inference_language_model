@@ -7,9 +7,10 @@ surfaces is tracked and the transient remainder is ignored. See
 regeneration order.
 
 Paths below are relative to the project root. A fresh clone contains the curated
-figures, resolved manuscript, combined PDF, publication reports, token map, and
-two stable web surfaces, but not transient slides, LaTeX intermediates, caches,
-or hydrated documentation.
+figures, resolved manuscript, combined PDF, publication reports, token map,
+combined web page and Markdown, reader assets and protocol companions.
+Slides, LaTeX intermediates, caches and the full documentation mirror are
+regenerated locally.
 
 ## Figures — `output/figures/`
 
@@ -129,8 +130,9 @@ a manuscript problem. A slide deck that fails LaTeX while its PDF still exists i
 
 ## Per-section web — `output/web/`
 
-One HTML file per section, named `manuscript__<section>.html`, plus
-`_combined_manuscript.md` and `favicon.ico`.
+The tracked web reader includes `index.html`, `_combined_manuscript.md`,
+`favicon.ico`, `assets/source-web-fonts.js` and the protocol companion.
+Stage 03 also produces local `manuscript__<section>.html` files.
 
 Two further files there are **not** render output. Every quick/full release
 profile builds them, before pytest, so their interface checks execute rather
@@ -258,10 +260,13 @@ Read `output/docs/` to see the numbers. Edit `docs/` to change the words.
 With `--supporting-protocols`, the same generator also writes and validates the
 portable `ailm-supporting-docs/` HTML/context bundle beside both PDF and web
 consumers. It includes the complete protocol page and data statement plus the
-source-hydrated context inventory. The companion index must travel with the
-PDF. The current HTML parser checks local targets and anchors, duplicate URI
-attributes and IDs, and forbidden rebasing. Generate and then verify both
-consumers with the selected template provider:
+source-hydrated context inventory. Both copies are tracked. When moving the
+PDF, copy its sibling companion directory too. For the web reader, retain the
+web directory and its sibling figures directory. The HTML parser checks local
+targets and anchors, duplicate URI attributes and IDs, and forbidden rebasing.
+The files under `context/` preserve hydrated source text. Follow their Markdown
+references in the source checkout. To generate and verify both consumers,
+select the template provider and run the following commands.
 
 ```bash
 TEMPLATE_REPO_ROOT="$AILM_TEMPLATE_ROOT" .venv/bin/python scripts/z_render_docs.py --supporting-protocols
