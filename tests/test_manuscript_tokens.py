@@ -844,16 +844,56 @@ def _article_typography_tree(root):
     return variables, target
 
 
+def _run_provider(template_root: Path, program: str, *paths: Path) -> None:
+    """Use the template's own dependencies, including those imported by RenderManager."""
+    # Resolving this symlink would lose the virtual environment's site context.
+    python = template_root / ".venv/bin/python"
+    assert python.is_file(), f"provider interpreter is missing: {python}"
+    environment = os.environ.copy()
+    for name in ("PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE", "VIRTUAL_ENV"):
+        environment.pop(name, None)
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    environment["SOURCE_DATE_EPOCH"] = "1700000000"
+    subprocess.run(
+        [str(python), "-B", "-c", program, *map(str, paths)],
+        cwd=template_root,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=180,
+    )
+
+
+def _provider_manuscript(root: Path) -> Path:
+    template_root = _resolve_template_root()
+    assert template_root is not None
+    target = root / "output/manuscript"
+    _run_provider(
+        template_root,
+        """
+import sys
+from pathlib import Path
+from infrastructure.rendering._manuscript_source import resolve_manuscript_dir
+
+root, target = map(Path, sys.argv[1:])
+assert resolve_manuscript_dir(root) == target
+""",
+        root,
+        target,
+    )
+    return target
+
+
 @pytest.mark.template_context
 def test_article_style_survives_actual_provider_preamble_refresh_and_compiles(tmp_path):
     import re
 
     variables, target = _article_typography_tree(tmp_path)
-    from infrastructure.rendering._manuscript_source import resolve_manuscript_dir
     from infrastructure.rendering._pdf_combined_preamble import inject_latex_preamble
 
     # Exercise the provider's actual destructive-copy boundary before compiling.
-    consumed = resolve_manuscript_dir(tmp_path)
+    consumed = _provider_manuscript(tmp_path)
     assert consumed == target
     assert (target / "preamble.md").read_bytes() == (
         tmp_path / "docs/manuscript/preamble.md"
@@ -979,10 +1019,9 @@ def test_provenance_typography_prepares_fresh_checkout_and_preserves_tampering(t
 @pytest.mark.template_context
 def test_missing_article_style_refuses_actual_latex_compile(tmp_path):
     variables, target = _article_typography_tree(tmp_path)
-    from infrastructure.rendering._manuscript_source import resolve_manuscript_dir
     from infrastructure.rendering._pdf_combined_preamble import inject_latex_preamble
 
-    consumed = resolve_manuscript_dir(tmp_path)
+    consumed = _provider_manuscript(tmp_path)
     (target / "article_typography.sty").unlink()
     pdf_dir = tmp_path / "output/pdf"
     pdf_dir.mkdir()
@@ -1053,19 +1092,7 @@ Slide text.
 
 
 def _render_combined_with_provider(template_root: Path, consumed: Path, output: Path) -> Path:
-    """Run the external renderer in its own runtime, as the template pipeline does.
-
-    Its canonicalization worker uses sys.executable and needs the template's
-    pypdf dependency, which is deliberately absent from controlled AILM Python.
-    Never resolve the venv executable symlink: that would lose its site context.
-    """
-    python = template_root / ".venv/bin/python"
-    assert python.is_file(), f"provider interpreter is missing: {python}"
-    environment = os.environ.copy()
-    for name in ("PYTHONPATH", "PYTHONHOME", "VIRTUAL_ENV"):
-        environment.pop(name, None)
-    environment["PYTHONDONTWRITEBYTECODE"] = "1"
-    environment["SOURCE_DATE_EPOCH"] = "1700000000"
+    """The template's canonicalization worker uses sys.executable and needs pypdf."""
     program = r"""
 import sys
 from pathlib import Path
@@ -1089,15 +1116,7 @@ metadata = PdfReader(rendered).metadata
 assert metadata["/Creator"] == "XeTeX deterministic output"
 assert metadata["/CreationDate"] == "D:20231114221320Z"
 """
-    subprocess.run(
-        [str(python), "-B", "-c", program, str(consumed), str(output)],
-        cwd=template_root,
-        env=environment,
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=180,
-    )
+    _run_provider(template_root, program, consumed, output)
     return output / "pdf/scanner_fixture_combined.pdf"
 
 
@@ -1106,10 +1125,9 @@ def test_article_style_is_not_a_standalone_manuscript_source(tmp_path):
     from ailm.manuscript_contract import ARTICLE_TYPOGRAPHY_NAME
 
     variables, target = _article_typography_tree(tmp_path)
-    from infrastructure.rendering._manuscript_source import resolve_manuscript_dir
     from infrastructure.rendering.manuscript_discovery import discover_manuscript_files
 
-    consumed = resolve_manuscript_dir(tmp_path)
+    consumed = _provider_manuscript(tmp_path)
     validate_resolved_manuscript_tree(tmp_path, variables, consumed)
     discovered = discover_manuscript_files(consumed)
     assert (target / ARTICLE_TYPOGRAPHY_NAME).is_file()
@@ -1138,10 +1156,30 @@ def test_combined_provider_boundary_refuses_invalid_interpreter(tmp_path, defect
         template_root = _resolve_template_root()
         assert template_root is not None
         (provider / "infrastructure").symlink_to(template_root / "infrastructure")
+        # The source checkout reads its version here when its distribution is absent.
+        (provider / "pyproject.toml").symlink_to(template_root / "pyproject.toml")
         (provider / ".venv").symlink_to(PROJECT_ROOT / ".venv", target_is_directory=True)
-        # The actual AILM runtime compiles, then refuses canonicalization.
         with pytest.raises(subprocess.CalledProcessError) as failure:
             _render_combined_with_provider(provider, target, tmp_path / "output")
+        if "No module named 'markdown_it'" in failure.value.stderr:
+            # Newer providers import their Markdown parser before compilation.
+            # Exercise the real compiler separately so this early refusal cannot
+            # hide a broken canonicalization boundary in the wrong interpreter.
+            assert "pdf_renderer" in failure.value.stderr
+            tex = tmp_path / "worker.tex"
+            tex.write_text(r"\documentclass{article}\begin{document}Body.\end{document}")
+            with pytest.raises(subprocess.CalledProcessError) as failure:
+                _run_provider(
+                    provider,
+                    """
+import sys
+from infrastructure.rendering.latex_utils import compile_latex
+
+compile_latex(sys.argv[1], passes=1)
+""",
+                    tex,
+                )
+            assert tex.with_suffix(".pdf").is_file()
         assert "Deterministic PDF canonicalization worker failed" in failure.value.stderr
         assert "No module named 'pypdf'" in failure.value.stderr
 
@@ -1151,10 +1189,7 @@ def test_standalone_tex_auxiliary_is_detected_and_refused(tmp_path):
     from ailm.manuscript_contract import ARTICLE_TYPOGRAPHY_NAME
 
     variables, target = _article_typography_tree(tmp_path)
-    from infrastructure.core.exceptions import CompilationError
-    from infrastructure.rendering.config import RenderingConfig
     from infrastructure.rendering.manuscript_discovery import discover_manuscript_files
-    from infrastructure.rendering.pdf_renderer import PDFRenderer
 
     legacy = target / "article_typography.tex"
     legacy.write_bytes((target / ARTICLE_TYPOGRAPHY_NAME).read_bytes())
@@ -1162,9 +1197,28 @@ def test_standalone_tex_auxiliary_is_detected_and_refused(tmp_path):
     assert legacy in discovered
     with pytest.raises(ManuscriptContractError, match="extra=.*article_typography.tex"):
         validate_resolved_manuscript_tree(tmp_path, variables, target)
-    renderer = PDFRenderer(RenderingConfig(pdf_dir=str(tmp_path / "output/pdf")))
-    with pytest.raises(CompilationError):
-        renderer.render(legacy)
+    template_root = _resolve_template_root()
+    assert template_root is not None
+    _run_provider(
+        template_root,
+        """
+import sys
+from pathlib import Path
+from infrastructure.core.exceptions import CompilationError
+from infrastructure.rendering.config import RenderingConfig
+from infrastructure.rendering.pdf_renderer import PDFRenderer
+
+renderer = PDFRenderer(RenderingConfig(pdf_dir=sys.argv[2]))
+try:
+    renderer.render(Path(sys.argv[1]))
+except CompilationError:
+    pass
+else:
+    raise AssertionError("standalone typography unexpectedly compiled")
+""",
+        legacy,
+        tmp_path / "output/pdf",
+    )
 
 
 @pytest.mark.template_context
@@ -1174,7 +1228,6 @@ def test_article_style_transition_replaces_legacy_tree_without_standalone_auxili
     from ailm.manuscript_contract import ARTICLE_TYPOGRAPHY_NAME
 
     variables, target = _article_typography_tree(tmp_path)
-    from infrastructure.rendering._manuscript_source import resolve_manuscript_dir
     from infrastructure.rendering.manuscript_discovery import discover_manuscript_files
     from infrastructure.rendering.manuscript_injection import write_resolved_manuscript_tree
 
@@ -1215,7 +1268,7 @@ def test_article_style_transition_replaces_legacy_tree_without_standalone_auxili
         target_tree=target,
         precommit_check=check,
     )
-    consumed = resolve_manuscript_dir(tmp_path)
+    consumed = _provider_manuscript(tmp_path)
     assert retained.read_bytes() == before
     assert not legacy.exists()
     assert (target / ARTICLE_TYPOGRAPHY_NAME).is_file()
