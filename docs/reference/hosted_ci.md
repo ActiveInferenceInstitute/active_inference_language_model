@@ -42,7 +42,11 @@ fold a source path into it and move the epoch again.
 A fresh checkout lacks the ignored article typography file. The provenance
 arm generates only that file from the committed variables and authored rendering
 configuration. It refuses different existing bytes and checks the tracked
-manuscript and variable map as published.
+manuscript and variable map as published. It also relocates the indexed
+PDF, web reader, protocol companions and figures to an empty directory, then
+checks the delivered HTML links, fragments and shared assets there. Stage all
+new reader files with the generated refresh before running this check. Files
+that exist only in a local render cannot satisfy a checkout link.
 
 Each arm runs in exactly one job, and no job repeats another's command: format,
 lint and typing are the `lint` and `types` rows only, the documentation tests are

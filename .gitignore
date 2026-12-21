@@ -11,29 +11,17 @@ build/
 *.egg-info/
 # ── Generated output: ignored by default, with a curated publication allowlist ──
 #
-# Every project-owned current artifact under output/ is disposable and
-# regenerable. The active call store lives in cache/, which is an input
-# directory. So the default is "ignore", and the negations below
-# admit only the surfaces the template's own convention calls STABLE — the ones
-# `infrastructure/core/pipeline/artifacts.py` expects a fresh clone to have,
-# because the artifact manifest is committed evidence and an entry a clone
-# cannot produce reads as drift.
+# Track the combined readers, their dependencies and the evidence listed in
+# docs/reference/output_conventions.md. A local Stage 04 manifest may also
+# record files covered by the general output/* rule, including regenerated
+# slides and the documentation mirror. A reader must work without them.
 #
-# What that buys: `stage_04_validate.py` can bind its report to a real manifest.
-# What it costs: these are binaries that churn on every render. Slides (~19 MB),
-# and bench_raw stay ignored — they are large, they are
-# not cited as evidence, and nothing validates against them. cache/ is ignored
-# for the same reasons and for one more: it is machine-specific. Network-authored
-# ledger entries are connected to those ignored inputs by the validated receipts
-# under cache/network_claim_bindings/, never by treating the cache as tracked data.
+# Machine-specific external-model calls and their binding receipts in cache/
+# are retained inputs. They stay outside the tracked output tree.
 #
-# The rule in docs/output_conventions.md still holds for everything here: no
-# generated artifact is ever hand-edited to make a check pass.
-# `!output/` must come first: this repo's core.excludesFile is the sidecar's
-# .gitignore, which excludes the output/ DIRECTORY. Git does not descend into an
-# excluded directory, so without re-including it here every negation below is
-# never evaluated. The template's own .gitignore uses the same `!output/` then
-# `output/*` pair for the same reason.
+# Regenerate each artifact from source. Never hand-edit generated files.
+# A sidecar checkout can exclude the output/ directory via core.excludesFile.
+# Re-include it first so Git descends into it and applies the rules below.
 !output/
 output/*
 !output/data/
@@ -61,11 +49,36 @@ output/reports/*
 !output/web/
 output/web/*
 !output/web/_combined_manuscript.md
-# index.html is the canonical deliverable of an enabled render format, so the
-# template's stable-inventory check requires a fresh clone to have it. It is
-# half a megabyte of diffable text from the same directory as the file above,
-# unlike the slide decks, which are ~19 MB of binaries nothing cites.
+# The combined web reader and its relative dependencies travel together.
 !output/web/index.html
+# Match the public context declared in ailm.supporting_package.
+!output/web/favicon.ico
+!output/web/assets/
+output/web/assets/*
+!output/web/assets/source-web-fonts.js
+!output/web/ailm-supporting-docs/
+!output/pdf/ailm-supporting-docs/
+output/*/ailm-supporting-docs/**
+!output/*/ailm-supporting-docs/**/
+!output/*/ailm-supporting-docs/assets/source-web-fonts.js
+!output/*/ailm-supporting-docs/context/TODO.md
+!output/*/ailm-supporting-docs/context/data/claims.json
+!output/*/ailm-supporting-docs/context/docs/README.md
+!output/*/ailm-supporting-docs/context/docs/design/README.md
+!output/*/ailm-supporting-docs/context/docs/design/connected_runtime.md
+!output/*/ailm-supporting-docs/context/docs/development/code-architecture.md
+!output/*/ailm-supporting-docs/context/docs/development/gate_design.md
+!output/*/ailm-supporting-docs/context/docs/development/testing_philosophy.md
+!output/*/ailm-supporting-docs/context/docs/manuscript/98_supplement_external_benchmarks.md
+!output/*/ailm-supporting-docs/context/docs/provenance/AGENTS.md
+!output/*/ailm-supporting-docs/context/docs/provenance/sources.md
+!output/*/ailm-supporting-docs/context/docs/reference/data_statement.md
+!output/*/ailm-supporting-docs/context/src/ailm/benchmarks/README.md
+!output/*/ailm-supporting-docs/context/src/ailm/benchmarks/fitted/README.md
+!output/*/ailm-supporting-docs/context/src/ailm/corpus/AGENTS.md
+!output/*/ailm-supporting-docs/docs__extension_protocols.html
+!output/*/ailm-supporting-docs/favicon.ico
+!output/*/ailm-supporting-docs/reference__data_statement.html
 # Vendored corpora — excluded from git, checksums tracked in docs/provenance/sources.md
 vendor/brown.zip
 vendor/cmudict.dict
