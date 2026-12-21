@@ -11,27 +11,17 @@ build/
 *.egg-info/
 # ── Generated output: ignored by default, with a curated publication allowlist ──
 #
-# Every project-owned current artifact under output/ is disposable and
-# regenerable. The active call store lives in cache/, which is an input
-# directory. The negations below admit the template's stable publication
-# inventory and the local files its readers link to. Both must survive a
-# fresh checkout without a local render.
+# Track the combined readers, their dependencies and the evidence listed in
+# docs/reference/output_conventions.md. A local Stage 04 manifest may also
+# record files covered by the general output/* rule, including regenerated
+# slides and the documentation mirror. A reader must work without them.
 #
-# What that buys: `stage_04_validate.py` can bind its report to a real manifest.
-# What it costs: these are binaries that churn on every render. Slides (~19 MB),
-# and bench_raw stay ignored — they are large, they are
-# not cited as evidence, and nothing validates against them. cache/ is ignored
-# for the same reasons and for one more: it is machine-specific. Network-authored
-# ledger entries are connected to those ignored inputs by the validated receipts
-# under cache/network_claim_bindings/, never by treating the cache as tracked data.
+# Machine-specific external-model calls and their binding receipts in cache/
+# are retained inputs. They stay outside the tracked output tree.
 #
-# The rule in docs/reference/output_conventions.md still holds for everything here: no
-# generated artifact is ever hand-edited to make a check pass.
-# `!output/` must come first: this repo's core.excludesFile is the sidecar's
-# .gitignore, which excludes the output/ DIRECTORY. Git does not descend into an
-# excluded directory, so without re-including it here every negation below is
-# never evaluated. The template's own .gitignore uses the same `!output/` then
-# `output/*` pair for the same reason.
+# Regenerate each artifact from source. Never hand-edit generated files.
+# A sidecar checkout can exclude the output/ directory via core.excludesFile.
+# Re-include it first so Git descends into it and applies the rules below.
 !output/
 output/*
 !output/data/
@@ -59,13 +49,9 @@ output/reports/*
 !output/web/
 output/web/*
 !output/web/_combined_manuscript.md
-# index.html is the canonical deliverable of an enabled render format, so the
-# template's stable-inventory check requires a fresh clone to have it. It is
-# half a megabyte of diffable text from the same directory as the file above,
-# unlike the slide decks, which are ~19 MB of binaries nothing cites.
+# The combined web reader and its relative dependencies travel together.
 !output/web/index.html
-# The combined readers rely on ordinary sibling files in a fresh checkout.
-# Only the public context named by ailm.supporting_package travels with them.
+# Match the public context declared in ailm.supporting_package.
 !output/web/favicon.ico
 !output/web/assets/
 output/web/assets/*

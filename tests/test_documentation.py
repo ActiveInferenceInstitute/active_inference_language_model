@@ -202,6 +202,10 @@ def test_output_tracking_inventory_matches_git_and_has_a_live_negative_control()
     conventions = (DOCS / "reference" / "output_conventions.md").read_text(encoding="utf-8")
     inventory = (DOCS / "reference" / "output_inventory.md").read_text(encoding="utf-8")
     assert _output_tracking_documentation_defects(conventions, visible) == []
+    manifest = json.loads(
+        (REPO_ROOT / "output/reports/artifact_manifest.json").read_text(encoding="utf-8")
+    )
+    assert f"`{manifest['inventory_mode']}`" in conventions
     assert "curated set of publication surfaces is tracked" in " ".join(inventory.split())
     assert "fresh clone has no `output/`" not in inventory
 
