@@ -1,16 +1,16 @@
 {
   "schema": "ailm-figure-provenance-v3",
   "environment": {
-    "python": "3.12.16",
+    "python": "3.12.10",
     "jax": "0.4.38",
     "jaxlib": "0.4.38",
     "jax_backend": "cpu",
     "jax_devices": [
       "TFRT_CPU_0"
     ],
-    "pymdp": "1.0.4",
-    "numpy": "2.3.5",
-    "matplotlib": "3.11.1"
+    "pymdp": "1.0.5",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2"
   },
   "manuscript_variables": {
     "path": "output/data/manuscript_variables.json",
@@ -176,6 +176,10 @@
       "sha256": "a8e17769aba5e4046c86ec330a3a7ecfd6ce5ef24a92561f73826c33055a10bc"
     },
     {
+      "path": "src/ailm/connected_requalification.py",
+      "sha256": "86545472a574f88ac04508b8cce7efe77e2fca2fef9793d001bbe7baac7043e6"
+    },
+    {
       "path": "src/ailm/control.py",
       "sha256": "93c370b2b6825fe6799e8a999377c3937c1e8ddca7379b147d36d35dd8a12770"
     },
@@ -301,7 +305,7 @@
     },
     {
       "path": "src/ailm/figures/connected.py",
-      "sha256": "9f427902b53714357e761c903831042e7c25932c69d40f4974b5f0a498957434"
+      "sha256": "c8e1d3f6a87ea76913a1a4e019c1fc61917f0a8a9ff55ac2ca34ee738352135a"
     },
     {
       "path": "src/ailm/figures/dashboard_observation.py",
@@ -668,6 +672,10 @@
     {
       "path": "data/connected_gum/protocol.json",
       "sha256": "c2ad1ee3b9aa285b5ef80ff29895665e959748bb9a90e94d1890ff18c7b2578d"
+    },
+    {
+      "path": "data/connected_gum/requalification.json",
+      "sha256": "7caad306c9aab3bc9d52e94eddd85de203b0e634862a89a71ffcf1a2913c63b6"
     },
     {
       "path": "data/dashboard_capture/analysis.png",
@@ -1079,7 +1087,7 @@
       "module": "connected",
       "source": {
         "path": "src/ailm/figures/connected.py",
-        "sha256": "9f427902b53714357e761c903831042e7c25932c69d40f4974b5f0a498957434"
+        "sha256": "c8e1d3f6a87ea76913a1a4e019c1fc61917f0a8a9ff55ac2ca34ee738352135a"
       },
       "outputs": [
         {
