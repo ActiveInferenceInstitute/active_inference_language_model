@@ -18,9 +18,12 @@ from ailm._publication_inventory import (
     validate_publication_execution_binding,
 )
 from ailm._publication_types import DerivativeError
+from ailm.connected_requalification import LOSS_TOLERANCE, validate_requalification
 from ailm.figures.connected import connected_core_data
 from ailm.value_formatting import ManuscriptVariableError
 from ailm.verification.connected_provenance import canonical_execution_binding
+
+pytest_plugins = ("tests.connected_render_evidence",)
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = """[project]
@@ -131,6 +134,26 @@ def test_url_only_bridge_authenticates_original_blob(package_source):
     validate_publication_execution_binding(root, recorded, current)
     assert _binding(root) == current
     assert recorded["pyproject.toml"] == hashlib.sha256(PACKAGE.encode()).hexdigest()
+
+
+def test_recorder_rejects_changed_or_stale_package_before_recording(package_source, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from record_connected_gum_claims import recorded_binding
+
+    root, original = package_source
+    current = _binding(root)
+    assert current["pyproject.toml"] != original["pyproject.toml"]
+    assert recorded_binding(root, current) == original
+
+    with pytest.raises(DerivativeError, match="current package hash differs"):
+        recorded_binding(root, original)
+
+    package = root / "pyproject.toml"
+    content = package.read_text()
+    assert "jax==0.4.38" in content
+    package.write_text(content.replace("jax==0.4.38", "jax==999"))
+    with pytest.raises(DerivativeError, match="outside publication URLs"):
+        recorded_binding(root, _binding(root))
 
 
 def test_unchanged_original_package_is_accepted(package_source):
@@ -407,9 +430,11 @@ def test_retained_original_report_reconciles_current_metadata():
     claims = json.loads((ROOT / "data/claims.json").read_bytes())["claims"]
     assert hashlib.sha256(content).hexdigest() == claims["connected_gum_report_sha256"]["value"]
     current = canonical_execution_binding(ROOT)
-    assert {name for name in current if current[name] != report["execution_binding"][name]} == {
-        "pyproject.toml"
-    }
+    changed = {name for name in current if current[name] != report["execution_binding"][name]}
+    assert "pyproject.toml" in changed
+    if changed != {"pyproject.toml"}:
+        # Beyond the URL-only package delta, only a complete replay admits the report.
+        assert validate_requalification(ROOT, content, current) <= LOSS_TOLERANCE
     values = connected_core_data(report_path=report_path)
     for attribute, suffix in [
         ("gain", "document_mean_gain"),
@@ -423,9 +448,12 @@ def test_retained_original_report_reconciles_current_metadata():
 
 
 @pytest.mark.parametrize("change", ["package", "lock", "core", "model", "missing", "extra"])
-def test_consumer_refuses_refreshed_artifact_and_ledger_hashes(tmp_path, change):
-    report = json.loads(_retained_report().read_bytes())
-    ledger = json.loads((ROOT / "data/claims.json").read_bytes())
+def test_consumer_refuses_refreshed_artifact_and_ledger_hashes(
+    tmp_path, historical_connected_renderer, change
+):
+    root = historical_connected_renderer
+    report = json.loads((root / "output/reports/connected_gum.json").read_bytes())
+    ledger = json.loads((root / "data/claims.json").read_bytes())
     ledger["claims"] = {k: v for k, v in ledger["claims"].items() if k.startswith("connected_gum_")}
     binding = report["execution_binding"]
     names = {
@@ -452,7 +480,14 @@ def test_consumer_refuses_refreshed_artifact_and_ledger_hashes(tmp_path, change)
     report_path.write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n")
     ledger["claims"]["connected_gum_report_sha256"]["value"] = file_hash(report_path)
     ledger_path.write_text(json.dumps(ledger))
+    message = (
+        "recorded package hash differs from original measurement source"
+        if change == "package"
+        else "connected report execution inventory is incomplete or changed"
+    )
     with pytest.raises(
         ManuscriptVariableError, match="execution inventory is incomplete or changed"
-    ):
+    ) as exc:
         connected_core_data(ledger_path, report_path)
+    assert isinstance(exc.value.__cause__, DerivativeError)
+    assert str(exc.value.__cause__) == message

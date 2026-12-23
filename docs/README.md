@@ -37,6 +37,9 @@
 | Generated documents and their producers | [Generated documentation](_generated/README.md) |
 
 The [file index](documentation-index.md) lists the documents by path.
+Published manuscript editions also cite the historical paths for the
+[decision log](decisions.md), [extension protocols](extension_protocols.md),
+and [GNN composition reference](gnn_composition.md).
 
 ## Gates and CI
 

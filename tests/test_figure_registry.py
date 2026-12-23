@@ -230,14 +230,19 @@ def test_every_referenced_figure_was_actually_generated():
         assert (REPO_ROOT / "output" / "figures" / spec.filename).is_file()
 
 
-@needs_figures
-def test_specs_are_unique_on_label_and_filename():
-    """The builder rejects duplicates; catching them here names the offender."""
-    specs = build_specs()
-    labels = [spec.label for spec in specs]
-    filenames = [spec.filename for spec in specs]
-    assert len(set(labels)) == len(labels), "duplicate figure label"
-    assert len(set(filenames)) == len(filenames), "duplicate figure filename"
+@pytest.mark.skipif(not REGISTRY.exists(), reason="registry not published in this checkout")
+def test_published_registry_has_unique_manuscript_labels_and_filenames():
+    """Check the authored and published declarations independently of the render receipt."""
+    manuscript = collect_manuscript_figures()
+    assert manuscript, "the manuscript declares no figures"
+    figures = json.loads(REGISTRY.read_text(encoding="utf-8"))["figures"]
+    labels = [entry["label"] for entry in figures]
+    filenames = [entry["filename"] for entry in figures]
+    assert len(set(labels)) == len(labels), "duplicate published figure label"
+    assert len(set(filenames)) == len(filenames), "duplicate published figure filename"
+    assert dict(zip(filenames, labels, strict=True)) == {
+        filename: label for filename, (label, _) in manuscript.items()
+    }
 
 
 def test_figure_spec_satisfies_the_template_protocol_structurally():

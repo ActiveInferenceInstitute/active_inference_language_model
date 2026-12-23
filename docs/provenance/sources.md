@@ -207,6 +207,10 @@ revision inspected for this provenance record.
 
 ### Confirmatory replication artifacts — `data/confirmatory/` (decision 111)
 
+The three confirmatory artifacts and the widened artifact below retain the
+registration path from the [archived decision log](https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model/blob/e8f0a4d199906d457b115c050d48cbada453d371/docs/decisions.md).
+Entries 111 and 112 are now in the [current decision log](decisions.md).
+
 - **Source:** the whole of `vendor/en_ewt-ud-test.conllu` above, at the same
   pinned revision, read through `ailm.corpus.ud.load_ud_ewt_test`
 - **Generator:** `scripts/generate_confirmatory_ewt_counts.py --population ud_ewt_test`
@@ -885,6 +889,15 @@ revision inspected for this provenance record.
   entry stays pinned to the measurement source while every other entry tracks the
   live tree: publication URLs change the raw package digest, not measured values,
   so the live file is admitted only for a URL-only delta.
+- **Changed inputs:** when a dependency or another bound input changes, the
+  published report and its claims stay as they are.
+  `scripts/requalify_connected_gum.py` replays the complete population on the
+  changed inputs and writes `data/connected_gum/requalification.json` only if
+  every count matches the published report and every loss agrees within the
+  tolerance declared in `ailm.connected_requalification`. The figure reader admits the published report through that record
+  only while all bound inputs, `pyproject.toml` included, still match it
+  ([decision 145](decisions.md)). It is a check of the software on documents
+  already scored, not a new sample or a replication.
 - **Interpretation:** the named-channel ablation keeps observed spelling and the
   train-fitted postword UPOS encoder. The [connected contract](../design/connected_runtime.md#recorded-connected-evaluation)
   and [results](../manuscript/04_results.md#sec:connected_gum) preserve the aggregate
@@ -894,7 +907,7 @@ revision inspected for this provenance record.
 ## pymdp
 
 - **Package:** `inferactively-pymdp`
-- **Version pinned:** 1.0.4
+- **Version pinned:** 1.0.5; the published v1.0.0 measurements used 1.0.4
 - **Repository:** https://github.com/infer-actively/pymdp
 - **Role:** The ONLY generative model in AILM
 - **License:** MIT

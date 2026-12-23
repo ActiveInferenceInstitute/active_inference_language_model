@@ -21,6 +21,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from ailm._publication_inventory import validate_publication_execution_binding
 from ailm._publication_types import DerivativeError
+from ailm.connected_requalification import requalifies, validate_requalification
 from ailm.corpus.connected_gum import EXCLUDED_DOCUMENTS, MANIFEST_SHA256, load_frozen_population
 from ailm.figures._common import ExportFigure, project_root
 from ailm.levels.connected_evaluation import document_uncertainty
@@ -124,7 +125,14 @@ def connected_core_data(
         ):
             raise ManuscriptVariableError("connected report execution binding differs")
         try:
-            validate_publication_execution_binding(root, binding, canonical_execution_binding(root))
+            current = canonical_execution_binding(root)
+            try:
+                validate_publication_execution_binding(root, binding, current)
+            except DerivativeError:
+                # Only a complete replay on exactly these inputs admits changed sources.
+                if not requalifies(root, report_bytes):
+                    raise
+                validate_requalification(root, report_bytes, current)
         except (DerivativeError, ExecutionBindingError, OSError, ValueError) as error:
             raise ManuscriptVariableError(
                 f"connected report execution inventory is incomplete or changed: {error}"
