@@ -9725,3 +9725,76 @@ measurement source and reconcile the ledger preimage before claiming a
 successful re-bind; missing custody is not permission to repoint the measurement
 commit or regenerate the declaration. Decisions 140 and 141 remain the record
 of the existing publication boundary.
+
+## 145 — REQUALIFICATION: dependency updates admit the published GUM report only through a complete replay (2026-12-23)
+
+**Status.** Adopted, for the connected-GUM report only. Proposal 144 stays
+unadopted, and the network receipts and the publication derivative keep their rules.
+
+**The question.** The grouped update moves `inferactively-pymdp` from 1.0.4 to
+1.0.5 and NumPy from 2.3.5 to 2.4.6, with newer build and test tools. The strict
+binding refuses the published report because `pyproject.toml` and `uv.lock`
+changed. The refusal is correct: new bytes are not evidence. The original hosted
+call store and its receipts no longer exist, so the route that began with them
+cannot be completed.
+
+**The rule.** `validate_publication_execution_binding` is unchanged, and the
+published report, its claims and the published edition are unchanged.
+`scripts/requalify_connected_gum.py` replays the complete frozen population on the
+current inputs. It writes `data/connected_gum/requalification.json` only when every
+count, identity and outcome matches the published report and every loss agrees
+within 1e-7 nats. The figure reader admits the published report through that record
+only when it names those exact report bytes and its whole execution inventory,
+`pyproject.toml` included, equals the current one. Any later change to a bound input
+refuses the record until another complete replay. The option to pass a subset, stored
+scores or another tolerance does not exist. A replay that disagrees writes nothing;
+it is a new result and needs its own decision.
+
+**The tolerance** was set after the first replayed documents showed differences near
+1e-9 nats. It is an engineering bound for floating-point differences between
+platforms and library builds, not a preregistered equivalence margin. The published
+interval is 0.043 nats wide.
+
+**The replay.** All 22 documents and 102,522 scored characters per arm were scored
+on Linux x86_64. Every count and outcome matches. The largest difference in any loss
+is 3.0e-09 nats. The mean gain is 0.4420177563 nats per character
+with a 95% interval of 0.4201038528 to 0.4632567148; the published
+values are 0.4420177562 and 0.4201038528 to 0.4632567149.
+
+**What pymdp 1.0.5 changes.** Its learning update now masks counts on structural
+zeros, and stochastic action selection draws one key per control factor. The GUM
+replay exercises neither, so it could not support the pin alone. All 38 other
+recorders of the `core` phase were therefore run on the update against private copies
+of the ledger, with NumPy 2.4.6 on x86_64 Linux, while the ledger was recorded on
+arm64 macOS.
+
+All 38 completed. Of the 1,601 claims they own, 1,588 were reproduced exactly,
+three record the machine, platform or pymdp version, and ten differ numerically. No
+difference is larger than 1.0e-06, and every recorder's own gate still passed. The differences are:
+
+| Claim | Ledger | Update | 1.0.4 on the same Linux host |
+| --- | ---: | ---: | ---: |
+| `learning_matched_max_abs_delta` | 0 | 8.9e-08 | 0 |
+| `learning_restored_max_abs_delta` | 0 | 6.0e-08 | 0 |
+| `learning_mismatched_max_abs_delta` | 0.15343913 | 0.15343919 | 0.15343913 |
+| `g2p_learn_A_gold_max_abs_delta` | 0 | 1.8e-07 | not run |
+| `online_ppl_online_post` | 10.502499 | 10.502500 | not run |
+| `generation_policy_posterior_pymdp_max_abs_dev` | 1.16e-07 | 1.21e-07 | 1.21e-07 |
+| `stage3_path_identity_max_abs_err` | 1.12e-06 | 1.17e-06 | not run |
+| `stage4_pymdp_posterior_max_abs_dev` | 1.25e-07 | 1.28e-07 | 1.28e-07 |
+
+Two Stage 6 sign-test p-values also differ in their sixteenth digit, on 1.0.4 as
+well. The generation, Stage 4 and Stage 6 differences therefore come from the host.
+The three learning differences come from the update: that comparison changed pymdp
+and NumPy together and does not separate them. The ledger keeps the published values.
+Stage 3 needs a raised `vm.max_map_count` on Linux: it passed 65,530 memory maps and
+failed at the default limit.
+
+**What this does not establish.** The hosted and local-model comparisons were not
+rerun. Their call store and binding receipts are absent, and
+`scripts/verify_network_claim_bindings.py` refuses as it did before this change. The
+replay reuses documents that were already scored, so it is a software check and not a
+new sample or a replication. No new edition is qualified. The corrected boundary
+forecast in [issue 41](https://github.com/ActiveInferenceInstitute/active_inference_language_model/issues/41)
+changes the runtime and the measured gain, and it remains separate. A `full`
+publication acceptance still needs fresh network measurements.

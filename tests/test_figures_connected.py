@@ -246,10 +246,12 @@ def test_inconsistent_evidence_refuses_before_rendering(
 
 
 @pytest.mark.parametrize("direction", ["null", "harmful"])
-def test_reanalysis_of_the_same_population_does_not_claim_a_fresh_sample(tmp_path, direction):
+def test_reanalysis_of_the_same_population_does_not_claim_a_fresh_sample(
+    tmp_path, historical_connected_renderer, direction
+):
     # The synthetic controls retain the original run ID, runtime and corpus.
     # None of those fields distinguishes a new analysis from a published record.
-    paths = _write_evidence(tmp_path, direction)
+    paths = _write_evidence(tmp_path, historical_connected_renderer, direction)
     figure = generate_connected_core_figure(*paths)
     try:
         labels = "\n".join(text.get_text() for text in figure.texts)

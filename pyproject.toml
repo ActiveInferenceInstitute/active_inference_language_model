@@ -59,12 +59,12 @@ ailm-demo = "ailm.demo:main"
 [project.optional-dependencies]
 dev = [
     "hatchling==1.33.0",
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "pytest-timeout==2.4.0",
     "pytest-xdist==3.8.0",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
 ]
 cuda12 = ["jax[cuda12]==0.4.38"]
 
@@ -80,12 +80,12 @@ gnn-interop = [
 [dependency-groups]
 dev = [
     "hatchling==1.33.0",
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "pytest-timeout==2.4.0",
     "pytest-xdist==3.8.0",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
 ]
 
 [build-system]

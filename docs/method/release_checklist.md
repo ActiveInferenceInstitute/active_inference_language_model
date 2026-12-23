@@ -223,7 +223,9 @@ Select the frozen derivative route above for publication-only repairs.
    its result looks better. Verify the connected GUM report’s complete canonical
    execution binding separately from network receipts. A changed connected
    implementation/input binding requires its actual deterministic scoring replay,
-   not a new digest on old rows.
+   not a new digest on old rows. For a dependency change that should not alter the
+   results, `scripts/requalify_connected_gum.py --jobs 4` runs that replay and
+   records agreement beside the published report without replacing it.
 
    For this acquisition route, a version or source change after step 2 invalidates affected evidence: return
    to the relevant measurement, then regenerate aggregate/status, formal,

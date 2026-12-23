@@ -345,8 +345,8 @@ Regenerate this table from `[project].dependencies` and the `dev` group in
 | `pytest-cov` | Coverage | ==7.1.0 |
 | `pytest-timeout` | The per-test 300 s bound in `pyproject.toml` | ==2.4.0 |
 | `pytest-xdist` | Parallel test workers for the dev loop and the `quick` profile's test step; the suite default and the `full` profile stay serial | ==3.8.0 |
-| `mypy` | Typing gate over all of `src/ailm`, figures included (no package is excluded) | ==2.4.1 |
-| `ruff` | Lint and format gate | ==0.17.6 |
+| `mypy` | Typing gate over all of `src/ailm`, figures included (no package is excluded) | ==2.5.0 |
+| `ruff` | Lint and format gate | ==0.17.8 |
 
 Optional extras: `cuda12` (the CUDA JAX plugin) and `gnn-interop` (`psutil`; it
 exists only to enable the upstream GNN parser interoperability test, which skips
