@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
-import sys
 from pathlib import Path
 
 import pytest
@@ -154,7 +153,6 @@ def test_inconsistent_or_partial_replay_is_refused(retained, defect, expected):
 @pytest.mark.parametrize("jobs", [1, 3, 4, 50])
 def test_replay_partition_keeps_every_document_once(monkeypatch, jobs):
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
-    sys.modules.pop("requalify_connected_gum", None)
     from requalify_connected_gum import partition
 
     _, documents = load_frozen_population(ROOT)

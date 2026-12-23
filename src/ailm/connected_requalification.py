@@ -29,6 +29,7 @@ from ailm._publication_types import (
     JSONValue,
     exact_keys,
     hash_string,
+    json_list,
     json_map,
     json_text,
     require,
@@ -92,10 +93,8 @@ def require_agreement(published: JSONValue, replayed: JSONValue, where: str) -> 
 
 def measured_uncertainty(documents: JSONValue) -> JSONMap:
     """Recompute the registered bootstrap from the replay's own document losses."""
-    require(isinstance(documents, list), "replay documents are not a list")
-    assert isinstance(documents, list)
     gains = []
-    for value in documents:
+    for value in json_list(documents):
         row = json_map(value)
         losses = [json_map(row.get(arm)).get("letter_log_loss") for arm in _ARMS]
         require(all(type(loss) is float for loss in losses), "replay loss is not a float")
