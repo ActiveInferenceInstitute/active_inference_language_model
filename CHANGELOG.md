@@ -20,6 +20,12 @@ rationale behind each decision is in [`docs/provenance/decisions.md`](docs/prove
 
 ### Changed
 
+- Update `inferactively-pymdp` to 1.0.5, NumPy to 2.4.6, and the pinned Hatchling,
+  mypy, pytest and Ruff releases. The published measurements keep their original
+  1.0.4 record. `scripts/requalify_connected_gum.py` replays the complete GUM
+  comparison on the changed inputs and stores a separate agreement record
+  ([decision 145](docs/provenance/decisions.md)).
+
 - Pin optional GNN parser interoperability to the published
   [GNN v6.0.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0)
   at source commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. The

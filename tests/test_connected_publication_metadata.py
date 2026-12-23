@@ -18,6 +18,7 @@ from ailm._publication_inventory import (
     validate_publication_execution_binding,
 )
 from ailm._publication_types import DerivativeError
+from ailm.connected_requalification import LOSS_TOLERANCE, validate_requalification
 from ailm.figures.connected import connected_core_data
 from ailm.value_formatting import ManuscriptVariableError
 from ailm.verification.connected_provenance import canonical_execution_binding
@@ -429,9 +430,11 @@ def test_retained_original_report_reconciles_current_metadata():
     claims = json.loads((ROOT / "data/claims.json").read_bytes())["claims"]
     assert hashlib.sha256(content).hexdigest() == claims["connected_gum_report_sha256"]["value"]
     current = canonical_execution_binding(ROOT)
-    assert {name for name in current if current[name] != report["execution_binding"][name]} == {
-        "pyproject.toml"
-    }
+    changed = {name for name in current if current[name] != report["execution_binding"][name]}
+    assert "pyproject.toml" in changed
+    if changed != {"pyproject.toml"}:
+        # Beyond the URL-only package delta, only a complete replay admits the report.
+        assert validate_requalification(ROOT, content, current) <= LOSS_TOLERANCE
     values = connected_core_data(report_path=report_path)
     for attribute, suffix in [
         ("gain", "document_mean_gain"),
