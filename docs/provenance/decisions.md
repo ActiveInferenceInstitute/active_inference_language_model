@@ -161,6 +161,7 @@ Forward-looking guidance on how to *specify* a gate is a separate document:
 | [142](#142--custody-refresh-the-upstream-gnn-pin-moves-to-v503-with-a-standalone-interop-requirement-gate-2026-11-01) | CUSTODY REFRESH: the upstream GNN pin moves to v5.0.3, with a standalone interop requirement gate (2026-11-01) |
 | [143](#143--cutover-the-upstream-gnn-pin-moves-to-v510-and-the-interim-pin-reader-is-retired-2026-11-12) | CUTOVER: the upstream GNN pin moves to v5.1.0 and the interim pin reader is retired (2026-11-12) |
 | [144](#144--proposal-narrow-the-connected-gum-execution-binding-without-erasing-its-measurement-boundary-2026-11-13) | PROPOSAL: narrow the connected-GUM execution binding without erasing its measurement boundary (2026-11-13) |
+| [145](#145--requalification-dependency-updates-admit-the-published-gum-report-only-through-a-complete-replay-2026-12-23) | REQUALIFICATION: dependency updates admit the published GUM report only through a complete replay (2026-12-23) |
 
 ---
 
@@ -9755,11 +9756,12 @@ it is a new result and needs its own decision.
 platforms and library builds, not a preregistered equivalence margin. The published
 interval is 0.043 nats wide.
 
-**The replay.** All 22 documents and 102,522 scored characters per arm were scored
-on Linux x86_64. Every count and outcome matches. The largest difference in any loss
-is 3.0e-09 nats. The mean gain is 0.4420177563 nats per character
-with a 95% interval of 0.4201038528 to 0.4632567148; the published
-values are 0.4420177562 and 0.4201038528 to 0.4632567149.
+**The replay.** The run scored all claim:connected_gum_documents documents on Linux
+x86_64, claim:connected_gum_scored_characters characters per arm. Every count and
+outcome matches, and the largest difference in any loss is 3.0e-09 nats. The
+published mean gain is claim:connected_gum_document_mean_gain, with an interval of
+claim:connected_gum_document_ci_low to claim:connected_gum_document_ci_high; the
+replayed mean and both bounds differ from those by less than 2e-10.
 
 **What pymdp 1.0.5 changes.** Its learning update now masks counts on structural
 zeros, and stochastic action selection draws one key per control factor. The GUM
@@ -9778,7 +9780,7 @@ difference is larger than 1.0e-06, and every recorder's own gate still passed. T
 | `learning_restored_max_abs_delta` | 0 | 6.0e-08 | 0 |
 | `learning_mismatched_max_abs_delta` | 0.15343913 | 0.15343919 | 0.15343913 |
 | `g2p_learn_A_gold_max_abs_delta` | 0 | 1.8e-07 | not run |
-| `online_ppl_online_post` | 10.502499 | 10.502500 | not run |
+| `online_ppl_online_post` | claim:online_ppl_online_post | 10.502500 | not run |
 | `generation_policy_posterior_pymdp_max_abs_dev` | 1.16e-07 | 1.21e-07 | 1.21e-07 |
 | `stage3_path_identity_max_abs_err` | 1.12e-06 | 1.17e-06 | not run |
 | `stage4_pymdp_posterior_max_abs_dev` | 1.25e-07 | 1.28e-07 | 1.28e-07 |
