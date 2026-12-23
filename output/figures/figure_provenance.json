@@ -1,7 +1,7 @@
 {
   "schema": "ailm-figure-provenance-v3",
   "environment": {
-    "python": "3.12.15",
+    "python": "3.12.16",
     "jax": "0.4.38",
     "jaxlib": "0.4.38",
     "jax_backend": "cpu",
@@ -14,7 +14,7 @@
   },
   "manuscript_variables": {
     "path": "output/data/manuscript_variables.json",
-    "sha256": "0c87129984eeebb0722929d4231758b5a4e4d444c79e460c040e1a5c6e5562ba"
+    "sha256": "e85f3dc6d1dfb2861dcf4b4d1d714020ce3dca25b41f218ad3b53e51260eb480"
   },
   "shared_sources": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "path": "src/ailm/viz_config.py",
-      "sha256": "198fd4d93c38e27e0be653accc8591e4d144b39b3271ce2dd0613f8576d5f39d"
+      "sha256": "c7eda90cd0b7dc0e4b5b9a550ea59ba3fd92e4d09823f6c7ca52013ece7b386f"
     }
   ],
   "code_dependencies": [
@@ -301,7 +301,7 @@
     },
     {
       "path": "src/ailm/figures/connected.py",
-      "sha256": "f6678913c9ac61cde02c61b23b798f4aa288db92b65a3fad976cf07ceade65fc"
+      "sha256": "9f427902b53714357e761c903831042e7c25932c69d40f4974b5f0a498957434"
     },
     {
       "path": "src/ailm/figures/dashboard_observation.py",
@@ -637,7 +637,7 @@
     },
     {
       "path": "src/ailm/viz_config.py",
-      "sha256": "198fd4d93c38e27e0be653accc8591e4d144b39b3271ce2dd0613f8576d5f39d"
+      "sha256": "c7eda90cd0b7dc0e4b5b9a550ea59ba3fd92e4d09823f6c7ca52013ece7b386f"
     }
   ],
   "computation_inputs": [
@@ -1079,7 +1079,7 @@
       "module": "connected",
       "source": {
         "path": "src/ailm/figures/connected.py",
-        "sha256": "f6678913c9ac61cde02c61b23b798f4aa288db92b65a3fad976cf07ceade65fc"
+        "sha256": "9f427902b53714357e761c903831042e7c25932c69d40f4974b5f0a498957434"
       },
       "outputs": [
         {

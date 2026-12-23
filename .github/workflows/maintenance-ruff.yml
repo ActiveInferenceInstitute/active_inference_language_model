@@ -1,0 +1,37 @@
+name: Maintenance Ruff
+
+on:
+  pull_request:
+    paths:
+      - ".github/dependabot.yml"
+      - "ci/ruff/**"
+      - ".github/workflows/maintenance-ruff.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ci/ruff/**"
+      - ".github/workflows/maintenance-ruff.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ruff:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.0"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: ci/ruff/uv.lock
+      - name: Sync the isolated Ruff lock
+        run: uv sync --locked --project ci/ruff --python 3.12
+      - name: Check source lint and formatting with maintenance Ruff
+        run: |
+          ci/ruff/.venv/bin/ruff check --no-cache src scripts tests
+          ci/ruff/.venv/bin/ruff format --check --no-cache src scripts tests

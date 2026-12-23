@@ -43,7 +43,7 @@ command with `.venv/bin/python` — never `uv run` in this sidecar (see
 | `generate_cover.py` | Generate the AILM cover from model structure and gate verdicts; `--check` rejects missing or stale bytes without writing | `ailm.figures.architecture`, `ailm.viz_config`, `_artifact_io` | `.venv/bin/python scripts/generate_cover.py [--check]` |
 | `generate_czech_case_counts.py` | Generate the vendored Czech case artifact from UD Czech-PDTC (decision 77) | `ailm.corpus.ud_czech`, `ailm.levels.case_czech` | `.venv/bin/python scripts/generate_czech_case_counts.py` |
 | `generate_extlex_stage_stats.py` | Stage and characterize the external WikiPron lexicon candidate (extlex lane) | `ailm.corpus.cmudict` | `.venv/bin/python scripts/generate_extlex_stage_stats.py` |
-| `generate_figure_registry.py` | Publish `output/figures/figure_registry.json` via the template's own builder; `--check` verifies without writing | `infrastructure.documentation` (template root resolved first; sanctioned boundary — see `docs/development/code-architecture.md`) | `.venv/bin/python scripts/generate_figure_registry.py` |
+| `generate_figure_registry.py` | Publish `output/figures/figure_registry.json` via the template's own builder. `--check` validates a dry run. `--check-published` also compares the file on disk | `infrastructure.documentation` (template root resolved first; sanctioned boundary — see `docs/development/code-architecture.md`) | `.venv/bin/python scripts/generate_figure_registry.py` |
 | `generate_figures.py` | Generate every AILM manuscript figure and the v3 provenance receipt | `ailm.figures.*` (discovered `generate_*` modules) | `MPLBACKEND=Agg .venv/bin/python scripts/generate_figures.py` |
 | `generate_fitted_probe_data.py` | Generate the fitted-probe fitting datasets (letter, phoneme, G2P) and their verifiable receipt; deterministic data preparation only | `ailm.benchmarks.fitted`, `ailm.benchmarks.constants`, `ailm.corpus.brown` (the letter dataset consumes the nltk-brown letter path through `fitted.data.letter_stream_from_raw`) | `.venv/bin/python scripts/generate_fitted_probe_data.py` |
 | `generate_heldout_stream.py` | Vendor the complete held-out alphabetic Brown stream | `ailm.corpus.brown` | `.venv/bin/python scripts/generate_heldout_stream.py` |
@@ -191,10 +191,10 @@ MPLBACKEND=Agg .venv/bin/python scripts/generate_cover.py --check
 # Optional retention inventory, without deleting any generation.
 .venv/bin/python scripts/z_render_docs.py --prune-retired --dry-run
 
-# 9. Derive the tracked figure registry from the figure receipt; --check builds and
-#    validates it without writing output/figures/figure_registry.json.
+# 9. Write the registry, then compare the file the renderer will read with
+#    a fresh rebuild. For a dry run before writing, use --check alone.
 .venv/bin/python scripts/generate_figure_registry.py
-.venv/bin/python scripts/generate_figure_registry.py --check
+.venv/bin/python scripts/generate_figure_registry.py --check-published
 
 # 10. Render from the TEMPLATE checkout, repair and check HTML here, then validate.
 (cd "$AILM_TEMPLATE_ROOT" && uv run --locked python scripts/pipeline/stage_03_render.py --project working/active_inference_language_model)

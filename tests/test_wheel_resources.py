@@ -31,6 +31,7 @@ from ailm.resources import (
     resolve_vendored_artifact,
 )
 from scripts.verify_release import DISTRIBUTION_MARKER
+from tests.test_distribution_requirements import assert_declared_requirements
 
 # Building and installing wheels in subprocesses is a contract gate, not a quick
 # check: the quick budget must not be set by wheel builds. The contract profile
@@ -503,7 +504,9 @@ def test_installed_wheel_embeds_exact_artifacts_and_default_loaders_work(
         metadata_members = [name for name in members if name.endswith(".dist-info/METADATA")]
         assert len(metadata_members) == 1, metadata_members
         metadata_member = metadata_members[0]
-        metadata = BytesParser().parsebytes(archive.read(metadata_member))
+        wheel_metadata = archive.read(metadata_member)
+        metadata = BytesParser().parsebytes(wheel_metadata)
+        assert_declared_requirements(source_metadata, metadata.get_all("Requires-Dist", []))
         assert metadata["Version"] == source_metadata["version"]
         assert (
             metadata["License-Expression"] == source_metadata["license"] == "LicenseRef-AILM-Mixed"
@@ -526,6 +529,10 @@ def test_installed_wheel_embeds_exact_artifacts_and_default_loaders_work(
             "source distribution contains files outside its public allowlist: "
             f"{sorted(_unexpected_sdist_members(names))}"
         )
+        [pkg_info] = [member for member in archive_members if member.name.endswith("/PKG-INFO")]
+        with archive.extractfile(pkg_info) as stream:
+            sdist_metadata = BytesParser().parse(stream)
+        assert_declared_requirements(source_metadata, sdist_metadata.get_all("Requires-Dist", []))
 
     rebuilt_from_sdist = subprocess.run(
         [
@@ -606,6 +613,7 @@ def test_installed_wheel_embeds_exact_artifacts_and_default_loaders_work(
     )
     assert queried_site_packages.returncode == 0, queried_site_packages.stderr
     installed_site_packages = Path(queried_site_packages.stdout.strip()).resolve()
+    assert (installed_site_packages / metadata_member).read_bytes() == wheel_metadata
 
     expected_digests = {
         name: hashlib.sha256((PROJECT_ROOT / "vendor" / name).read_bytes()).hexdigest()

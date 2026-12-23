@@ -452,10 +452,20 @@ def test_profiles_have_distinct_bounded_acceptance_surfaces(tmp_path, monkeypatc
     # The provenance arm is the one published-tree currency test (issue #12),
     # through the controlled interpreter, with skips refused: a skipped currency
     # check would be a green row that checked nothing.
-    assert [step["name"] for step in provenance] == [*environment_prefix, "tests-provenance"]
+    assert [step["name"] for step in provenance] == [
+        *environment_prefix,
+        "provenance-typography",
+        "tests-provenance",
+    ]
+    preparation = provenance[-2]
+    assert preparation["depends_on"] == ["environment-compatibility"]
+    assert preparation["argv"][-2:] == [
+        "scripts/z_generate_manuscript_variables.py",
+        "--prepare-provenance-typography",
+    ]
     provenance_step = provenance[-1]
     assert provenance_step["forbid_skips"] is True
-    assert provenance_step["depends_on"] == ["environment-compatibility"]
+    assert provenance_step["depends_on"] == ["provenance-typography"]
     assert provenance_step["argv"][-4:] == [
         "pytest",
         "tests/test_manuscript_tokens.py::test_real_resolved_tree_is_exactly_current",

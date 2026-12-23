@@ -577,18 +577,71 @@ def _publish_staged_variable_map(staged: Path, target: Path) -> None:
     _fsync_directory(target.parent)
 
 
+def _prepare_provenance_typography(project_root: Path) -> None:
+    """Materialize the ignored style on a fresh checkout without refreshing evidence."""
+    from ailm._publication_inventory import regular_bytes
+    from ailm.manuscript_contract import (
+        ARTICLE_TYPOGRAPHY_NAME,
+        article_typography_bytes,
+        article_typography_required,
+    )
+
+    if not article_typography_required(project_root):
+        return
+    output = project_root / "output"
+    resolved = output / "manuscript"
+    if not resolved.is_dir() or output.is_symlink() or resolved.is_symlink():
+        raise ManuscriptPublicationError("published manuscript directory is missing or aliased")
+    variables_path = output / "data" / "manuscript_variables.json"
+    if variables_path.is_symlink() or variables_path.parent.is_symlink():
+        raise ManuscriptPublicationError("published variable map is aliased")
+    expected = article_typography_bytes(project_root, _load_canonical_variable_map(variables_path))
+    target = resolved / ARTICLE_TYPOGRAPHY_NAME
+    if not target.exists() and not target.is_symlink():
+        # Publish atomically without replacing a file supplied by another writer.
+        with tempfile.TemporaryDirectory(dir=output, prefix=".provenance-style-") as directory:
+            staged = Path(directory) / ARTICLE_TYPOGRAPHY_NAME
+            with staged.open("xb") as handle:
+                handle.write(expected)
+                handle.flush()
+                os.fsync(handle.fileno())
+            try:
+                os.link(staged, target)
+            except FileExistsError:
+                pass
+            _fsync_directory(resolved)
+    if regular_bytes(target) != expected:
+        raise ManuscriptPublicationError(
+            f"existing {ARTICLE_TYPOGRAPHY_NAME} differs from canonical bytes"
+        )
+
+
 def main() -> int:
     """CLI entry point."""
     parser = argparse.ArgumentParser(
         description="Generate manuscript variables for active_inference_language_model"
     )
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
         "--print-only",
         action="store_true",
         help="Write output/data/manuscript_variables.json but skip tree injection "
         "(useful for inspecting tokens without a full render).",
     )
+    modes.add_argument(
+        "--prepare-provenance-typography",
+        action="store_true",
+        help="Materialize only the ignored typography auxiliary for a fresh provenance check.",
+    )
     args = parser.parse_args()
+
+    if args.prepare_provenance_typography:
+        try:
+            _prepare_provenance_typography(_PROJECT_ROOT)
+        except (OSError, RuntimeError, ValueError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        return 0
 
     try:
         _ensure_source_date_epoch()

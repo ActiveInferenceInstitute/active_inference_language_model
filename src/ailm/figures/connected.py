@@ -36,6 +36,16 @@ from ailm.verification.connected_provenance import (
 )
 from ailm.viz_config import FONTS, PALETTE, apply_style
 
+# Only the recorded public editions retain their original artwork. These
+# identities select wording after validation. They cannot admit a report.
+_HISTORICAL_REPORTS = frozenset(
+    {
+        # v1.0.0 and the later publication-metadata bridge (270e8af).
+        "045d953dd1d46227e1d4e3d484479c50c947f485514b820f3f82a24cd90c5255",
+        "ce31e58b324d5b5af1b1f6edc02ecd800bff42f22515e2779ac5a58ceaf9dacb",
+    }
+)
+
 
 @dataclass(frozen=True)
 class ConnectedFigureData:
@@ -54,6 +64,7 @@ class ConnectedFigureData:
     confidence: float
     outcome: str
     word_loss: str
+    historical_artwork: bool
 
 
 def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -93,9 +104,8 @@ def connected_core_data(
     variables = _StrictVariableMap()
     _produce_connected_gum(variables, readers)
     report_bytes = (report_path or root / "output/reports/connected_gum.json").read_bytes()
-    readers.require_exact_claim(
-        "connected_gum_report_sha256", hashlib.sha256(report_bytes).hexdigest()
-    )
+    report_digest = hashlib.sha256(report_bytes).hexdigest()
+    readers.require_exact_claim("connected_gum_report_sha256", report_digest)
     report = _object(report_bytes)
     try:
         if report["schema"] != "ailm-connected-gum-report-v1":
@@ -204,6 +214,7 @@ def connected_core_data(
         readers.num("connected_gum_bootstrap_confidence_pct"),
         str(variables["CONNECTED_GUM_OUTCOME_TEXT"]),
         "infinite (OOV retained)" if totals["oov_tokens"] else "finite",
+        historical_artwork=report_digest in _HISTORICAL_REPORTS,
     )
 
 
@@ -223,6 +234,7 @@ def _arrow(
     *,
     name: str,
     shared: bool = False,
+    color: str = PALETTE["MUTED"],
 ) -> None:
     arrow = FancyArrowPatch(
         start,
@@ -231,7 +243,7 @@ def _arrow(
         mutation_scale=12,
         linewidth=1.5,
         linestyle="--" if shared else "-",
-        color=PALETTE["MUTED"] if shared else PALETTE["MODEL"],
+        color=color,
     )
     arrow.set_gid(name)
     ax.add_patch(arrow)
@@ -247,6 +259,9 @@ def generate_connected_core_figure(
 def _draw_connected_core(data: ConnectedFigureData) -> Figure:
     """Lay out already validated values; public generation authenticates them first."""
     apply_style()
+    historical = data.historical_artwork
+    channel_color = PALETTE["MODEL"] if historical else PALETTE["INK"]
+    estimate_color = PALETTE["MODEL"] if historical else PALETTE["PAIRED_ESTIMATE"]
     fig = plt.figure(figsize=(6.4, 7.0), FigureClass=ExportFigure, export_dpi=400)
     diagram = fig.add_axes((0.055, 0.51, 0.89, 0.44))
     diagram.set(xlim=(0, 1), ylim=(0, 1))
@@ -278,7 +293,7 @@ def _draw_connected_core(data: ConnectedFigureData) -> Figure:
                 0.08,
                 boxstyle="round,pad=0.005",
                 facecolor=PALETTE["PANEL"],
-                edgecolor=PALETTE["OUTLINE"],
+                edgecolor=PALETTE["OUTLINE"] if historical else PALETTE["INK"],
             )
         )
         diagram.text(x, y, labels[name], ha="center", va="center", fontsize=FONTS["annotation"])
@@ -294,7 +309,7 @@ def _draw_connected_core(data: ConnectedFigureData) -> Figure:
         else:
             start, end = (sx + 0.04, sy + 0.045), (tx + 0.04, ty - 0.045)
             label_x, label_y, align = sx + 0.075, (sy + ty) / 2, "left"
-        _arrow(diagram, start, end, name="channel:" + channel.value)
+        _arrow(diagram, start, end, name="channel:" + channel.value, color=channel_color)
         diagram.text(
             label_x,
             label_y,
@@ -302,7 +317,7 @@ def _draw_connected_core(data: ConnectedFigureData) -> Figure:
             ha=align,
             va="center",
             fontsize=FONTS["cell"],
-            color=PALETTE["MODEL"],
+            color=channel_color,
             bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5},
         )
     diagram.text(
@@ -327,7 +342,9 @@ def _draw_connected_core(data: ConnectedFigureData) -> Figure:
     fig.text(
         0.055,
         0.445,
-        "Solid: named channels disabled together in the comparator.\nDashed: UPOS encoder retained in both arms; outputs can differ.",
+        "Solid: named channels disabled together in the comparator.\nDashed: UPOS encoder retained in both arms; outputs can differ."
+        if historical
+        else "The comparator disables all solid arrows together.\nDashed paths are retained in both arms. Their outputs can differ.",
         fontsize=FONTS["footnote"],
         linespacing=1.5,
     )
@@ -354,9 +371,9 @@ def _draw_connected_core(data: ConnectedFigureData) -> Figure:
         edgecolors=PALETTE["MUTED"],
         label="document pairs",
     )
-    effect.hlines(0.30, data.low, data.high, color=PALETTE["MODEL"], linewidth=2)
-    effect.plot([data.low, data.high], [0.30, 0.30], "|", color=PALETTE["MODEL"], markersize=10)
-    effect.plot(data.gain, 0.30, "D", color=PALETTE["MODEL"], markersize=7)
+    effect.hlines(0.30, data.low, data.high, color=estimate_color, linewidth=2)
+    effect.plot([data.low, data.high], [0.30, 0.30], "|", color=estimate_color, markersize=10)
+    effect.plot(data.gain, 0.30, "D", color=estimate_color, markersize=7)
     values = (0.0, data.low, data.high, *data.document_gains)
     span = max(values) - min(values)
     margin = max(span * 0.12, 0.025)
@@ -385,7 +402,9 @@ def _draw_connected_core(data: ConnectedFigureData) -> Figure:
     fig.text(
         0.055,
         0.007,
-        "Local prospective comparison; no global joint posterior.\nAggregate ablation, not individual channel effect attribution.",
+        "Local prospective comparison; no global joint posterior.\nAggregate ablation, not individual channel effect attribution."
+        if historical
+        else "Replay on previously scored GUM documents.\nJoint channel ablation · no global joint posterior.",
         fontsize=FONTS["footnote"],
         color=PALETTE["MUTED"],
     )
