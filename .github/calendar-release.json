@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/active_inference_language_model",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "pyproject.toml",
+    "CHANGELOG.md",
+    "scripts/verify_release.py"
+  ],
+  "rationale": "The calendar label identifies the source alongside the semantic package policy and frozen model evaluations."
+}

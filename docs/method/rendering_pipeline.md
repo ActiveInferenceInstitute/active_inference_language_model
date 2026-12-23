@@ -207,13 +207,11 @@ If none resolves, the script **refuses to continue** and exits `1`. It does not 
 back to writing an un-injected manuscript, because a manuscript full of unresolved
 `{{TOKEN}}` markers reads as fabricated results. The error message says so.
 
-Two related facts about how the renderer invokes it:
-
-- It runs the script with **the project's own `.venv`** (`resolve_test_python`), not
-  the template's interpreter. The sidecar's pinned pymdp and numpy are what compute
-  the tokens.
-- The subprocess has a timeout. If token generation becomes slow enough to trip it,
-  the render fails rather than proceeding with a stale map.
+Stage 03 normally launches the project hydrator before assembly. The
+template checks the interpreter before it starts that subprocess. A
+message such as `Analysis admission refused` with a minimum Python version
+means the launcher stopped before any manuscript code ran. The subprocess
+also has a timeout.
 
 ## A missing claim fails the render — by design
 
@@ -237,24 +235,25 @@ Nothing is rendered from a partially-known ledger. The failure names the missing
 labels and tells you to record them from the run that produced the value rather
 than hand-writing the number into prose.
 
-The corollary matters just as much: **do not reach for
-`--skip-manuscript-hydration` to get past a hydration failure.** That flag exists
-for fast title-page and metadata re-renders when the token map is already correct.
-Using it to route around a `MissingClaimError` renders whatever `output/manuscript/`
-happens to hold, which may be a stale map from an earlier ledger — a silently wrong
-PDF instead of a loud failure.
+Stop if AILM reports a missing claim, an unresolved token or a failed
+source check. A previously generated manuscript cannot establish that
+the current ledger and authored sections agree.
 
-There is one sanctioned use, and the distinction is the whole point. Stage 03
-re-runs hydration defensively under a fixed subprocess timeout, and on a loaded
-machine that timeout can expire while hydration is still working correctly: the
-symptom is `Manuscript variable hydration failed to execute: ... timed out`, with
-no missing label named. If you have just run `scripts/z_generate_manuscript_variables.py`
-yourself and it exited zero, the token map on disk is the current one and the flag
-renders exactly what you generated. The failing case and the sanctioned case are
-told apart by what the error says, never by how inconvenient the failure is: a
-named missing claim means stop and record it; a timeout after a clean local
-hydration means re-run the stage with the flag, or wait for the machine to quiet
-down and run it without.
+### When the template cannot launch the project interpreter
+
+For a trusted-local preview, follow the [manuscript rendering
+instructions](../manuscript/README.md#rendering) if Stage 03 requires a
+newer Python or its hydration subprocess times out. Run the
+hydrator from the AILM root with the locked `.venv/bin/python` and the
+selected template. It must finish successfully and verify the resolved
+files against the authored sections. Verify the figures against those
+same inputs. Repeat these checks if the inputs change.
+
+Only then may the renderer consume that tree with
+`--skip-manuscript-hydration`. This flag skips the template's repeat
+invocation. Keep the HTML reference checks and Stage 04 validation below.
+For release acceptance, use the unmodified `full` profile and the
+[release checklist](release_checklist.md).
 
 ## Step 4 — render
 

@@ -27,10 +27,10 @@
         },
         "docs": {
           "exists": true,
-          "file_count": 73,
+          "file_count": 82,
           "largest_file": "decisions.md",
-          "largest_file_path": "docs/docs/decisions.md",
-          "size_mb": "2.62"
+          "largest_file_path": "docs/docs/provenance/decisions.md",
+          "size_mb": "2.63"
         },
         "docx": {
           "exists": false,
@@ -68,10 +68,10 @@
         },
         "pdf": {
           "exists": true,
-          "file_count": 1,
+          "file_count": 20,
           "largest_file": "active_inference_language_model_combined.pdf",
           "largest_file_path": "pdf/active_inference_language_model_combined.pdf",
-          "size_mb": "12.07"
+          "size_mb": "14.92"
         },
         "reports": {
           "exists": true,
@@ -90,25 +90,25 @@
           "file_count": 16,
           "largest_file": "03_methods_slides.pdf",
           "largest_file_path": "slides/03_methods_slides.pdf",
-          "size_mb": "12.87"
+          "size_mb": "12.91"
         },
         "web": {
           "exists": true,
-          "file_count": 2,
-          "largest_file": "index.html",
-          "largest_file_path": "web/index.html",
-          "size_mb": "1.81"
+          "file_count": 23,
+          "largest_file": "source-web-fonts.js",
+          "largest_file_path": "web/ailm-supporting-docs/assets/source-web-fonts.js",
+          "size_mb": "6.55"
         }
       },
       "file_counts": {
         "data": 1,
-        "docs": 73,
+        "docs": 82,
         "figures": 41,
         "manuscript": 19,
-        "pdf": 1,
+        "pdf": 20,
         "reports": 4,
         "slides": 16,
-        "web": 2
+        "web": 23
       },
       "inventory_mode": "stable-local-output-v1",
       "issues_by_severity": {
@@ -122,7 +122,7 @@
           "combined_pdf": {
             "exists": true,
             "readable": true,
-            "size_mb": 12.07
+            "size_mb": 12.06
           },
           "data": {
             "exists": true,
@@ -134,11 +134,11 @@
           },
           "docs": {
             "exists": true,
-            "files": 73,
+            "files": 82,
             "optional": false,
             "readable": true,
             "required": true,
-            "size_mb": 2.62
+            "size_mb": 2.63
           },
           "docx": {
             "exists": false,
@@ -186,11 +186,11 @@
           },
           "pdf": {
             "exists": true,
-            "files": 1,
+            "files": 20,
             "optional": false,
             "readable": true,
             "required": true,
-            "size_mb": 12.07
+            "size_mb": 14.92
           },
           "reports": {
             "exists": true,
@@ -213,15 +213,15 @@
             "optional": false,
             "readable": true,
             "required": true,
-            "size_mb": 12.87
+            "size_mb": 12.91
           },
           "web": {
             "exists": true,
-            "files": 2,
+            "files": 23,
             "optional": false,
             "readable": true,
             "required": true,
-            "size_mb": 1.81
+            "size_mb": 6.55
           }
         },
         "inventory_mode": "stable-local-output-v1",
@@ -231,7 +231,7 @@
         "valid": true,
         "warnings": []
       },
-      "total_size_mb": 40.89228439331055
+      "total_size_mb": 48.53523254394531
     },
     "figures": {
       "files": 41,
@@ -239,8 +239,8 @@
     },
     "inventory_mode": "stable-local-output-v1",
     "pdf": {
-      "files": 1,
-      "size_mb": 12.068639755249023
+      "files": 20,
+      "size_mb": 14.924468040466309
     },
     "stable_inventory": {
       "categories": {
@@ -249,8 +249,8 @@
           "size_bytes": 568265
         },
         "docs": {
-          "files": 73,
-          "size_bytes": 2752165
+          "files": 82,
+          "size_bytes": 2756928
         },
         "figures": {
           "files": 41,
@@ -258,11 +258,11 @@
         },
         "manuscript": {
           "files": 19,
-          "size_bytes": 858682
+          "size_bytes": 858717
         },
         "pdf": {
-          "files": 1,
-          "size_bytes": 12654886
+          "files": 20,
+          "size_bytes": 15649439
         },
         "reports": {
           "files": 4,
@@ -270,16 +270,16 @@
         },
         "slides": {
           "files": 16,
-          "size_bytes": 13496365
+          "size_bytes": 13533031
         },
         "web": {
-          "files": 2,
-          "size_bytes": 1893694
+          "files": 23,
+          "size_bytes": 6871889
         }
       },
       "mode": "stable-local-output-v1",
-      "total_files": 157,
-      "total_size_bytes": 42878668
+      "total_files": 206,
+      "total_size_bytes": 50892880
     }
   },
   "recommendations": [],
@@ -290,21 +290,21 @@
     "passed": 9,
     "total_checks": 9
   },
-  "timestamp": "2026-11-17T20:09:00Z",
+  "timestamp": "2026-12-21T09:55:32Z",
   "validated_inputs": {
     "artifact_manifest": {
       "path": "output/reports/artifact_manifest.json",
-      "sha256": "a1b8a28c371e3e42cd70cf559ded91be3c2ca26b1a9c63a4debad3b0b18e3c25",
-      "size_bytes": 51177
+      "sha256": "3f28926f4acc065118b4fb555b4dd2af87b3bfc57d48dd05cbd3c80216c33ee2",
+      "size_bytes": 68205
     },
     "combined_manuscript": {
       "path": "output/web/_combined_manuscript.md",
-      "sha256": "4727cebf3df9edab9849c91eb2cb1d9643c2fd9bccc6b8af6ea27e421eb3e72e",
+      "sha256": "736cd579b8e2ee5b2ea84469d916e3cf229b9b3ca5bfed63ef004c4fb0e1f951",
       "size_bytes": 796051
     },
     "composition_manifest": {
       "path": "output/reports/manuscript_composition.json",
-      "sha256": "d348deb54d16d10e2deca8b9baaab50efbe3fc694d75e2c4bcb6acd17c454a4a",
+      "sha256": "be64cbde504c560dca65a5f166fbcc245ce605dc65afe4122fa58c390c978958",
       "size_bytes": 3791
     },
     "consumed_manuscript": [
@@ -352,7 +352,7 @@
       },
       {
         "rendered_path": "output/manuscript/07_reproducibility.md",
-        "rendered_sha256": "5a9c1c0cc96b4fb52e0936b36058e99bffe9006a7d64669b99b1c43594677a31",
+        "rendered_sha256": "87acdc5c9d9c443dfb1968bd37fc89048a6d3459b04647bf859d1bb5baf9bca0",
         "source_path": "docs/manuscript/07_reproducibility.md",
         "source_sha256": "6b0d785820f0664b77d723362d1ab43fbf452b0c9fbb23b0a304868453b27aa2"
       },
@@ -407,20 +407,20 @@
     ],
     "fingerprints": {
       "config": {
-        "file_count": 23,
-        "sha256": "df97cf3f663f21f9334fc563a1a8dcc68bf33552c42f3a83d9e7fb1706a6e349"
+        "file_count": 46,
+        "sha256": "f9526333e23bd69207c59cddf06d4455cdba8bf777ba309886d09825b619e976"
       },
       "output": {
-        "file_count": 157,
-        "sha256": "40595338cd6dc1f6eb3109bfc78b28fba2100c2012417948d0f090dc435046ac"
+        "file_count": 206,
+        "sha256": "0fa769fffcc7573a8d758f7505991839e006964bf6a5b1e4dbb5aa9c137f2dad"
       },
       "source": {
-        "file_count": 376,
-        "sha256": "d97d2a5dccb23a64b0bb50ebef652fff055038eb7f9fcd0f99af741ecc8bc424"
+        "file_count": 1439,
+        "sha256": "2f8561c0fff06130e5b6d1127df98e2569a91fb1050b4b5c78c16c6703bb9199"
       },
       "stage": {
-        "file_count": 1640,
-        "sha256": "fa351c1637738459e3c62b563545dfaad3906bb7801dad4bc6139f48a45b7699"
+        "file_count": 1677,
+        "sha256": "ae1883a254535865a245fd454514f304fdb7b23ff006bf07face93fe0beb23e7"
       }
     },
     "project": "working/active_inference_language_model",

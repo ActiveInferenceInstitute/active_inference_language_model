@@ -26,7 +26,7 @@ no local run reproduced is not evidence.
 | `measurement gate` | `measurement` | `measurement` | The `measurement_gate` files, serially, under their own watchdog |
 | `contract gate` | `contract` | `contract` | The `contract_gate` files (wheel builds, real-socket retries), serially |
 | `gnn conformance (pinned)` | `gnn-interop` | `gnn` | The pinned upstream GNN release and `tests/test_gnn_conformance.py` under `AILM_REQUIRE_GNN_INTEROP=1` |
-| `published output current` | `provenance` | `provenance` | `test_real_resolved_tree_is_exactly_current` alone, on pushes to `main` only, from a full-depth checkout |
+| `published output current` | `provenance` | `provenance` | Prepare the ignored typography auxiliary and run `test_real_resolved_tree_is_exactly_current` on pushes to `main` from a full-depth checkout |
 
 The `provenance` row exists because the committed output went stale without any
 row noticing (issue #12): the test that catches it is `template_context`, which
@@ -39,6 +39,15 @@ output", and stays red until that output-only commit lands. Merge the refresh as
 its own pull request, after every source change it covers, so a squash cannot
 fold a source path into it and move the epoch again.
 
+A fresh checkout lacks the ignored article typography file. The provenance
+arm generates only that file from the committed variables and authored rendering
+configuration. It refuses different existing bytes and checks the tracked
+manuscript and variable map as published. It also relocates the indexed
+PDF, web reader, protocol companions and figures to an empty directory, then
+checks the delivered HTML links, fragments and shared assets there. Stage all
+new reader files with the generated refresh before running this check. Files
+that exist only in a local render cannot satisfy a checkout link.
+
 Each arm runs in exactly one job, and no job repeats another's command: format,
 lint and typing are the `lint` and `types` rows only, the documentation tests are
 the `docs` row only, and the `quick`, `measurement` and `contract` profiles carry
@@ -49,6 +58,27 @@ the pinned uv and Python, the pinned uv on the release verifier's search path, t
 optional Homebrew tools an arm shells out to, and the locked sync. Only the `quick`
 row installs Pandoc and ripgrep, because only its test selection runs the
 destination proofs and the formal vacuity control that need them.
+
+### Dependency changes
+
+Before testing a grouped upgrade, run
+`.venv/bin/python -m pytest tests/test_distribution_requirements.py`. The
+`quick` profile includes this check. It compares the locked Hatchling version
+with both development declarations, the isolated build requirement and the
+constraints in `pyproject.toml` and `release-uv.toml`. A build that reuses an
+installed backend can otherwise miss an incompatible release constraint.
+
+The same check follows the locked CPU paths through Requests, Matplotlib and
+Chex, including the Python condition on setuptools. It also reads the wheel
+names and versions in the separate Linux CPU profiles. Run the
+[portability diagnostic](../guides/troubleshooting.md#the-project-lock-cannot-install-jaxlib-on-python-314-or-315)
+on each target interpreter to test those wheels.
+
+The `contract` profile compares the wheel and source distribution requirements
+with the project declarations and reads the metadata back after installation.
+An ordinary installer may select other compatible versions. For the released
+wheel, follow the
+[maintained installation procedure](../guides/quickstart.md#install-the-published-wheel-with-maintained-dependencies).
 
 ## Pinned actions
 

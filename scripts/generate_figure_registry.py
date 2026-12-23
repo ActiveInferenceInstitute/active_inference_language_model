@@ -53,7 +53,8 @@ Repeated labels or filenames are rejected before either can overwrite a caption.
 Usage
 -----
     .venv/bin/python scripts/generate_figure_registry.py
-    .venv/bin/python scripts/generate_figure_registry.py --check   # verify only
+    .venv/bin/python scripts/generate_figure_registry.py --check  # validate the rebuild only
+    .venv/bin/python scripts/generate_figure_registry.py --check-published  # also compare on disk
 """
 
 from __future__ import annotations
