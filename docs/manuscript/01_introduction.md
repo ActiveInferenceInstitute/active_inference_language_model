@@ -245,7 +245,8 @@ them.
 **A connected conditional runtime, evaluated separately from its component history.**
 The current runtime builds its agents from GNN specifications and registered
 artifacts, schedules inter-level messages, and compares the complete named-channel
-configuration with disabling those channels on a locally frozen GUM population
+configuration with disabling those channels on the same GUM documents used
+in the original evaluation
 ([@sec:connected_gum]). Both arms retain the same observation encoder. The
 comparison reports normalized-character predictive loss and full vocabulary
 coverage; its closed-vocabulary whole-word loss remains explicit even when

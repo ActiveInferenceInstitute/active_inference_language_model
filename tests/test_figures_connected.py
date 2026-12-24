@@ -235,3 +235,39 @@ def test_inconsistent_evidence_refuses_before_rendering(tmp_path, defect):
     with pytest.raises((ManuscriptVariableError, FileNotFoundError)):
         generate_connected_core_figure(*paths)
     assert plt.get_fignums() == before
+
+
+def test_forecast_context_distinguishes_the_original_runtime_from_a_replay():
+    from ailm.figures.connected import _forecast_context
+
+    archive = json.loads((ROOT / "data/publication_derivative.json").read_bytes())
+    original = archive["original_inventory"]["src/ailm/levels/connected.py"]["sha256"]
+    assert "Original forecasting rule" in _forecast_context(original)
+    changed = hashlib.sha256(b"changed runtime").hexdigest()
+    assert "previously scored" in _forecast_context(changed)
+
+
+def test_connected_plot_labels_the_replay_without_a_prospective_claim():
+    figure = generate_connected_core_figure()
+    try:
+        labels = "\n".join(text.get_text() for text in figure.texts)
+        assert "Replay on previously scored GUM documents" in labels
+        assert "prospective" not in labels.lower()
+        assert "no global joint posterior" in labels.lower()
+        assert "outputs can differ" in labels
+    finally:
+        plt.close(figure)
+
+
+def test_paired_estimate_is_distinct_on_a_neutral_diagram():
+    figure = generate_connected_core_figure()
+    try:
+        figure.canvas.draw()
+        pixels = np.asarray(figure.canvas.buffer_rgba(), dtype=np.int16)
+        red, green, blue = (pixels[..., i] for i in range(3))
+        assert not np.any(blue > red + 5)
+        assert np.any(red > green + 40)
+        assert any(line.get_marker() == "D" for line in figure.axes[1].lines)
+        assert "Mean +" in figure.axes[1].get_yticklabels()[0].get_text()
+    finally:
+        plt.close(figure)

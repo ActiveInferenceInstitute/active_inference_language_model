@@ -19,7 +19,10 @@ not authenticate immutable serving weights. The historical component corpora are
 non-commercial restriction and the Czech artifact's CC BY-NC-SA terms, remain
 in `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 
-**Availability.** The versioned release source is
+**Availability.** This author preview includes a corrective replay on already
+observed GUM documents. The version and DOI on the title page identify the
+historical release. Its archive predates the correction. The versioned release
+source is
 [the Institute repository's release tag](https://github.com/ActiveInferenceInstitute/Active_Inference_Language_Model/tree/v1.0.0).
 The corresponding Zenodo deposition is published at
 [the release archive](https://doi.org/10.5281/zenodo.22409419), which

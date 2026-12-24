@@ -61,8 +61,8 @@ helpful result on both directional summaries that falsified its predicted harm
 ([@sec:hierarchy]). It is not evidence about an L5 output channel. These
 experiments were not executed as a connected cascade.
 The subsequent connected runtime executes explicit conditional messages and
-live next-word policy selection. Its locally frozen GUM comparison spans
-{{CONNECTED_GUM_DOCUMENTS}} previously unexamined documents after excluding
+live next-word policy selection. The corrective replay scores the same
+{{CONNECTED_GUM_DOCUMENTS}} already observed GUM documents after excluding
 {{CONNECTED_GUM_EXCLUDED_DOCUMENTS}} development documents. The mean paired
 normalized-character log-loss gain is {{CONNECTED_GUM_DOCUMENT_MEAN_GAIN}} nats
 with interval [{{CONNECTED_GUM_DOCUMENT_CI_LOW}}, {{CONNECTED_GUM_DOCUMENT_CI_HIGH}}],

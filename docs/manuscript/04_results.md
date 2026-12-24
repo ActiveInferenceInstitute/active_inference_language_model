@@ -11,13 +11,15 @@ measurement of the connected runtime.
 [@fig:connected_core] separates the implemented causal schedule from this paired
 comparison; its arrows do not attribute the aggregate gain to individual channels.
 
-The connected runtime was evaluated on the previously unexamined portion of a
-frozen UD English-GUM test input [@zeldes2017gum]. The locally specified protocol excludes
-{{CONNECTED_GUM_EXCLUDED_DOCUMENTS}} documents inspected in the preceding bounded
-development run, leaving {{CONNECTED_GUM_DOCUMENTS}} paired documents. This is
-local prospective specification within the development effort, not independent
-external registration or replication. Model parameters and train-only bridges
-remain fixed; the connection strength is {{CONNECTED_GUM_STRENGTH}}. The connected arm is called `integrated` in the recorded data. Its comparator
+The original local protocol excluded {{CONNECTED_GUM_EXCLUDED_DOCUMENTS}}
+development documents from the frozen UD English-GUM input [@zeldes2017gum].
+The corrective replay scores the same {{CONNECTED_GUM_DOCUMENTS}} already
+observed documents after repairing the handling of token boundaries.
+It therefore supplies no new held-out test. The interval compares the integrated
+and channel-disabled arms under the corrected schedule. It does not estimate
+the change from the historical implementation. Model parameters and train-only bridges remain
+fixed at the original settings, including connection strength
+{{CONNECTED_GUM_STRENGTH}}. The connected arm is called `integrated` in the recorded data. Its comparator
 disables every named channel while retaining the same raw observation encoder,
 so it is a channel ablation rather than a wholly independent representation.
 
