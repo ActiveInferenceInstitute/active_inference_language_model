@@ -39,7 +39,7 @@
       },
       "document_id": "GUM_essay_fear",
       "integrated": {
-        "letter_log_loss": 1.9875191405322845,
+        "letter_log_loss": 1.8940705813440377,
         "level_events": [
           [
             "case",
@@ -115,7 +115,7 @@
       },
       "document_id": "GUM_essay_system",
       "integrated": {
-        "letter_log_loss": 1.89978061750923,
+        "letter_log_loss": 1.787067949817645,
         "level_events": [
           [
             "case",
@@ -191,7 +191,7 @@
       },
       "document_id": "GUM_fiction_falling",
       "integrated": {
-        "letter_log_loss": 2.0705421667887585,
+        "letter_log_loss": 1.976639120777641,
         "level_events": [
           [
             "case",
@@ -267,7 +267,7 @@
       },
       "document_id": "GUM_fiction_teeth",
       "integrated": {
-        "letter_log_loss": 1.9752040079161826,
+        "letter_log_loss": 1.87884515205615,
         "level_events": [
           [
             "case",
@@ -343,7 +343,7 @@
       },
       "document_id": "GUM_interview_hill",
       "integrated": {
-        "letter_log_loss": 1.8729552592126066,
+        "letter_log_loss": 1.7578876212958356,
         "level_events": [
           [
             "case",
@@ -419,7 +419,7 @@
       },
       "document_id": "GUM_interview_libertarian",
       "integrated": {
-        "letter_log_loss": 1.9394003544767229,
+        "letter_log_loss": 1.8457995956489153,
         "level_events": [
           [
             "case",
@@ -495,7 +495,7 @@
       },
       "document_id": "GUM_letter_attorney",
       "integrated": {
-        "letter_log_loss": 1.8720061520671274,
+        "letter_log_loss": 1.7742483193821645,
         "level_events": [
           [
             "case",
@@ -571,7 +571,7 @@
       },
       "document_id": "GUM_letter_mandela",
       "integrated": {
-        "letter_log_loss": 1.8063739499075715,
+        "letter_log_loss": 1.7053305225665498,
         "level_events": [
           [
             "case",
@@ -647,7 +647,7 @@
       },
       "document_id": "GUM_news_nasa",
       "integrated": {
-        "letter_log_loss": 1.9950205710753828,
+        "letter_log_loss": 1.916767684154349,
         "level_events": [
           [
             "case",
@@ -723,7 +723,7 @@
       },
       "document_id": "GUM_news_sensitive",
       "integrated": {
-        "letter_log_loss": 1.9957257613087374,
+        "letter_log_loss": 1.918820069429615,
         "level_events": [
           [
             "case",
@@ -799,7 +799,7 @@
       },
       "document_id": "GUM_podcast_bezos",
       "integrated": {
-        "letter_log_loss": 1.9391260390755152,
+        "letter_log_loss": 1.837322045016335,
         "level_events": [
           [
             "case",
@@ -875,7 +875,7 @@
       },
       "document_id": "GUM_podcast_multitasking",
       "integrated": {
-        "letter_log_loss": 1.892220433427697,
+        "letter_log_loss": 1.77776773841823,
         "level_events": [
           [
             "case",
@@ -951,7 +951,7 @@
       },
       "document_id": "GUM_speech_austria",
       "integrated": {
-        "letter_log_loss": 1.9020963983083352,
+        "letter_log_loss": 1.8216853882962434,
         "level_events": [
           [
             "case",
@@ -1027,7 +1027,7 @@
       },
       "document_id": "GUM_speech_newzealand",
       "integrated": {
-        "letter_log_loss": 1.8435048281354134,
+        "letter_log_loss": 1.7327387675926138,
         "level_events": [
           [
             "case",
@@ -1103,7 +1103,7 @@
       },
       "document_id": "GUM_textbook_chemistry",
       "integrated": {
-        "letter_log_loss": 1.8739509679096231,
+        "letter_log_loss": 1.7964862542322584,
         "level_events": [
           [
             "case",
@@ -1179,7 +1179,7 @@
       },
       "document_id": "GUM_textbook_union",
       "integrated": {
-        "letter_log_loss": 1.9084018201831408,
+        "letter_log_loss": 1.8270499034323349,
         "level_events": [
           [
             "case",
@@ -1255,7 +1255,7 @@
       },
       "document_id": "GUM_vlog_london",
       "integrated": {
-        "letter_log_loss": 1.911873357622725,
+        "letter_log_loss": 1.7708317389694144,
         "level_events": [
           [
             "case",
@@ -1331,7 +1331,7 @@
       },
       "document_id": "GUM_vlog_studying",
       "integrated": {
-        "letter_log_loss": 1.9736544296153922,
+        "letter_log_loss": 1.8307588608797178,
         "level_events": [
           [
             "case",
@@ -1407,7 +1407,7 @@
       },
       "document_id": "GUM_voyage_oakland",
       "integrated": {
-        "letter_log_loss": 1.9584487252381289,
+        "letter_log_loss": 1.8782342371049576,
         "level_events": [
           [
             "case",
@@ -1483,7 +1483,7 @@
       },
       "document_id": "GUM_voyage_vavau",
       "integrated": {
-        "letter_log_loss": 1.9906771631284668,
+        "letter_log_loss": 1.908145065931727,
         "level_events": [
           [
             "case",
@@ -1559,7 +1559,7 @@
       },
       "document_id": "GUM_whow_cactus",
       "integrated": {
-        "letter_log_loss": 1.9694625893872577,
+        "letter_log_loss": 1.8624106599224912,
         "level_events": [
           [
             "case",
@@ -1635,7 +1635,7 @@
       },
       "document_id": "GUM_whow_mice",
       "integrated": {
-        "letter_log_loss": 1.9830883738130096,
+        "letter_log_loss": 1.874036264867897,
         "level_events": [
           [
             "case",
@@ -1726,10 +1726,10 @@
     "src/ailm/levels/case_czech.py": "e41158ef5c35c8ce879dab3c9e331d06f972e8a0d0cb16ab11aa960b6f0d4d0e",
     "src/ailm/levels/clause.py": "3dc5dd9b310bb33cab1ef61e190143aa39bb5b0095c43af58facb673726ca643",
     "src/ailm/levels/clause_channel.py": "fb34d6e192b00aca783b35c3ad996f2228ce772ed3a7cf176ebc7ae16d597c66",
-    "src/ailm/levels/connected.py": "7c40e2d9f6d71eec3d7c66db61f6d3e4faa1479334f531b0c5b65b098388c4c6",
+    "src/ailm/levels/connected.py": "9db8267df9dc44e960cfec53f1debad2c64cb7f3fb8ecb951018f735949998ad",
     "src/ailm/levels/connected_builder.py": "9174f4444957d93762560a10b7c3e78b977de5207bec45b05eab47bc5b71dcf3",
     "src/ailm/levels/connected_evaluation.py": "79145aa07a4123b5120b37b4d1f3a61290d22aad3b4332d47fb90f142628dfe4",
-    "src/ailm/levels/connected_types.py": "e590d32baeba31c8b076254c0e21eece9101648038b56ba74f09561456118e7b",
+    "src/ailm/levels/connected_types.py": "b0016d021860a2b4fc800645e5d0aa6c845b9d879a5e35ad621e443f89e2dedb",
     "src/ailm/levels/coupling.py": "f65665faca350f7ede634ba6748fa729a1eaa4233923e1fefb301f6fcec94d8c",
     "src/ailm/levels/g2p_learning.py": "c09afdf719b837853f5dd366ebe1730d5d6c8ea8d65fdebce0857c26a13ec227",
     "src/ailm/levels/letter.py": "2f1832c08aec0000bfc26d4a8e0d3fe3e67486f5cfd768c2967d75b3d5110506",
@@ -1762,18 +1762,18 @@
     "vendor/ud_ewt_clause_counts.json": "e3fe327068149fbc64144d8fda4a8befe7ea4dc5a32393d0a79ab071f92a71d3",
     "vendor/ud_ewt_narrative_counts.json": "11e7b49ce27d61a173de8ac296212fd801095612d312f694c875cca91c185133"
   },
-  "execution_sha256": "eb30ae0ae1f33944663ecfc47a723d52208224a0b532ac2c7d68d52b66f1c4c5",
+  "execution_sha256": "88ae3ca417543b1564d0abcee6d7cb5909f8dc14fd8724029dffd34be34c3658",
   "full_stream_word_loss_status": "infinite_oov",
   "input_manifest_sha256": "ca5f0e69d07c3328ec23f9dec6647b71a05cd3ba2e56483fd812cae4e80cf2e0",
   "protocol_sha256": "c2ad1ee3b9aa285b5ef80ff29895665e959748bb9a90e94d1890ff18c7b2578d",
-  "runtime_sha256": "7c40e2d9f6d71eec3d7c66db61f6d3e4faa1479334f531b0c5b65b098388c4c6",
+  "runtime_sha256": "9db8267df9dc44e960cfec53f1debad2c64cb7f3fb8ecb951018f735949998ad",
   "schema": "ailm-connected-gum-report-v1",
   "scope": "locally prospectively specified population; not external preregistration or global exact inference",
   "uncertainty": {
-    "ci_high": 0.46325671494396264,
-    "ci_low": 0.42010385279024465,
+    "ci_high": 0.5648750721153657,
+    "ci_low": 0.5169538890164938,
     "confidence": 0.95,
-    "document_mean_gain": 0.4420177562251402,
+    "document_mean_gain": 0.5414763728388761,
     "outcome": "integrated_lower_loss",
     "resamples": 10000,
     "seed": 20261005
@@ -1782,6 +1782,6 @@
     "inferactively-pymdp": "1.0.4",
     "jax": "0.4.38",
     "numpy": "2.3.5",
-    "python": "3.12.15"
+    "python": "3.12.16"
   }
 }

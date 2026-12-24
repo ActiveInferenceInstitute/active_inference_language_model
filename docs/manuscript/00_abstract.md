@@ -20,8 +20,8 @@ generator's expected-free-energy rule reduces to a preference-weighted softmax
 over the habit. These explicit mechanisms are candidates for cognitive
 investigation, not evidence of human-like understanding.
 
-On a locally frozen Georgetown University Multilayer (GUM) corpus population,
-the connected comparison indicates
+A corrective replay on already observed documents from the Georgetown
+University Multilayer (GUM) corpus indicates
 {{CONNECTED_GUM_OUTCOME_TEXT}} than disabling the named channels while retaining
 the same train-fitted observation encoder. This result concerns normalized
 letters and token spaces; full-stream closed-vocabulary word loss remains
