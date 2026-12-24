@@ -321,10 +321,17 @@ def test_public_orphan_source_refuses_unauthenticated_archive(
 
 
 def test_public_orphan_source_refuses_non_url_configuration_change(tmp_path: Path) -> None:
-    root, recorded, current = _portable_checkout(tmp_path)
+    root, recorded, _ = _portable_checkout(tmp_path)
+    # Hold every other measured input fixed. The separate live-tree check above
+    # must still reject any drift in the lock, models, or source files.
+    declaration = json.loads((root / "data/publication_derivative.json").read_bytes())
+    before = publication_source_bytes(root, declaration["measurement_commit"], "pyproject.toml")
     package = root / "pyproject.toml"
-    before = package.read_bytes()
-    assert b"inferactively-pymdp==1.0.4" in before
+    package.write_bytes(before)
+    current = {**recorded, "pyproject.toml": file_hash(package)}
+    validate_publication_execution_binding(root, recorded, current)
+
+    assert before.count(b"inferactively-pymdp==1.0.4") == 1
     package.write_bytes(
         before.replace(b"inferactively-pymdp==1.0.4", b"inferactively-pymdp==1.0.3")
     )
