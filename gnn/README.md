@@ -61,7 +61,7 @@ slot becomes a named violation instead of a slightly different number.
 
 [`upstream.json`](upstream.json) pins the public
 [GNN v6.0.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0)
-to commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. This is an optional parser
+to commit `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`. This is an optional parser
 interoperability dependency, separate from AILM's own strict reader and model.
 Use an isolated checkout so ongoing upstream development cannot silently change
 the parser used for release verification:
