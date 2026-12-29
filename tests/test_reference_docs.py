@@ -137,14 +137,15 @@ def test_actual_supporting_prose_follows_mutated_source_label_and_page(tmp_path)
     entry = payload["sources"]["cerebrum"]["pdf_evidence"]["case_transition_free_energy"]
     label, page = entry["locator"], entry["physical_page"]
     url = payload["sources"]["cerebrum"]["deposited_file"]["download_url"]
-    assert f"[{label}]({url}#page={page})" in initial
+    assert f"{label}, physical page {page} · <{url}#page={page}>" in initial
     entry["locator"] = "Supplement 9.7"
     entry["physical_page"] += 1
     target.write_text(json.dumps(payload))
     changed = resolve_manuscript_text(source, _load_reference_variables(tmp_path))
-    assert f"[{entry['locator']}]({url}#page={entry['physical_page']})" in changed
-    assert f"[{label}]({url}#page={page})" not in changed
-    assert "physical page " + str(entry["physical_page"]) in changed
+    new_page = entry["physical_page"]
+    assert f"{entry['locator']}, physical page {new_page} · <{url}#page={new_page}>" in changed
+    assert label not in changed
+    assert f"<{url}#page={page}>" not in changed
 
 
 def test_reference_hydration_is_live_on_actual_supporting_document(tmp_path):
@@ -158,7 +159,10 @@ def test_reference_hydration_is_live_on_actual_supporting_document(tmp_path):
     entry["physical_page"] += 1
     target.write_text(json.dumps(payload))
     changed = hydrate(source, {}, reference_variables=_load_reference_variables(tmp_path))
-    assert "[Supplement 9.8]" in changed and "#page=91)" in changed
+    url = payload["sources"]["cerebrum"]["deposited_file"]["download_url"]
+    page = entry["physical_page"]
+    assert f"Supplement 9.8, physical page {page} · <{url}#page={page}>" in changed
+    assert changed.count(f"<{url}#page={page}>") == 2
     assert initial != changed
     with pytest.raises(KeyError, match="no canonical producer"):
         hydrate(source, {})
@@ -292,22 +296,59 @@ def test_reference_errors_preserve_historical_identity_and_real_catch_contract(t
         stdlib_presenter(tmp_path)
 
 
+def _verify_cerebrum_links(source: str, topics: list[str]) -> None:
+    from ailm.docs_hydration import hydrate
+
+    assert not re.search(r"\]\(\s*<?\{\{", source), "GitHub cannot resolve a template destination"
+    assert re.findall(r"\{\{CEREBRUM_(\w+)_URL\}\}", source) == topics
+    values = _load_reference_variables(ROOT)
+    claims = json.loads((ROOT / "data/claims.json").read_text(encoding="utf-8"))["claims"]
+    html = _html(hydrate(source, claims, reference_variables=values))
+    assert re.findall(r'href="([^"]+#page=\d+)"', html) == [
+        values[f"CEREBRUM_{topic}_URL"] for topic in topics
+    ]
+
+
 def test_formalism_map_links_before_and_after_substitution():
     """GitHub needs real destinations before the release renderer runs."""
     page = ROOT / "docs/reference/formalism_map.md"
     source = page.read_text(encoding="utf-8")
-    assert "]({{" not in source
     design = ROOT / "docs/design/cerebrum_mapping.md"
     rendered_design = _html(design.read_text(encoding="utf-8"))
     for anchor in ("per-case-free-energy", "two-different-transformation-equations"):
         assert f"](../design/cerebrum_mapping.md#{anchor})" in source
         assert f'id="{anchor}"' in rendered_design
 
-    values = _load_reference_variables(ROOT)
-    for topic in ("CASE", "TRANSFORMATION", "EFE_TRANSITION"):
-        key = f"CEREBRUM_{topic}_SUPPLEMENT_URL"
-        target = values[key]
-        token = "{{" + key + "}}"
-        assert source.count(token) == 1
-        html = _html(source.replace(token, target))
-        assert f'href="{target}"' in html
+    _verify_cerebrum_links(
+        source, ["CASE_SUPPLEMENT", "TRANSFORMATION_SUPPLEMENT", "EFE_TRANSITION_SUPPLEMENT"]
+    )
+
+
+def test_cerebrum_guides_link_to_the_source_registry_and_deposited_pages():
+    design = (ROOT / "docs/design/cerebrum_mapping.md").read_text(encoding="utf-8")
+    anchor = "what-the-exact-deposited-pdf-says"
+    registry = "](../../data/reference_sources.json)"
+    assert registry in design
+    assert f"](#{anchor})" in design
+    assert f'id="{anchor}"' in _html(design)
+    _verify_cerebrum_links(
+        design,
+        [
+            "ACTIVE_INFERENCE_FIGURE",
+            "POMDP_SUPPLEMENT",
+            "POMDP_SUPPLEMENT",
+            "TRANSFORMATION_SUPPLEMENT",
+            "EFE_TRANSITION_SUPPLEMENT",
+            "CORE_FUNCTION_TABLE",
+            "GENITIVE_CASE",
+            "GENERATIVE_SUPPLEMENT",
+            "CASE_SUPPLEMENT",
+        ],
+    )
+    architecture = (ROOT / "docs/development/code-architecture.md").read_text(encoding="utf-8")
+    provenance = (ROOT / "docs/provenance/sources.md").read_text(encoding="utf-8")
+    for source in (architecture, provenance):
+        assert f"](../design/cerebrum_mapping.md#{anchor})" in source
+    assert registry in provenance
+    _verify_cerebrum_links(architecture, ["POMDP_SUPPLEMENT"])
+    _verify_cerebrum_links(provenance, ["POMDP_SUPPLEMENT", "ACTIVE_INFERENCE_FIGURE"])
