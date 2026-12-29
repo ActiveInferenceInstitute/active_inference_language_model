@@ -39,7 +39,7 @@ pymdp version, including one that does not have it. That is why
 `verify_no_update_a_method` is a *negative* existence check — it asserts an attribute
 is **absent**, which a mock can never demonstrate.
 
-pymdp (1.0.3, re-verified under the 1.0.4 pin) requires JAX arrays, so the fixtures are `jnp`, and every tensor carries a
+The pinned pymdp requires JAX arrays. The fixtures use `jnp` and each tensor has a
 leading batch dimension even at `batch_size=1`.
 
 ## The two things a newcomer gets wrong here
@@ -54,9 +54,9 @@ sub-result can carry `success: True` while the check that actually matters
 
 **2. `verify_empirical_prior_coupling` tries two call signatures** —
 `update_empirical_prior(action, qs)` and `update_empirical_prior(qs)` — because the
-signature moved between pymdp 1.0.1 and 1.0.3 (the 1.0.3 form is also the 1.0.4 form). It reports which one worked in
+signature moved between pymdp 1.0.1 and 1.0.3. It reports which one worked in
 `call_signature`. That tolerance belongs here, in the probe. Production code in
-`ailm/levels/` calls the 1.0.3/1.0.4 form directly and must not acquire a fallback: silently
+`ailm/levels/` calls `update_empirical_prior(action, qs)` directly. Silently
 accepting either signature there would let a version mismatch reach a published
 number.
 

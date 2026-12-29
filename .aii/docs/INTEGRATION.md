@@ -52,7 +52,7 @@
 
 | Task | Command | Working directory | Description |
 | --- | --- | --- | --- |
-| `test` | `python -m pytest` | `.` | Run the test suite. |
+| `test` | `.venv/bin/python -m pytest` | `.` | Run the test suite. |
 
 ## Validation
 

@@ -45,7 +45,7 @@ Institute repositories without touching this project's own content. The schema i
 
 | Task | Command | Working directory | Description |
 | --- | --- | --- | --- |
-| `test` | `python -m pytest` | `.` | Run the test suite. |
+| `test` | `.venv/bin/python -m pytest` | `.` | Run the test suite. |
 
 ## Links
 

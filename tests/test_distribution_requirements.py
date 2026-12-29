@@ -108,12 +108,31 @@ def test_setuptools_is_conditional_on_the_chex_path():
         _check_cpu_paths(packages)
 
 
+def _check_profile_wheels(wheels):
+    """The backend and model ship universal wheels shared by both CPU diagnostics."""
+    config = _read("pyproject.toml")
+    packages = _read("uv.lock")["package"]
+    for name, declarations in (
+        ("hatchling", config["build-system"]["requires"]),
+        ("inferactively-pymdp", config["project"]["dependencies"]),
+    ):
+        package = _one(packages, name)
+        assert f"{name}=={package['version']}" in declarations, name
+        locked = {
+            (entry["url"], entry["hash"])
+            for entry in package["wheels"]
+            if entry["url"].endswith("-py3-none-any.whl")
+        }
+        assert wheels.get(name) in locked, name
+
+
 @pytest.mark.parametrize("version", sorted(PROFILES))
 def test_isolated_python_profiles_keep_reviewed_floors(version):
     # These Linux CPU diagnostics install their own wheels and never consult uv.lock.
     major, minor = version
     profile = ROOT / "scripts" / f"python-portability-{major}.{minor}.txt"
     versions = {}
+    wheels = {}
     for row in profile.read_text(encoding="utf-8").splitlines():
         if not row.strip() or row.lstrip().startswith("#"):
             continue
@@ -125,6 +144,13 @@ def test_isolated_python_profiles_keep_reviewed_floors(version):
         name, pinned, _, _ = parse_wheel_filename(wheel)
         assert name == canonicalize_name(requirement.name) and name not in versions
         versions[name] = pinned
+        wheels[name] = (requirement.url, f"sha256:{digest}")
+    _check_profile_wheels(wheels)
+    for package in ("hatchling", "inferactively-pymdp"):
+        url, digest = wheels[package]
+        for stale in ((url + ".stale", digest), (url, "sha256:" + "0" * 64)):
+            with pytest.raises(AssertionError, match=package):
+                _check_profile_wheels({**wheels, package: stale})
     _check_minimum_versions(versions)
     del versions["nltk"]
     with pytest.raises(AssertionError, match="nltk"):
