@@ -66,7 +66,7 @@ def _check_minimum_versions(versions):
 
 def _check_cpu_paths(packages):
     for parent, children in (
-        ("ailm", ("nltk", "requests", "matplotlib", "inferactively-pymdp")),
+        ("ailm", (*MINIMUM, "requests", "matplotlib", "inferactively-pymdp")),
         ("requests", ("certifi", "urllib3")),
         ("matplotlib", ("pillow",)),
         ("inferactively-pymdp", ("mctx",)),
@@ -79,6 +79,27 @@ def _check_cpu_paths(packages):
             expected = "python_full_version >= '3.12'" if child == "setuptools" else None
             assert edge.get("marker") == expected, f"unexpected condition on {parent} -> {child}"
     _check_minimum_versions({name: Version(_one(packages, name)["version"]) for name in MINIMUM})
+
+
+def _check_installed_floors(dependencies):
+    requirements = [Requirement(raw) for raw in dependencies]
+    for name, floor in MINIMUM.items():
+        condition = "; python_version >= '3.12'" if name == "setuptools" else ""
+        expected = Requirement(f"{name}>={floor}{condition}")
+        assert [r for r in requirements if canonicalize_name(r.name) == name] == [expected], name
+
+
+@pytest.mark.parametrize("name", sorted(MINIMUM))
+def test_install_metadata_requires_reviewed_floors_even_without_the_lock(name):
+    dependencies = _read("pyproject.toml")["project"]["dependencies"]
+    _check_installed_floors(dependencies)
+    remaining = [item for item in dependencies if Requirement(item).name != name]
+    for broken in (remaining, [*remaining, f"{name}>=0"]):
+        with pytest.raises(AssertionError, match=name):
+            _check_installed_floors(broken)
+    if name == "setuptools":
+        with pytest.raises(AssertionError, match=name):
+            _check_installed_floors([*remaining, f"{name}>={MINIMUM[name]}"])
 
 
 @pytest.mark.parametrize(
