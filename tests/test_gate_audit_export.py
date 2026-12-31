@@ -1,12 +1,9 @@
 """Schema tests for the ``--json`` export of ``scripts/audit_gates.py``.
 
-The full audit is slow (it runs pymdp over every stage), so these tests never
-call an ``audit_*`` function. They exercise the serialization boundary alone:
-two synthetic audit dicts shaped exactly like the real ones, pushed through
-``gate_audit_row`` and ``write_gate_audit_json``, then read back as JSON. That
-is the contract a machine consumer of ``output/reports/gate_audit.json``
-depends on — enums flattened to their stable string values, numbers as plain
-floats, ``eval_positions`` present only where the audit measured one.
+Most checks use synthetic inputs or copies of recorded rows. Separate
+integration checks call individual audit functions. Machine readers of
+``output/reports/gate_audit.json`` expect stable string values for enums,
+plain floats and ``eval_positions`` only where the audit measured one.
 """
 
 from __future__ import annotations
@@ -332,104 +329,120 @@ def test_generation_audit_uses_exact_tv_and_the_composite_gate():
 
 
 def test_stage6_export_separates_point_pass_from_clustered_inference():
-    """A PASS must serialize the inference it actually has, and no more.
-
-    Decision 115 changed which inference that is. The point gate has always
-    passed and the development-population interval has always spanned zero;
-    what the level now also has is the same estimand on the held-back split.
-    The exported ``finding_status`` is computed from two ledger booleans, so
-    this test derives the expected word from those booleans rather than naming
-    one, and would have caught the promotion as a failure had it been typed.
-    """
+    """A passing point gate can lose replication even with a positive held-back interval."""
     module = _load_audit_gates()
     audit = module.audit_stage6()
     evaluation = _evaluation(audit)
     ledger = load_ledger(_PROJECT_ROOT)
 
-    # Unchanged by the promotion, and the manuscript still says all three.
     assert evaluation.passes
     assert audit["cluster_ci_low"] <= 0.0 <= audit["cluster_ci_high"]
     assert audit["cluster_p"] >= 0.05
-
-    excludes = ledger.get("confirmatory_stage6_clustered_excludes_zero")
-    crosses = ledger.get("confirmatory_stage6_sign_test_crosses_frozen_threshold")
-    replicated = (
-        excludes is not None
-        and crosses is not None
-        and bool(excludes["value"])
-        and bool(crosses["value"])
-    )
-    expected = "positive_point_replicated" if replicated else "positive_point_nonconfirmatory"
-
     assert module.expected_finding_is_consistent(audit, evaluation)
     row = module.gate_audit_row(audit, evaluation)
     assert row["outcome"] == "PASS"
-    assert row["finding_status"] == expected, (
-        f"the export reports {row['finding_status']!r} while the ledger's booleans "
-        f"imply {expected!r}; the status was not computed from the record"
-    )
     assert row["cluster_primary"]["unit"] == "document"
     assert row["cluster_primary"]["p_method"] == (
         "cluster sign-flip sensitivity under joint central symmetry"
     )
 
-    if not replicated:
-        # The pre-decision-115 shape. Its own controls are exercised below via
-        # the planted held-back arm, so nothing is skipped silently.
-        assert "held_back_cluster" not in row or not row["held_back_cluster"]["excludes_zero"]
+    excludes = ledger.get("confirmatory_stage6_clustered_excludes_zero")
+    crosses = ledger.get("confirmatory_stage6_sign_test_crosses_frozen_threshold")
+    direction = ledger.get("confirmatory_stage6_sign_test_direction_agrees")
+    low = ledger.get("confirmatory_stage6_clustered_ci_low")
+    high = ledger.get("confirmatory_stage6_clustered_ci_high")
+    evidence = (excludes, crosses, direction, low, high)
+    if any(item is None or item["value"] is None for item in evidence):
+        assert row["finding_status"] == "positive_point_nonconfirmatory"
+        assert "held_back_cluster" not in row
         return
 
-    # Both intervals travel together: the status is a statement about the pair.
     held_back = row["held_back_cluster"]
     assert held_back["unit"] == "document"
     assert held_back["population"] == "ud_ewt_test"
-    assert held_back["excludes_zero"] is True
-    assert held_back["ci_low"] > 0.0, (
-        "the held-back interval must exclude zero on the POSITIVE side; an "
-        "interval wholly below zero also excludes it and would mean the model "
-        "was reliably worse"
+    assert held_back["excludes_zero"] is excludes["value"]
+    assert held_back["sign_crosses_frozen_threshold"] is crosses["value"]
+    assert held_back["sign_direction_agrees"] == direction["value"]
+    assert held_back["ci_low"] == low["value"]
+    assert held_back["ci_high"] == high["value"]
+    replicated = (
+        excludes["value"] is True
+        and crosses["value"] is True
+        and direction["value"] == "true"
+        and 0.0 < low["value"] <= high["value"]
     )
-    assert held_back["ci_low"] == ledger.get("confirmatory_stage6_clustered_ci_low")["value"]
-    assert held_back["ci_high"] == ledger.get("confirmatory_stage6_clustered_ci_high")["value"]
+    expected = "positive_point_replicated" if replicated else "positive_point_nonconfirmatory"
+    assert row["finding_status"] == expected
 
-    # POSITIVE CONTROLS on the promoted status: each support removed alone must
-    # withdraw it. Planted on the audit dict, so the real recorder is untouched.
-    for field, value, why in (
-        ("excludes_zero", False, "the held-back interval spans zero"),
-        ("sign_crosses_frozen_threshold", False, "the sign test misses its threshold"),
-        ("sign_direction_agrees", "false", "the sign points the other way"),
+
+def test_stage6_recorded_export_withdraws_replication_without_losing_the_arm(gate_audit_rows):
+    """Rebuild the audit input from recorded numbers without running audit_stage6."""
+    module = _load_audit_gates()
+    recorded = gate_audit_rows["stage6_narrative"]
+    primary = recorded["cluster_primary"]
+    margin = recorded["margin_of_interest"]["value"]
+    audit = {
+        **recorded,
+        "gate_id": GateId(recorded["gate_id"]),
+        "ceiling_type": ComparatorType(recorded["ceiling_type"]),
+        "lower_is_better": True,
+        "expected_outcome": recorded["finding_status"],
+        "point_improvement": margin,
+        "sesoi_margin": margin,
+        "cluster_ci_low": primary["ci_low"],
+        "cluster_ci_high": primary["ci_high"],
+        "cluster_p": primary["p_value"],
+        "cluster_p_method": primary["p_method"],
+        "held_back_cluster": dict(recorded["held_back_cluster"]),
+    }
+    evaluation = _evaluation(audit)
+    assert module.expected_finding_is_consistent(audit, evaluation)
+    assert module.gate_audit_row(audit, evaluation) == recorded
+
+    # Make the positive control explicit even if a later record loses sign support.
+    audit["expected_outcome"] = "positive_point_replicated"
+    held_back = audit["held_back_cluster"]
+    held_back.update(
+        excludes_zero=True, sign_crosses_frozen_threshold=True, sign_direction_agrees="true"
+    )
+    assert module.expected_finding_is_consistent(audit, evaluation)
+    for change in (
+        {"excludes_zero": False},
+        {"sign_crosses_frozen_threshold": False},
+        {"sign_direction_agrees": "false"},
+        {"sign_direction_agrees": "undefined"},
+        {"sign_direction_agrees": "false", "sign_crosses_frozen_threshold": False},
+        {"sign_direction_agrees": "undefined", "sign_crosses_frozen_threshold": False},
+        {"ci_low": 0.0},
+        {"ci_low": -held_back["ci_high"], "ci_high": -held_back["ci_low"]},
     ):
-        planted = {**audit, "held_back_cluster": {**audit["held_back_cluster"], field: value}}
-        assert not module.expected_finding_is_consistent(planted, evaluation), (
-            f"the promoted status survived a configuration in which {why}"
-        )
+        planted = {**audit, "held_back_cluster": {**held_back, **change}}
+        assert not module.expected_finding_is_consistent(planted, evaluation), change
+        planted["expected_outcome"] = "positive_point_nonconfirmatory"
+        assert module.expected_finding_is_consistent(planted, evaluation), change
+        row = module.gate_audit_row(planted, evaluation)
+        assert row["outcome"] == "PASS"
+        assert row["finding_status"] == "positive_point_nonconfirmatory"
+        assert row["cluster_primary"] == primary
+        assert row["held_back_cluster"] == {**held_back, **change}
 
-    wholly_negative = {
-        **audit,
-        "held_back_cluster": {
-            **audit["held_back_cluster"],
-            "ci_low": -audit["held_back_cluster"]["ci_high"],
-            "ci_high": -audit["held_back_cluster"]["ci_low"],
-        },
-    }
-    assert not module.expected_finding_is_consistent(wholly_negative, evaluation)
+    for malformed in (None, 0, 1, "unknown"):
+        invalid_arm = {**held_back, "sign_direction_agrees": malformed}
+        with pytest.raises(ValueError, match="held_back_sign_direction_agrees"):
+            module.expected_finding_is_consistent(
+                {**audit, "held_back_cluster": invalid_arm}, evaluation
+            )
 
-    # A held-back arm that spans zero must fall back to the earlier status, and
-    # that status must still be consistent on the development numbers. Without
-    # this the fallback could be unreachable and nobody would notice.
-    spanning = {
-        **audit,
-        "expected_outcome": "positive_point_nonconfirmatory",
-        "held_back_cluster": {**audit["held_back_cluster"], "excludes_zero": False},
-    }
-    assert module.expected_finding_is_consistent(spanning, evaluation)
-    assert module.gate_audit_row(spanning, evaluation)["finding_status"] == (
-        "positive_point_nonconfirmatory"
-    )
+    # The fallback still requires the documented development result.
+    invalid = {**audit, "expected_outcome": "positive_point_nonconfirmatory", "cluster_p": 0.0}
+    assert not module.expected_finding_is_consistent(invalid, evaluation)
 
     # A missing held-back arm cannot promote: the status is evidence-backed.
     absent = {k: v for k, v in audit.items() if k != "held_back_cluster"}
     assert not module.expected_finding_is_consistent(absent, evaluation)
+    absent["expected_outcome"] = "positive_point_nonconfirmatory"
+    assert module.expected_finding_is_consistent(absent, evaluation)
+    assert "held_back_cluster" not in module.gate_audit_row(absent, evaluation)
 
     # POSITIVE CONTROLS retained from before the promotion: the development-side
     # supports are still load-bearing.

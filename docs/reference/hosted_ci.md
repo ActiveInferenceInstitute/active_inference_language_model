@@ -69,8 +69,9 @@ constraints in `pyproject.toml` and `release-uv.toml`. A build that reuses an
 installed backend can otherwise miss an incompatible release constraint.
 
 The same check follows the locked CPU paths through Requests, Matplotlib and
-Chex, including the Python condition on setuptools. It also reads the wheel
-names and versions in the separate Linux CPU profiles. Run the
+Chex, including the Python condition on setuptools. It verifies that the
+separate Linux CPU profiles use the locked pymdp and Hatchling wheels with
+their exact hashes. Run the
 [portability diagnostic](../guides/troubleshooting.md#the-project-lock-cannot-install-jaxlib-on-python-314-or-315)
 on each target interpreter to test those wheels.
 
@@ -82,17 +83,20 @@ wheel, follow the
 
 ## Pinned actions
 
-The workflow and the composite action pin every third-party action to a full
-commit, and `tests/test_release_orchestration.py` refuses a floating tag, an
-unapproved action, a checkout that persists credentials, a job-level permission
-override, or a `${{ github.event.* }}` expression inside a `run:` block.
+The [CI workflow](../../.github/workflows/ci.yml), the
+[maintenance Ruff workflow](../../.github/workflows/maintenance-ruff.yml)
+and the shared composite action use the pins below.
+`tests/test_release_orchestration.py` checks every workflow and local composite
+action for floating tags, unapproved revisions and persisted checkout credentials.
+The main CI workflow also rejects job-level permission overrides and
+`${{ github.event.* }}` expressions inside a `run:` block.
 
-| Action | Revision |
-| --- | --- |
-| `actions/checkout` | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
-| `astral-sh/setup-uv` | `68559e99cc807c1eb7e9238fd43a15bba460eec2` |
-| `actions/upload-artifact` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
-| `./.github/actions/setup-ailm` | the workflow's own commit; a local action has no separate revision |
+| Action | Revision | Used by |
+| --- | --- | --- |
+| `actions/checkout` | `3d3c42e5aac5ba805825da76410c181273ba90b1` | CI and maintenance Ruff |
+| `astral-sh/setup-uv` | `68559e99cc807c1eb7e9238fd43a15bba460eec2` | Shared composite action and maintenance Ruff |
+| `actions/upload-artifact` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | CI |
+| `./.github/actions/setup-ailm` | The workflow's own commit | CI |
 
 The organization composite
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`

@@ -198,7 +198,7 @@ def _uses_steps(document: object) -> list[dict[str, object]]:
 
     found: list[dict[str, object]] = []
     if isinstance(document, dict):
-        if isinstance(document.get("uses"), str):
+        if "uses" in document:
             found.append(document)
         for value in document.values():
             found.extend(_uses_steps(value))
@@ -208,7 +208,9 @@ def _uses_steps(document: object) -> list[dict[str, object]]:
     return found
 
 
-def _ci_release_contract_violations(source: str) -> list[str]:
+def _ci_release_contract_violations(
+    source: str, *, workflows_dir: Path = CI_WORKFLOW.parent
+) -> list[str]:
     """Return high-signal hosted-CI release-policy violations."""
 
     import yaml
@@ -229,15 +231,23 @@ def _ci_release_contract_violations(source: str) -> list[str]:
     if any("permissions" in job for job in jobs.values() if isinstance(job, dict)):
         violations.append("job-permissions-override")
 
-    # Every `uses:` in the workflow and in this repository's own composite
-    # actions must name a full commit. A local action is pinned by the commit
-    # that contains it, so it carries no revision of its own; it must exist.
+    # The arm layout belongs only to ci.yml. Apply the same action allowlist
+    # to all workflows and local actions, including the isolated Ruff job.
+    # Keep the caller's ci.yml source so the mutation controls exercise it.
     documents: list[object] = [workflow]
-    for action_file in sorted(CI_ACTIONS_DIR.glob("*/action.yml")):
-        try:
-            documents.append(yaml.safe_load(action_file.read_text(encoding="utf-8")))
-        except yaml.YAMLError:
-            violations.append(f"invalid-action-yaml:{action_file.parent.name}")
+    for directory, pattern in ((workflows_dir, "*"), (CI_ACTIONS_DIR, "action")):
+        for suffix in (".yml", ".yaml"):
+            for path in sorted(directory.rglob(pattern + suffix)):
+                if path == workflows_dir / CI_WORKFLOW.name:
+                    continue
+                try:
+                    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+                except yaml.YAMLError:
+                    document = None
+                if not isinstance(document, dict):
+                    violations.append(f"invalid-action-yaml:{path.name}")
+                else:
+                    documents.append(document)
     for document in documents:
         for step in _uses_steps(document):
             uses = str(step["uses"])
@@ -1740,6 +1750,25 @@ def test_hosted_ci_runs_one_command_per_arm_and_does_not_fake_full_acceptance():
         "run: echo '${{ github.event.pull_request.title }}'",
     )
     assert "event-expression-in-run" in _ci_release_contract_violations(event_in_shell)
+
+
+@pytest.mark.parametrize("suffix", [".yml", ".yaml"])
+def test_additional_workflows_share_the_action_allowlist(tmp_path, suffix):
+    main = CI_WORKFLOW.read_text(encoding="utf-8")
+    maintenance = (CI_WORKFLOW.parent / "maintenance-ruff.yml").read_text(encoding="utf-8")
+    revision = APPROVED_CI_ACTIONS["astral-sh/setup-uv"]
+    assert f"astral-sh/setup-uv@{revision}" in maintenance
+    path = tmp_path / f"additional{suffix}"
+    path.write_text(maintenance, encoding="utf-8")
+    assert _ci_release_contract_violations(main, workflows_dir=tmp_path) == []
+    for bad, reason in (("main", "action-not-full-sha"), ("0" * 40, "action-not-approved")):
+        path.write_text(maintenance.replace(revision, bad), encoding="utf-8")
+        violations = _ci_release_contract_violations(main, workflows_dir=tmp_path)
+        assert f"{reason}:astral-sh/setup-uv@{bad}" in violations
+    path.write_text(maintenance.replace("persist-credentials: false", "persist-credentials: true"))
+    assert "checkout-persists-credentials" in _ci_release_contract_violations(
+        main, workflows_dir=tmp_path
+    )
 
 
 def test_release_environment_uses_audited_commit_and_project_cache_dirs(tmp_path, monkeypatch):

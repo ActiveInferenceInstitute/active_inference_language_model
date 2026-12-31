@@ -45,12 +45,12 @@ Institute repositories without touching this project's own content. The schema i
 
 | Task | Command | Working directory | Description |
 | --- | --- | --- | --- |
-| `test` | `python -m pytest` | `.` | Run the test suite. |
+| `test` | `.venv/bin/python -m pytest` | `.` | Run the test suite. |
 
 ## Links
 
-- **github:** https://github.com/ActiveInferenceInstitute/active_inference_language_model
-- **website:** https://www.activeinference.org
+- **github:** <https://github.com/ActiveInferenceInstitute/active_inference_language_model>
+- **website:** <https://www.activeinference.org>
 
 ## Validate
 

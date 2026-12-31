@@ -189,6 +189,31 @@ def _output_tracking_documentation_defects(text: str, visible: set[str]) -> list
     return defects
 
 
+def test_current_gnn_changelog_entry_matches_the_release_pin() -> None:
+    pin = json.loads((REPO_ROOT / "gnn/upstream.json").read_text(encoding="utf-8"))
+    changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    # Keep historical pins intact when a new release is cut.
+    entry = next(
+        paragraph
+        for paragraph in changelog.split("\n\n")
+        if f"{pin['repository']}/releases/tag/{pin['tag']})" in paragraph
+    )
+    assert f"`{pin['commit']}`" in entry
+
+
+def test_portable_test_task_uses_the_project_interpreter() -> None:
+    import yaml
+
+    sidecar = REPO_ROOT / ".aii"
+    config = yaml.safe_load((sidecar / "config.yaml").read_text(encoding="utf-8"))
+    task = config["tasks"]["test"]
+    assert task.get("cwd", ".") == "."
+    assert task["cmd"] == ".venv/bin/python -m pytest"
+    for name in ("README.md", "docs/INTEGRATION.md"):
+        doc = (sidecar / name).read_text(encoding="utf-8")
+        assert f"| `test` | `{task['cmd']}` | `.` |" in doc
+
+
 def test_output_tracking_inventory_matches_git_and_has_a_live_negative_control() -> None:
     result = subprocess.run(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "output"],

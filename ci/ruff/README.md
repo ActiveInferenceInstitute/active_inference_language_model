@@ -18,10 +18,13 @@ manifest and lock outside `.github/` to open uv update pull requests.
 Scheduled version pull requests
 for the root lock are paused because changing the lock requires release
 qualification. GitHub handles security updates under a separate limit.
-[Draft #67](https://github.com/ActiveInferenceInstitute/active_inference_language_model/pull/67)
-contains the grouped updates from the superseded
+[PR #67](https://github.com/ActiveInferenceInstitute/active_inference_language_model/pull/67)
+merged the grouped updates from the superseded
 [PR #77](https://github.com/ActiveInferenceInstitute/active_inference_language_model/pull/77).
-The model and lock changes still require source-bound measurement evidence.
+[Decision 145](../../docs/provenance/decisions.md) documents the
+[connected GUM replay](../../data/connected_gum/requalification.json) on those
+inputs. Further root lock changes require their own measurement evidence.
+A runtime correction that changes the measured losses needs a separate result.
 [Issue #61](https://github.com/ActiveInferenceInstitute/active_inference_language_model/issues/61)
 tracks the separate installation requirements for a maintenance build.
 

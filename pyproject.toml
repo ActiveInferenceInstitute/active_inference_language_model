@@ -27,10 +27,9 @@ classifiers = [
 dependencies = [
     "cycler>=0.11",
     "inferactively-pymdp==1.0.5",
-    # Keep the pymdp-verified JAX line exact. The CUDA extra below uses JAX's
-    # plugin-based install, so CPU and CUDA environments resolve from one lock.
-    # pymdp 1.0.4 declares jax<0.11.1,>=0.3.4 (1.0.3 declared unbounded >=0.3.4);
-    # 0.4.38 still satisfies the upstream range and is what the suite is verified on.
+    # inferactively-pymdp 1.0.5 requires jax>=0.3.4 and jaxlib>=0.3.4.
+    # Keep both at the exact versions verified here. The CUDA extra uses
+    # the JAX plugin so the CPU and CUDA environments share one lock.
     "jax==0.4.38",
     "jaxlib==0.4.38",
     # NumPy 2.4 stubs use Python 3.12-only type-alias syntax; retain the
@@ -38,7 +37,14 @@ dependencies = [
     "numpy>=1.24,<2.5",
     "scipy>=1.10",
     "requests>=2.28",
-    "nltk>=3.8",
+    "nltk>=3.10.4",
+    # Wheel and sdist consumers also need these floors without the source lock.
+    # Requests uses certifi and urllib3, Matplotlib uses Pillow, and Chex
+    # depends on setuptools from Python 3.12 onward.
+    "certifi>=2026.10.23",
+    "urllib3>=2.8.0",
+    "pillow>=13.0.0",
+    "setuptools>=84.2.1; python_version >= '3.12'",
     # Manuscript {{TOKEN}} generation reads docs/manuscript/config.yaml.
     "pyyaml>=6.0",
     # Figure generation. pymdp already pulls matplotlib in transitively, but the

@@ -2,8 +2,9 @@
 
 This document replaces the retired claim that CEREBRUM Figure 13 supplies a
 pymdp crosswalk. The exact deposited PDF does not contain that crosswalk.
-`data/reference_sources.json` pins the Zenodo record identity, deposited-file
-digest and extent, printed identity, and every physical-page locator used here.
+The [source registry](../../data/reference_sources.json) pins the Zenodo record
+identity, deposited-file digest and extent, printed identity, and every
+physical-page locator used here. The rendered guide links to those pages.
 
 ## What the exact deposited PDF says
 
@@ -12,12 +13,14 @@ published {{CEREBRUM_ZENODO_DATE}}. The title page of those exact bytes prints V
 ({{CEREBRUM_PRINTED_DATE}}). Both are source facts; neither is silently promoted over the
 other.
 
-Physical page {{CEREBRUM_ACTIVE_INFERENCE_FIGURE_PAGES}} contains the caption "[Figure {{CEREBRUM_ACTIVE_INFERENCE_FIGURE}}]({{CEREBRUM_ACTIVE_INFERENCE_FIGURE_URL}}): Active Inference Integration
+Physical page {{CEREBRUM_ACTIVE_INFERENCE_FIGURE_PAGES}} contains the caption
+"Figure {{CEREBRUM_ACTIVE_INFERENCE_FIGURE}}: Active Inference Integration
 Framework." It contains no diagram, equation, symbol table, or component
 crosswalk. A caption cannot be used as evidence for the mapping formerly
-attributed to it.
+attributed to it. The POMDP supplement gives the actual symbol inventory.
 
-The actual symbol inventory appears in [Supplement {{CEREBRUM_POMDP_SUPPLEMENT}}]({{CEREBRUM_POMDP_SUPPLEMENT_URL}}) on physical page {{CEREBRUM_POMDP_SUPPLEMENT_PAGES}}:
+- Figure caption · <{{CEREBRUM_ACTIVE_INFERENCE_FIGURE_URL}}>
+- Symbol inventory, Supplement {{CEREBRUM_POMDP_SUPPLEMENT}}, physical page {{CEREBRUM_POMDP_SUPPLEMENT_PAGES}} · <{{CEREBRUM_POMDP_SUPPLEMENT_URL}}>
 
 | Source symbol | Meaning in CEREBRUM |
 |---|---|
@@ -50,8 +53,11 @@ interpretation, not a quotation or derivation from a CEREBRUM figure:
 | `π` | precision hyperparameters | conceptual role; explicitly not pymdp `E` |
 
 pymdp preference `C`, initial prior `D`, and policy habit `E` have no direct
-analogue in the CEREBRUM [Supplement {{CEREBRUM_POMDP_SUPPLEMENT}}]({{CEREBRUM_POMDP_SUPPLEMENT_URL}}) tuple. They are AILM/pymdp model
-components and must not be reverse-attributed to the source.
+analogue in the [CEREBRUM tuple](#what-the-exact-deposited-pdf-says).
+They are AILM/pymdp model components and must not be reverse-attributed to
+the source.
+
+- Source tuple, Supplement {{CEREBRUM_POMDP_SUPPLEMENT}} · <{{CEREBRUM_POMDP_SUPPLEMENT_URL}}>
 
 ## Alternatives considered
 
@@ -68,20 +74,26 @@ components and must not be reverse-attributed to the source.
 
 ## Two different transformation equations
 
-[Supplement {{CEREBRUM_TRANSFORMATION_SUPPLEMENT}}]({{CEREBRUM_TRANSFORMATION_SUPPLEMENT_URL}}) on physical page {{CEREBRUM_TRANSFORMATION_SUPPLEMENT_PAGES}} defines transformation-specific free
-energy as target-case VFE plus an **unscaled** directed KL divergence. [Supplement {{CEREBRUM_EFE_TRANSITION_SUPPLEMENT}}]({{CEREBRUM_EFE_TRANSITION_SUPPLEMENT_URL}}) on physical page {{CEREBRUM_EFE_TRANSITION_SUPPLEMENT_PAGES}} separately adds a `γ`-scaled directed KL term to an
-expected-free-energy transition objective. `transformation_cost` implements the
-former complete sum; `expected_free_energy_transition` implements the latter.
+CEREBRUM defines transformation-specific free energy as target-case VFE plus
+an **unscaled** directed KL divergence. Its expected-free-energy transition
+objective adds a `γ`-scaled directed KL term. `transformation_cost` implements
+the former complete sum and `expected_free_energy_transition` implements the
+latter.
 Their tests use the same nonzero KL example and require the results to differ
 when `γ` is not the neutral scale.
 
+- Transformation cost, Supplement {{CEREBRUM_TRANSFORMATION_SUPPLEMENT}}, physical page {{CEREBRUM_TRANSFORMATION_SUPPLEMENT_PAGES}} · <{{CEREBRUM_TRANSFORMATION_SUPPLEMENT_URL}}>
+- Expected free energy, Supplement {{CEREBRUM_EFE_TRANSITION_SUPPLEMENT}}, physical page {{CEREBRUM_EFE_TRANSITION_SUPPLEMENT_PAGES}} · <{{CEREBRUM_EFE_TRANSITION_SUPPLEMENT_URL}}>
+
 ## Core Genitive versus novel Generative
 
-CEREBRUM [Table {{CEREBRUM_CORE_FUNCTION_TABLE}}]({{CEREBRUM_CORE_FUNCTION_TABLE_URL}}) (physical page {{CEREBRUM_CORE_FUNCTION_TABLE_PAGES}}) and
-[Supplement {{CEREBRUM_CASE_SUPPLEMENT}}, core Genitive]({{CEREBRUM_GENITIVE_CASE_URL}}) (physical page {{CEREBRUM_GENITIVE_CASE_PAGES}})
-define a core Genitive model role: relation, context, possession, and parameter
-source. [Supplement {{CEREBRUM_GENERATIVE_SUPPLEMENT}}]({{CEREBRUM_GENERATIVE_SUPPLEMENT_URL}}) (physical pages {{CEREBRUM_GENERATIVE_SUPPLEMENT_PAGES}}) separately introduces a novel
-Generative case. The source abbreviates both `[GEN]`.
+CEREBRUM defines a core Genitive model role covering relation, context,
+possession, and parameter source. It separately introduces a novel Generative
+case. The source abbreviates both `[GEN]`.
+
+- Core functions, Table {{CEREBRUM_CORE_FUNCTION_TABLE}}, physical page {{CEREBRUM_CORE_FUNCTION_TABLE_PAGES}} · <{{CEREBRUM_CORE_FUNCTION_TABLE_URL}}>
+- Core Genitive, Supplement {{CEREBRUM_CASE_SUPPLEMENT}}, physical page {{CEREBRUM_GENITIVE_CASE_PAGES}} · <{{CEREBRUM_GENITIVE_CASE_URL}}>
+- Novel Generative, Supplement {{CEREBRUM_GENERATIVE_SUPPLEMENT}}, physical pages {{CEREBRUM_GENERATIVE_SUPPLEMENT_PAGES}} · <{{CEREBRUM_GENERATIVE_SUPPLEMENT_URL}}>
 
 AILM therefore represents a core `CORE_GENITIVE` and a separate
 `NOVEL_GENERATIVE`. Their serialized values contain `core:GEN` and `novel:GEN`,
@@ -91,7 +103,7 @@ role or collapses their serialization.
 
 ## Per-case free energy
 
-[Supplement {{CEREBRUM_CASE_SUPPLEMENT}}]({{CEREBRUM_CASE_SUPPLEMENT_URL}}) does not assign an `alpha, beta` scalar pair to every core case.
+CEREBRUM does not assign an `alpha, beta` scalar pair to every core case.
 Only Nominative has a likelihood weight inequality and only Accusative has a
 complexity weight inequality. The other core cases introduce distinct auxiliary
 latent variables and precision relationships:
@@ -104,6 +116,8 @@ latent variables and precision relationships:
 | LOC | environment variable `e` |
 | ABL | origin variable (disambiguated as `o_origin` in AILM) |
 | VOC | communication variable `c` |
+
+- Case formulations, Supplement {{CEREBRUM_CASE_SUPPLEMENT}} · <{{CEREBRUM_CASE_SUPPLEMENT_URL}}>
 
 `CEREBRUM_CASE_FORMULATIONS` records those distinctions.
 `AILM_SCALAR_CASE_WEIGHTS` contains project-owned numerical defaults only for

@@ -38,8 +38,8 @@ someone writing learning code against an API that does not exist.
 **Do not add a fallback to production code to match the tolerance here.**
 `verify_empirical_prior_coupling` deliberately tries both the
 `update_empirical_prior(action, qs)` and `update_empirical_prior(qs)` signatures
-because they differed between pymdp 1.0.1 and 1.0.3 and reports which one worked (the 1.0.3 form is also the 1.0.4 form).
-`ailm/levels/` calls the 1.0.3/1.0.4 form directly, on purpose: a silent
+because they differed between pymdp 1.0.1 and 1.0.3 and reports which one worked.
+`ailm/levels/` calls `update_empirical_prior(action, qs)` directly. A silent
 signature-negotiating wrapper there would let a version mismatch produce numbers
 nobody could reproduce.
 
@@ -69,12 +69,12 @@ rather than see a failure — use `.get()` when reporting.
 `n_obs = [5, 4]`. Change the fixture and this probe silently starts reporting
 `factorization_works: False`. Change both together.
 
-**pymdp 1.0.3/1.0.4 requires `jnp`, not `np`.** Passing numpy arrays to `Agent` fails or
+**Use `jnp` arrays with the pinned pymdp.** Passing numpy arrays to `Agent` fails or
 converts silently depending on the call. Every tensor also carries a leading batch
 dimension even at `batch_size=1`.
 
-**pymdp emits `JAX array is being set as static` on every `Agent()`.** Benign. Filter
-it at a noisy call site if needed (see `scripts/audit_gates.py`); never globally.
+**Earlier pymdp releases emitted `JAX array is being set as static`.** Keep any
+filters local to the affected call site (see `scripts/audit_gates.py`).
 
 ## Verification for this directory
 

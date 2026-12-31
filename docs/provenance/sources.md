@@ -82,10 +82,13 @@ otherwise.
 - **Identity policy:** the Zenodo version/date and the deposited PDF's printed
   version/date conflict. AILM preserves both; “v{{CEREBRUM_ZENODO_VERSION}} PDF” is shorthand for the
   record identity, not a claim about what its title page prints.
-- **Role in AILM:** core and novel model-role ontology; structurally distinct
-  case free-energy formulations; [Supplement {{CEREBRUM_POMDP_SUPPLEMENT}}]({{CEREBRUM_POMDP_SUPPLEMENT_URL}})'s
-  `(S, A, T, Ω, O, F, π)` tuple. [Figure {{CEREBRUM_ACTIVE_INFERENCE_FIGURE}}]({{CEREBRUM_ACTIVE_INFERENCE_FIGURE_URL}}) on physical page {{CEREBRUM_ACTIVE_INFERENCE_FIGURE_PAGES}} is caption-only
-  and supplies no component crosswalk.
+- **Role in AILM:** core and novel model-role ontology, structurally distinct
+  case free-energy formulations, and the [POMDP tuple](../design/cerebrum_mapping.md#what-the-exact-deposited-pdf-says)
+  `(S, A, T, Ω, O, F, π)`.
+- **Source tuple:** Supplement {{CEREBRUM_POMDP_SUPPLEMENT}} · <{{CEREBRUM_POMDP_SUPPLEMENT_URL}}>
+- **Figure {{CEREBRUM_ACTIVE_INFERENCE_FIGURE}}** on physical page {{CEREBRUM_ACTIVE_INFERENCE_FIGURE_PAGES}}
+  is [caption-only](../../data/reference_sources.json) and supplies no component
+  crosswalk. <{{CEREBRUM_ACTIVE_INFERENCE_FIGURE_URL}}>
 - **Truncated export warning:** the `full_text.md` export omits later
   supplements. Use the exact complete PDF, verified against the digest above,
   for source evaluation.

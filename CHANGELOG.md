@@ -28,8 +28,9 @@ rationale behind each decision is in [`docs/provenance/decisions.md`](docs/prove
 
 - Pin optional GNN parser interoperability to the published
   [GNN v6.0.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0)
-  at source commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. The
-  [upstream pin](gnn/upstream.json) selects the parser used by the `gnn` arm.
+  at source commit `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`. Upstream rewrote
+  its history on 2026-12-24. The [updated pin](gnn/upstream.json) follows the
+  release tag to the same source tree for the `gnn` arm.
 
 - The upstream GNN pin moves from `v5.0.3`
   (`8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`) to `v5.1.0`

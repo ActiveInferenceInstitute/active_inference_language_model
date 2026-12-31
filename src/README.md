@@ -40,10 +40,8 @@ Three declarations in `pyproject.toml` all point here, and they must stay in ste
 
 **1. `src/` never imports `infrastructure`.** AILM renders through the template
 repo's pipeline, but the library must not know that. Every module here is importable
-from a bare checkout with only the `pyproject.toml` dependencies installed —
-`cycler`, `inferactively-pymdp`, `jax`, `jaxlib`, `matplotlib`, `nltk`, `numpy`,
-`pyyaml`, `requests`, and `scipy` (that list is `[project].dependencies`; treat
-`pyproject.toml` as authoritative). The only place `infrastructure` may be imported is
+from a bare checkout with only the runtime dependencies declared in
+[`pyproject.toml`](../pyproject.toml) under `[project].dependencies`. The only place `infrastructure` may be imported is
 `scripts/z_generate_manuscript_variables.py`, which exists to bridge the two.
 `src/ailm/manuscript_variables.py` reads `SOURCE_DATE_EPOCH` from the environment
 directly rather than borrowing the template's helper for exactly this reason.

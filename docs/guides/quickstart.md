@@ -66,6 +66,22 @@ writes `.venv/`. Dependency selection:
   happens. That is correct behavior, not damage: the interoperability test then
   skips instead of running. Re-add it with `uv sync --extra gnn-interop`.
 
+### Installing from the maintenance source
+
+An ordinary install from this source or its distributions reads the minimum
+versions in [`pyproject.toml`](../../pyproject.toml). These apply to NLTK,
+certifi and urllib3 for Requests, Pillow for Matplotlib, and setuptools for
+Chex on Python 3.12 and later. A constraint below an applicable minimum
+should fail resolution. The installer can choose a newer compatible version.
+
+For a frozen install, use `uv sync --locked` in that same source checkout.
+For a wheel built from it, export with `uv export --locked --no-dev
+--no-emit-project`, install the hash-checked dependencies as shown below,
+then install that build's verified wheel with `--no-deps` and run `uv pip check`.
+Review the resolved graph against current advisories on each target platform.
+The minimum versions do not establish that a graph is free of advisories.
+The archived wheel retains its original metadata.
+
 ### Install the published wheel with maintained dependencies
 
 For a CPU installation of the published wheel, use a separate environment and
