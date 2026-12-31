@@ -329,6 +329,49 @@ def test_demonstrations_are_train_only_and_the_a4_control_deranges(miniature):
     assert all(dphones != train_gold[dword] for dword, dphones in deranged)
 
 
+def _gold_counts(pairs):
+    counts: dict[tuple[str, ...], int] = {}
+    for _word, phones in pairs:
+        counts[tuple(phones)] = counts.get(tuple(phones), 0) + 1
+    return counts
+
+
+@pytest.mark.parametrize(
+    "golds",
+    [
+        ["A", "B"],
+        ["A", "B", "C"],
+        ["A", "A", "B", "B"],
+        ["A", "A", "B", "C"],
+        ["A", "A", "B", "B", "C"],
+        ["A", "A", "A", "B", "B", "C"],
+        ["C", "A", "B", "A", "C", "B", "A", "D"],
+    ],
+)
+def test_the_a4_control_keeps_the_gold_multiset_with_repeated_pronunciations(golds):
+    examples = [(f"w{index}", [gold, "X"]) for index, gold in enumerate(golds)]
+    deranged = ag._derange_pair_gold(examples)
+    assert deranged is not None
+    assert [word for word, _ in deranged] == [word for word, _ in examples]
+    assert _gold_counts(deranged) == _gold_counts(examples)
+    assert all(new != old for (_, new), (_, old) in zip(deranged, examples, strict=True))
+
+
+@pytest.mark.parametrize(
+    "golds", [[], ["A"], ["A", "A"], ["A", "A", "B"], ["A", "A", "A", "B", "C"]]
+)
+def test_the_a4_control_refuses_a_draw_with_no_matched_derangement(golds):
+    # More than half the draw shares one pronunciation, so some spelling would
+    # have to keep its own gold or the multiset would have to change.
+    examples = [(f"w{index}", [gold]) for index, gold in enumerate(golds)]
+    assert ag._derange_pair_gold(examples) is None
+
+
+def test_the_a4_control_is_the_sorted_rotation_when_golds_are_distinct():
+    examples = [("w0", ["C"]), ("w1", ["A"]), ("w2", ["B"])]
+    assert ag._derange_pair_gold(examples) == [("w0", ["A"]), ("w1", ["B"]), ("w2", ["C"])]
+
+
 def test_demonstration_draw_refuses_an_undecomposable_pool():
     train, _test, _stats = ag.build_splits(
         ag.stipulated_correspondence(), n_train=4, n_test=2, word_length=4
