@@ -726,18 +726,28 @@ def demonstration_pairs(
 def _derange_pair_gold(
     examples: list[tuple[str, list[str]]],
 ) -> list[tuple[str, list[str]]] | None:
-    """Rotate the gold pronunciations among the shown spellings.
+    """Reassign the gold pronunciations among the shown spellings.
 
     The phone-list multiset is preserved exactly (the A4 property) and no
-    spelling keeps its own gold, whenever at least two distinct golds exist.
+    spelling keeps its own gold.  The golds are permuted by position, not
+    mapped by value, so repeated pronunciations (homophones) keep their counts.
+    Sorting the positions by gold and shifting by the largest repeat count
+    moves every position out of its own run of equal golds; that needs the
+    most frequent gold to fill at most half the draw, and a draw where it
+    fills more has no such assignment and returns ``None``.  With all golds
+    distinct this is the rotation to the next gold in sorted order.
     """
 
     golds = [tuple(phones) for _, phones in examples]
-    distinct = sorted(set(golds))
-    if len(distinct) < 2:
+    order = sorted(range(len(golds)), key=lambda position: (golds[position], position))
+    shift = max((golds.count(gold) for gold in set(golds)), default=0)
+    if shift == 0 or 2 * shift > len(golds):
         return None
-    successor = {gold: distinct[(index + 1) % len(distinct)] for index, gold in enumerate(distinct)}
-    deranged = [(word, list(successor[tuple(phones)])) for word, phones in examples]
-    if all(new == old for (_, new), (_, old) in zip(deranged, examples, strict=True)):
-        return None
-    return deranged
+    assigned = list(golds)
+    for rank, position in enumerate(order):
+        assigned[position] = golds[order[(rank + shift) % len(order)]]
+    if any(new == old for new, old in zip(assigned, golds, strict=True)):
+        raise AssertionError("deranged gold kept a spelling's own pronunciation")
+    if sorted(assigned) != sorted(golds):
+        raise AssertionError("deranged gold changed the pronunciation multiset")
+    return [(word, list(gold)) for (word, _), gold in zip(examples, assigned, strict=True)]
