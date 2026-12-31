@@ -541,21 +541,21 @@ def _declared_flag(name: str, value: object) -> bool:
 def _agreeing_direction(value: object) -> bool:
     """Whether a recorded three-valued direction flag says the directions agree.
 
-    Decision 111 records direction agreement as ``"true"`` / ``"false"`` /
-    ``"undetermined"`` rather than a boolean, because a comparison with no
-    discordant pairs has no direction at all. Only the first promotes.
+    Decision 111 records ``"true"`` for agreement, ``"false"`` for reversal and
+    ``"undefined"`` when either comparison ties, including zero discordant
+    pairs. Only agreement supports promotion. The audit keeps the raw token
+    so a reversal remains distinct from a missing direction.
+
+    Internal callers may also pass a boolean or the legacy ``"undetermined"``.
     """
-    if value in (True, False):
-        return bool(value)
-    if not isinstance(value, str):
-        raise ValueError(
-            f"held_back_sign_direction_agrees must be a recorded direction flag, got {value!r}"
-        )
-    if value not in ("true", "false", "undetermined"):
-        raise ValueError(
-            f"held_back_sign_direction_agrees must be one of true/false/undetermined, got {value!r}"
-        )
-    return value == "true"
+    if type(value) is bool:
+        return value
+    if type(value) is str and value in ("true", "false", "undefined", "undetermined"):
+        return value == "true"
+    raise ValueError(
+        "held_back_sign_direction_agrees must be one of true/false/undefined "
+        f"(internally also bool or 'undetermined'), got {value!r}"
+    )
 
 
 def _finite_metric(name: str, value: object) -> float:

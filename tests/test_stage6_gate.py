@@ -454,34 +454,87 @@ def test_channel_shift_summary_matches_the_ledger(clause_models, models, ledger)
 
 # ── P4: the finding status is computed, and its promotion is falsifiable ─────
 #
-# Decision 115 made the Stage 6 finding status a function of two ledger booleans
-# rather than a declared string. What that buys is only as good as the predicate
-# behind it, so these tests attack the predicate rather than reading the status.
+# Decision 115 requires a positive held-back interval and a sign test crossing
+# in the recorded direction. Vary each support without remeasuring either split.
 
 
-def _replicated(**overrides) -> bool:
-    """The promotion predicate at the recorded values, with named substitutions."""
+@pytest.fixture
+def replicated(gate_audit_rows):
+    """Use the actual audit numbers and enable every flag for the positive control."""
+    from functools import partial
+
     from ailm.gates import GateVerdict, stage6_positive_replicated_is_consistent
 
-    arguments = {
-        "verdict": GateVerdict.BRACKETED_REFERENCE,
-        "point_passes": True,
-        "point_improvement": 0.0051,
-        "cluster_ci_low": -0.009563,
-        "cluster_ci_high": 0.024959,
-        "held_back_ci_low": 0.002562,
-        "held_back_ci_high": 0.014556,
-        "held_back_excludes_zero": True,
-        "held_back_sign_crosses_threshold": True,
-        "held_back_sign_direction_agrees": "true",
-    }
-    arguments.update(overrides)
-    return stage6_positive_replicated_is_consistent(**arguments)
+    row = gate_audit_rows["stage6_narrative"]
+    primary = row["cluster_primary"]
+    held_back = row["held_back_cluster"]
+    return partial(
+        stage6_positive_replicated_is_consistent,
+        verdict=GateVerdict(row["verdict"]),
+        point_passes=row["outcome"] == "PASS",
+        point_improvement=row["margin_of_interest"]["value"],
+        cluster_ci_low=primary["ci_low"],
+        cluster_ci_high=primary["ci_high"],
+        held_back_ci_low=held_back["ci_low"],
+        held_back_ci_high=held_back["ci_high"],
+        held_back_excludes_zero=True,
+        held_back_sign_crosses_threshold=True,
+        held_back_sign_direction_agrees="true",
+    )
 
 
-def test_the_promotion_holds_at_the_recorded_values() -> None:
-    """POSITIVE CONTROL: the predicate accepts the configuration actually recorded."""
-    assert _replicated() is True
+def test_the_promotion_holds_at_the_recorded_values(replicated) -> None:
+    """POSITIVE CONTROL: the recorded intervals can support the promotion."""
+    assert replicated() is True
+
+
+def test_each_recorded_direction_is_a_valid_gate_input(ledger, replicated) -> None:
+    """Test each raw token with threshold and exclusion both satisfied."""
+    for member in (
+        "stage4_derived_mcnemar",
+        "stage4_gold_mcnemar",
+        "stage5_mcnemar",
+        "stage6_sign_test",
+    ):
+        label = f"confirmatory_{member}_direction_agrees"
+        direction = ledger.get(label)["value"]
+        assert direction in ("true", "false", "undefined"), label
+        assert replicated(held_back_sign_direction_agrees=direction) is (direction == "true"), label
+
+
+def test_sign_direction_distinguishes_ties_from_reversal() -> None:
+    """Exercise the recorder's count comparison alone, without scoring either split."""
+    import sys
+
+    original_path = sys.path.copy()
+    try:
+        sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+        from record_confirmatory_replication import _direction_agrees
+    finally:
+        sys.path[:] = original_path
+
+    held_back, development = (3, 1), (2, 1)
+    assert _direction_agrees(held_back, development) is True
+    assert _direction_agrees(held_back[::-1], development) is False
+    for tied in ((0, 0), (1, 1)):
+        assert _direction_agrees(tied, development) is None
+        assert _direction_agrees(held_back, tied) is None
+
+
+@pytest.mark.parametrize(
+    ("value", "agrees"), [(True, True), (False, False), ("undetermined", False)]
+)
+def test_internal_direction_compatibility(replicated, value, agrees) -> None:
+    assert replicated(held_back_sign_direction_agrees=value) is agrees
+
+
+@pytest.mark.parametrize(
+    "value",
+    [None, 0, 1, 0.0, 1.0, np.bool_(True), "", "True", " false", "undefined ", "maybe", [], {}],
+)
+def test_malformed_sign_direction_is_refused(replicated, value) -> None:
+    with pytest.raises(ValueError, match="held_back_sign_direction_agrees.*true/false/undefined"):
+        replicated(held_back_sign_direction_agrees=value)
 
 
 @pytest.mark.parametrize(
@@ -490,68 +543,68 @@ def test_the_promotion_holds_at_the_recorded_values() -> None:
         ("held_back_excludes_zero", False, "the held-back interval spans zero"),
         ("held_back_sign_crosses_threshold", False, "the sign test misses its threshold"),
         ("held_back_sign_direction_agrees", "false", "the sign points the other way"),
-        ("held_back_sign_direction_agrees", "undetermined", "the sign has no direction"),
+        ("held_back_sign_direction_agrees", "undefined", "the sign has no direction"),
         ("point_passes", False, "the point gate does not pass"),
-        ("point_improvement", -0.0051, "the development point estimate is negative"),
+        ("point_improvement", -1.0, "the development point estimate is negative"),
+        ("point_improvement", 0.0, "the development point estimate is zero"),
+        ("held_back_ci_low", 0.0, "the held-back lower bound touches zero"),
+        ("held_back_ci_high", 0.0, "the held-back upper bound is not positive"),
+        ("cluster_ci_high", -0.001, "the development interval lies below zero"),
         ("cluster_ci_low", 0.001, "the development interval no longer spans zero"),
     ],
 )
-def test_removing_any_single_support_withdraws_the_promotion(field, value, why) -> None:
+def test_removing_any_single_support_withdraws_the_promotion(replicated, field, value, why) -> None:
     """NEGATIVE CONTROLS: every conjunct is load-bearing, one at a time.
 
     A predicate that promoted on a subset of its stated conditions would let the
     cover print `passing` on evidence the manuscript does not have.
     """
-    assert _replicated(**{field: value}) is False, (
+    assert replicated(**{field: value}) is False, (
         f"the promotion survived a configuration in which {why}"
     )
 
 
-def test_an_interval_wholly_below_zero_is_not_a_replicated_improvement() -> None:
+def test_an_interval_wholly_below_zero_is_not_a_replicated_improvement(
+    replicated, gate_audit_rows
+) -> None:
     """NEGATIVE CONTROL: exclusion is not enough; the direction must be the right one.
 
     An interval lying entirely below zero also excludes zero, and would mean the
     phase model was reliably WORSE on the held-back population. Reading that as a
     replicated improvement is the single worst failure this predicate could have.
     """
-    assert _replicated(held_back_ci_low=-0.014556, held_back_ci_high=-0.002562) is False
+    held = gate_audit_rows["stage6_narrative"]["held_back_cluster"]
+    assert replicated(held_back_ci_low=-held["ci_high"], held_back_ci_high=-held["ci_low"]) is False
 
 
-def test_a_truthy_non_boolean_cannot_promote_the_finding() -> None:
-    """The flags are recorded booleans, and a lookalike is refused, not coerced."""
-    from ailm.gates import stage6_positive_replicated_is_consistent  # noqa: F401
+def test_a_truthy_non_boolean_cannot_promote_the_finding(replicated) -> None:
+    """Both held-back flags require actual booleans, even where zero would demote."""
+    for field in ("held_back_excludes_zero", "held_back_sign_crosses_threshold"):
+        for lookalike in (0, 1, "true", "yes"):
+            with pytest.raises(ValueError, match=field):
+                replicated(**{field: lookalike})
 
-    for lookalike in (1, "true", "yes"):
-        with pytest.raises(ValueError):
-            _replicated(held_back_excludes_zero=lookalike)
 
-
-def test_the_audited_status_follows_the_recorded_booleans(ledger, gate_audit_rows) -> None:
-    """The status in the exported audit is the one the ledger's flags imply.
-
-    Reads the generated report rather than recomputing the gate, so a status that
-    was edited into the export instead of computed fails here.
-    """
+def test_the_audited_status_follows_the_recorded_evidence(ledger, gate_audit_rows) -> None:
+    """Derive support independently from the ledger and check both export outcomes."""
     row = gate_audit_rows["stage6_narrative"]
+    held_back = row["held_back_cluster"]
+    low = ledger.get("confirmatory_stage6_clustered_ci_low")["value"]
+    high = ledger.get("confirmatory_stage6_clustered_ci_high")["value"]
+    excludes = ledger.get("confirmatory_stage6_clustered_excludes_zero")["value"]
+    crosses = ledger.get("confirmatory_stage6_sign_test_crosses_frozen_threshold")["value"]
+    direction = ledger.get("confirmatory_stage6_sign_test_direction_agrees")["value"]
 
-    excludes = ledger.get("confirmatory_stage6_clustered_excludes_zero")
-    crosses = ledger.get("confirmatory_stage6_sign_test_crosses_frozen_threshold")
-    assert excludes is not None and crosses is not None, (
-        "required held-back clustered evidence is absent from the ledger"
-    )
-    expected = (
-        "positive_point_replicated"
-        if bool(excludes["value"]) and bool(crosses["value"])
-        else "positive_point_nonconfirmatory"
-    )
-    assert row["finding_status"] == expected, (
-        f"the audit reports {row['finding_status']!r} while the ledger's booleans "
-        f"imply {expected!r}; the status was not computed from the record"
-    )
-    if expected == "positive_point_replicated":
-        held_back = row["held_back_cluster"]
-        assert held_back["ci_low"] == ledger.get("confirmatory_stage6_clustered_ci_low")["value"]
-        assert held_back["ci_high"] == ledger.get("confirmatory_stage6_clustered_ci_high")["value"]
+    assert held_back["ci_low"] == low
+    assert held_back["ci_high"] == high
+    assert held_back["excludes_zero"] is excludes
+    assert held_back["sign_crosses_frozen_threshold"] is crosses
+    assert held_back["sign_direction_agrees"] == direction
+    assert direction in ("true", "false", "undefined")
+    assert isinstance(excludes, bool) and isinstance(crosses, bool)
+    replicated = excludes and crosses and direction == "true" and 0.0 < low <= high
+    expected = "positive_point_replicated" if replicated else "positive_point_nonconfirmatory"
+    assert row["finding_status"] == expected
 
 
 def test_the_development_interval_still_spans_zero_in_the_export(gate_audit_rows) -> None:
