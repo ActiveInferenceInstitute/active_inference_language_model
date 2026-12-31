@@ -1,7 +1,7 @@
 {
   "schema": "ailm-figure-provenance-v3",
   "environment": {
-    "python": "3.12.10",
+    "python": "3.12.16",
     "jax": "0.4.38",
     "jaxlib": "0.4.38",
     "jax_backend": "cpu",
@@ -69,7 +69,7 @@
     },
     {
       "path": "src/ailm/benchmarks/aligned_g2p.py",
-      "sha256": "4796fa85c7ec36b39709bae9544a1de9771e306c35c1fdf948aff6a1a1a65c3d"
+      "sha256": "f26344272383edd5607127eb78dceef24045627906576ed035d48adabc55852f"
     },
     {
       "path": "src/ailm/benchmarks/calibration.py",
@@ -369,7 +369,7 @@
     },
     {
       "path": "src/ailm/gates.py",
-      "sha256": "139bd5bd26b6c224c09b3852f5f88dbe7be41c49f0029a1ae6aa521458ce865c"
+      "sha256": "b77bc6acdb6df1f9c749f72850ae115dfd195c78460cdd46dbcf3be1bbffb15b"
     },
     {
       "path": "src/ailm/generation.py",
@@ -675,7 +675,7 @@
     },
     {
       "path": "data/connected_gum/requalification.json",
-      "sha256": "7caad306c9aab3bc9d52e94eddd85de203b0e634862a89a71ffcf1a2913c63b6"
+      "sha256": "9ddb95f14f7d145c07f69021dd8fe355565bae6dfe6ea7779614b8819535a11e"
     },
     {
       "path": "data/dashboard_capture/analysis.png",
