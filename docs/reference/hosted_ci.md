@@ -13,7 +13,9 @@ GitHub Actions is billing-locked for this organization. A hosted run is a
 convenience, not the gate: the gate is the same arm run on a prepared
 workstation, and [`_generated/gate_arms.md`](../_generated/gate_arms.md) records
 the measured wall time of each arm on the recording host. A green hosted job that
-no local run reproduced is not evidence.
+no local run reproduced is not evidence. The main CI workflow is currently
+disabled on GitHub (`disabled_manually`); re-enabling it is an owner action, and
+every job stays advisory and non-required when it runs.
 
 ## Check rows
 
@@ -80,6 +82,19 @@ with the project declarations and reads the metadata back after installation.
 An ordinary installer may select other compatible versions. For the released
 wheel, follow the
 [maintained installation procedure](../guides/quickstart.md#install-the-published-wheel-with-maintained-dependencies).
+
+## Runner assignment
+
+Only the jobs that need the recorded macOS/arm64 environment run on
+`macos-latest`: `quick` (its suite asserts the live machine architecture against
+the `env_machine` and `env_platform` claims in `data/claims.json`), `measurement
+gate`, and `contract gate` (kept there until each arm is individually shown not
+to depend on the recording environment). The jobs without an architecture-bound
+step — `lint`, `types`, `docs`, `gnn conformance (pinned)`, and
+`published output current` — run on `ubuntu-latest`; none of them sets the
+composite action's `tools` input, which is what invokes Homebrew. The separate
+Maintenance Ruff workflow also runs on `ubuntu-latest` and has a concurrency
+group with `cancel-in-progress: true`.
 
 ## Pinned actions
 
