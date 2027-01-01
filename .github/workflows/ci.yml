@@ -18,6 +18,16 @@ concurrency:
 # checks, and the test selections are each owned by exactly one arm), and the
 # environment every arm needs is defined once in .github/actions/setup-ailm.
 #
+# Every job is advisory and non-required when the workflow runs; it is currently
+# disabled on GitHub and needs an owner workflow-enable action. Jobs that do not
+# depend on the recorded macOS/arm64 environment (`lint`, `types`, `docs`,
+# `gnn-interop`, `provenance`) run on ubuntu-latest. `quick`, `measurement`, and
+# `contract` stay on macos-latest until each arm is individually shown not to
+# depend on the recorded arm64 environment (the quick profile asserts the live
+# machine architecture against `env_machine` / `env_platform` in
+# data/claims.json). The shared composite action installs Homebrew tools only
+# when `tools` is set, which is the `quick` job alone.
+#
 # Hosted CI deliberately stops at these arms. Full publication acceptance
 # consumes the ignored, machine-local external-call cache, rechecks a sample
 # against a reachable Ollama server serving every declared probe, and uses an
@@ -29,8 +39,8 @@ concurrency:
 jobs:
   lint:
     name: lint
-    # Format and lint only; the typing arm owns mypy.
-    runs-on: macos-latest
+    # Format and lint only; the typing arm owns mypy. No macOS-only step.
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -53,7 +63,8 @@ jobs:
 
   types:
     name: types
-    runs-on: macos-latest
+    # mypy over the same tree; no macOS-only step.
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -78,8 +89,8 @@ jobs:
     name: docs
     # The documentation index, its relative links, and the hydrated mirror. The
     # portable protocol bundle needs the template renderer's output, so it stays
-    # a full-profile step rather than a hosted one.
-    runs-on: macos-latest
+    # a full-profile step rather than a hosted one. No macOS-only step.
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -203,8 +214,10 @@ jobs:
     # which is what keeps "expressed in GNN" enforced rather than only asserted.
     # The checkout is materialized by scripts/fetch_gnn_upstream.py from
     # gnn/upstream.json into the ignored refs/ tree, the same command a local run
-    # uses; see .github/GNN.md for what the conformance step parses.
-    runs-on: macos-latest
+    # uses; see .github/GNN.md for what the conformance step parses. The parser
+    # and conformance tests do not depend on the recorded macOS/arm64 claims, so
+    # the job runs on ubuntu-latest.
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - name: Checkout
@@ -237,8 +250,9 @@ jobs:
     # needs an output-only refresh commit after the source change, not that the
     # source change was wrong. The epoch is read from history, so the checkout
     # is full depth; a shallow graft would report its own commit as the epoch.
+    # The epoch and typography checks read tracked bytes only; no macOS-only step.
     if: github.event_name == 'push'
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout

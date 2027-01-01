@@ -20,6 +20,13 @@ rationale behind each decision is in [`docs/provenance/decisions.md`](docs/prove
 
 ### Changed
 
+- Hosted CI runners follow the recorded-environment boundary: `lint`, `types`,
+  `docs`, `gnn conformance (pinned)`, and `published output current` run on
+  `ubuntu-latest`, while `quick`, `measurement gate`, and `contract gate` stay on
+  `macos-latest`. Maintenance Ruff also moves to `ubuntu-latest` and gains a
+  `cancel-in-progress` concurrency group. Every CI job remains advisory and
+  non-required.
+
 - Update `inferactively-pymdp` to 1.0.5, NumPy to 2.4.6, and the pinned Hatchling,
   mypy, pytest and Ruff releases. The published measurements keep their original
   1.0.4 record. `scripts/requalify_connected_gum.py` replays the complete GUM
