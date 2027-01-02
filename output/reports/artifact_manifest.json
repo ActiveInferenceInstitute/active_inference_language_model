@@ -885,8 +885,8 @@
     {
       "contract_match": true,
       "path": "output/figures/figure_provenance.json",
-      "sha256": "d70d21fbc3bae3f988e0f334ee0c668917ca99a4e8d056ebe7cb6af582383693",
-      "size_bytes": 49070,
+      "sha256": "e247d5a8de87482e22c3de827fe38d64c8db9e646ab75db7416928396fa1e55e",
+      "size_bytes": 49374,
       "stage_name": "standalone-output-scan",
       "stage_num": 0,
       "timestamp": "2026-12-21T09:55:32+00:00"
